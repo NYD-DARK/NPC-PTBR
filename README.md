@@ -6,7 +6,7 @@ Então, caso alguém encontre textos estranhos ou traduções mal feitas, por fa
 ######### Não esqueçam de converter os arquivos para ANSI W-1252, o git sempre converte para UTF-8 quando eu atualizo algo por ele. #########
 
 
-                          ESSA É UMA TRADUÇÃO É GRATUITA!!!!
+                          ESSA É UMA TRADUÇÃO GRATUITA!!!!
 
 
 
