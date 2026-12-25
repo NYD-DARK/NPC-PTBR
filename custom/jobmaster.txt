@@ -3,62 +3,57 @@
 //===== Description: =========================================
 //= A fully functional job changer.
 //===== Additional Comments: =================================
-//= 1.0 Initial script. [Euphy]
-//= 1.1 Fixed reset on Baby job change.
-//= 1.2 Added Expanded Super Novice support and initial Kagerou/Oboro support.
-//= 1.3 Kagerou/Oboro added.
-//= 1.4 Rebellion added.
-//= 1.5 Added option to disable RebirthClass. [mazvi]
-//= 1.6 Added option to get job related equipment on change. [Braniff]
-//= 1.7 Readability changes. Also added BabyExpanded and BabySummoner classes. [Jey]
-//= 1.8 Added option to disable Baby Novice Only but Baby Class can be Enabled [mazvi]
-//= 1.9 Migrate/Integrate to Global Functions Platinum Skills. [mazvi]
-//= 2.0 Added 4th class [Lemongrass]
-//= 2.1 Applied PR #9742 fixes [Mistral Vibe]
+//= Official Expanded Classes: Druid > Karnos > Alitea
 //============================================================
+
 prontera,153,193,6	script	Job Master	123,{
+
 function Get_Job_Equip;
+
 // Checks if the Player has the required level.
-// closes if not, returns if yes
-function	Require_Level	{
+function Require_Level {
 	if (BaseLevel < getarg(0) || JobLevel < getarg(1)) {
 		.@blvl = getarg(0) - BaseLevel;
 		.@jlvl = getarg(1) - JobLevel;
-		mes "Nível necessário:";
+
+		mes "N�vel necess�rio:";
 		if (getarg(0) > 1) {
 			.@temp1$ = "^bb0000"+getarg(0)+"^000000";
 			.@base_str$ = .@temp1$ + " (^bb0000Base^000000) / ";
 		} else {
 			.@base_str$ = "";
 		}
+
 		.@temp2$ = "^00bb00"+getarg(1)+"^000000";
 		.@job_str$ = .@temp2$ + " (^00bb00Job^000000)";
 		mes .@base_str$ + .@job_str$;
-		mes "Você precisa de mais ";
+
+		mes "Voc� precisa de mais ";
 		if (.@blvl > 0) {
-			.@temp3$ = "^bb0000"+.@blvl+"^000000 níveis de base";
-			if (.@jlvl > 0) {
+			.@temp3$ = "^bb0000"+.@blvl+"^000000 n�veis de base";
+			if (.@jlvl > 0)
 				.@need_base$ = .@temp3$ + " e ";
-			} else {
+			else
 				.@need_base$ = .@temp3$;
-			}
 		} else {
 			.@need_base$ = "";
 		}
+
 		if (.@jlvl > 0) {
-			.@temp4$ = "^00bb00"+.@jlvl+"^000000 níveis de classe";
+			.@temp4$ = "^00bb00"+.@jlvl+"^000000 n�veis de classe";
 			.@need_job$ = .@temp4$;
 		} else {
 			.@need_job$ = "";
 		}
+
 		mes .@need_base$ + .@need_job$ + " para continuar.";
 		close;
 	}
 	return;
 }
 
-// Checks if the given eac is an expanded class : Super Novice, Taekwon, Gunslinger, Ninja, Summoner
-function Is_Expanded	{
+// Checks if the given class is expanded
+function Is_Expanded {
 	switch (BaseJob) {
 		case JOB_SUPER_NOVICE:
 		case JOB_TAEKWON:
@@ -77,108 +72,90 @@ function Is_Expanded	{
 }
 
 // Checks if the given eac is a baby class
-function Is_Baby	{
+function Is_Baby {
 	return ((getarg(0, eaclass())&EAJL_BABY)>0);
 }
 
-// Checks if the player can change to fourth class.
-// Note: This does not include the level checks.
-function	Can_Change_Fourth	{
-	// To change to fourth class you need to be:
-	// * Transcendent Third Class
+// Checks if the player can change to fourth class
+function Can_Change_Fourth {
 	.@eac = eaclass();
 
-	if( !.TraitClass )
-		return false; // Mudança para 4ª classe desativada
-	if( .@eac&EAJL_FOURTH )
-		return false; // Já é da 4ª Classe
-	if( !(.@eac&EAJL_THIRD) )
-		return false; // Não é da 3ª Classe
-	if( roclass((.@eac&(~EAJL_UPPER))|EAJL_FOURTH) < 0 )
-		return false; // A classe não possui 4ª Classe
+	if (!.TraitClass)
+		return false;
+	if (.@eac&EAJL_FOURTH)
+		return false;
+	if (!(.@eac&EAJL_THIRD))
+		return false;
+	if (roclass((.@eac&(~EAJL_UPPER))|EAJL_FOURTH) < 0)
+		return false;
 	if (Is_Expanded())
 		return false;
+
 	return true;
 }
 
-// Checks if the player can change to third class.
-// Note: This does not include the level checks.
-function	Can_Change_Third	{
-	// To change to third class you either need to be:
-	// * Second Class
-	// * Transcendent Second Class
-	// * Baby Second Class
+// Checks if the player can change to third class
+function Can_Change_Third {
 	.@eac = eaclass();
 
-	if( !.RenewalClass )
-		return false; // Mudança para 3ª classe desativada
-	if( .@eac&EAJL_THIRD )
-		return false; // Já é da 3ª Classe
-	if( !(.@eac&EAJL_2) )
-		return false; // Não é da 2ª Classe
-	if( roclass(.@eac|EAJL_THIRD) < 0 )
-		return false; // A classe não possui 3ª Classe
-	if( Is_Baby() && (!.BabyClass || !.BabyRenewal) )
-		return false; // Mudança para Baby (3ª) não permitida
+	if (!.RenewalClass)
+		return false;
+	if (.@eac&EAJL_THIRD)
+		return false;
+	if (!( .@eac&EAJL_2 ))
+		return false;
+	if (roclass(.@eac|EAJL_THIRD) < 0)
+		return false;
+	if (Is_Baby() && (!.BabyClass || !.BabyRenewal))
+		return false;
 	if (Is_Expanded())
 		return false;
+
 	return true;
 }
 
-function	Can_Rebirth	{
-	// To rebirth, you need to be:
-	// * Second Class
+function Can_Rebirth {
 	.@eac = eaclass();
 
-	if( !.RebirthClass )
-		return false; // Renascimento desativado
-	if( .@eac&(EAJL_UPPER|EAJL_THIRD) )
-		return false; // Já renasceu / Já é da 3ª Classe
-	if( !(.@eac&EAJL_2) )
-		return false; // Não é da 2ª Classe
-	if( roclass(.@eac|EAJL_UPPER) < 0 )
-		return false; // A classe não possui classe transclasse
-	if( Is_Baby() && !.BabyClass )
-		return false; // Mudanças para Baby não permitidas
+	if (!.RebirthClass)
+		return false;
+	if (.@eac&(EAJL_UPPER|EAJL_THIRD))
+		return false;
+	if (!( .@eac&EAJL_2 ))
+		return false;
+	if (roclass(.@eac|EAJL_UPPER) < 0)
+		return false;
+	if (Is_Baby() && !.BabyClass)
+		return false;
 	if (Is_Expanded())
 		return false;
+
 	return true;
 }
 
 // Checks if the given eac is a first class
-// Expanded classes other than Taekwon have their own logic in order to follow the npc setting
-//
-// Swordman (1st class) => Knight (2nd class) => Rune Knight (3rd class) (renewal class) => Dragon Knight (4th class) (trait class)
-// Taekwon (1st class) => Star Gladiator (2nd class) => Star Emperor (3rd class) (renewal class) => Sky Emperor (4th class) (trait class)
-//
-// Gunslinger (1st class) => Rebellion (2nd class) (renewal class) => Night Watch (3rd class) (trait class)
-// Summoner (1st class) => Spirit Handler (2nd class) (trait class)
-function	Is_First_Cls	{
+function Is_First_Cls {
 	return (getarg(0) <= EAJ_TAEKWON);
 }
 
-function	Check_Riding	{
-	// Note: Why we should always check for Riding:
-	// Mounts are considered as another class, which
-	// would make this NPC bigger just to handle with
-	// those special cases.
-	.@string$ = (checkfalcon() ? "Falcão" : "");
+function Check_Riding {
+	.@string$ = (checkfalcon() ? "Falc�o" : "");
 	.@string$ += (checkcart() ? (.@string$ != "" ? ", Carrinho" : "Carrinho") : "");
 	.@string$ += (checkriding() ? (.@string$ != "" ? ", Peco Peco" : "Peco Peco") : "");
 	.@string$ += (ismounting() ? (.@string$ != "" ? ", Montaria" : "Montaria") : "");
-	.@string$ += (checkdragon() ? (.@string$ != "" ? ", Dragão" : "Dragão") : "");
+	.@string$ += (checkdragon() ? (.@string$ != "" ? ", Drag�o" : "Drag�o") : "");
 	.@string$ += (checkmadogear() ? (.@string$ != "" ? ", Mado" : "Mado") : "");
 	.@string$ += (checkwug() ? (.@string$ != "" ? ", Worg" : "Worg") : "");
 	.@string$ += (checkhomcall() == 0 ? (.@string$ != "" ? ", Homunculus" : "Homunculus") : "");
 
 	if (.@string$ != "") {
-		mes "Por favor, remova seu/sua " +.@string$ + " antes de prosseguir.";
+		mes "Por favor, remova seu/sua " + .@string$ + " antes de prosseguir.";
 		close;
 	}
 	return;
 }
 
-function	Check_SkillPoints	{
+function Check_SkillPoints {
 	if (.SkillPointCheck && SkillPoint) {
 		mes "Por favor, utilize todos os seus pontos de habilidade antes de prosseguir.";
 		close;
@@ -186,23 +163,23 @@ function	Check_SkillPoints	{
 	return;
 }
 
-// addJobOptions is essentially the same like
-// setarray .@array[getarraysize(.@array)],opt1,opt2,...;
-// It's just easier to read, since we're using it very often
-function	Job_Options	{
+function Job_Options {
 	.@argcount = getargcount();
 	.@arr_size = getarraysize(getarg(0));
-	for( .@i = 1; .@i < .@argcount; .@i++) {
+
+	for (.@i = 1; .@i < .@argcount; .@i++) {
 		setarray getelementofarray(getarg(0), .@arr_size++),getarg(.@i);
 	}
 }
 
-// Begin of the NPC
+//============================================================
+// Initial NPC
+//============================================================
+
 	mes .NPCName$;
 	Check_Riding();
 	Check_SkillPoints();
 
-	// initialisation
 	.@eac = eaclass();
 	.@fourth_possible = Can_Change_Fourth();
 	.@third_possible = Can_Change_Third();
@@ -211,216 +188,238 @@ function	Job_Options	{
 	.@second_eac = .@eac&EAJ_UPPERMASK;
 	.@nobaby_eac = .@eac&(~EAJL_BABY);
 	.@noupper_eac = .@eac&(~EAJL_UPPER);
-	// Note: These are already set in pc.cpp
-	// BaseClass = roclass(.@eac&EAJ_BASEMASK) which is the players First Class
-	// BaseJob = roclass(.@eac&EAJ_UPPERMASK) which is the players Second Class
 
-	// From here on the jobmaster checks the current class
-	// and fills the array `.@job_opt` with possible
-	// job options for the player.
-
-	if( .@rebirth_possible ) {
-		// Rebirth option (displayed on the top of the menu)
+	// Rebirth
+	if (.@rebirth_possible) {
 		Require_Level(.Req_Rebirth[0], .Req_Rebirth[1]);
 		Job_Options(.@job_opt, Job_Novice_High);
 	}
-	if( .@third_possible ) {
-		// Third Job change (displayed below rebirth)
+
+	// Third job
+	if (.@third_possible) {
 		Require_Level(.Req_Third[0], .Req_Third[1]);
 		Job_Options(.@job_opt, roclass(.@eac|EAJL_THIRD));
 	}
-	if( .@fourth_possible ) {
-		// Fourth Job change (displayed below rebirth)
+
+	// Fourth job
+	if (.@fourth_possible) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
 		Job_Options(.@job_opt, roclass(.@noupper_eac|EAJL_FOURTH));
 	}
 
-	// Whether the character can become renewal (baby) expanded class : Expanded Super Novice
+	// Expanded Super Novice
 	if (.RenewalExpanded &&
-	   (.@eac&EAJ_UPPERMASK) == EAJ_SUPER_NOVICE && // is Super Novice
-	   !(eaclass()&EAJL_THIRD) ) {			// not already Expanded SN
-		// (Baby) Super Novice to Expanded (Baby) Super Novice
-		if( !Is_Baby(.@eac) || (.BabyClass && .BabyExpanded) ) {
-			// .BabyClass & .BabyExpanded must be enabled if the is a baby
+		(.@eac&EAJ_UPPERMASK) == EAJ_SUPER_NOVICE &&
+		!(eaclass()&EAJL_THIRD)) {
+
+		if (!Is_Baby(.@eac) || (.BabyClass && .BabyExpanded)) {
 			Require_Level(.Req_Exp_SNOVI[0], .Req_Exp_SNOVI[1]);
-			Job_Options(.@job_opt,roclass(.@eac|EAJL_THIRD)); // Expanded SN is "third" cls
+			Job_Options(.@job_opt, roclass(.@eac|EAJL_THIRD));
 		}
 	}
 
-	// babies dont get to become 4th jobs
+	// Night Watch
 	if (.TraitExpanded && .@eac == EAJ_REBELLION) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_NIGHT_WATCH));	// .@eac|EAJL_THIRD
+		Job_Options(.@job_opt, roclass(EAJ_NIGHT_WATCH));
 	}
 
+	// Shinkiro / Shiranui
 	if (.TraitExpanded && .@eac == EAJ_KAGEROUOBORO) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_SHINKIROSHIRANUI));	// .@eac|EAJL_THIRD
+		Job_Options(.@job_opt, roclass(EAJ_SHINKIROSHIRANUI));
 	}
 
+	// Hyper Novice
 	if (.TraitExpanded && .@eac == EAJ_SUPER_NOVICE_E) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_HYPER_NOVICE));	// .@eac|EAJL_FOURTH
+		Job_Options(.@job_opt, roclass(EAJ_HYPER_NOVICE));
 	}
 
+	// Spirit Handler
 	if (.TraitExpanded && .@eac == EAJ_SUMMONER) {
 		Require_Level(.Req_SHandler[0], .Req_SHandler[1]);
-		Job_Options(.@job_opt, roclass(EAJ_SPIRIT_HANDLER));	// .@eac|EAJL_2_1
+		Job_Options(.@job_opt, roclass(EAJ_SPIRIT_HANDLER));
 	}
 
+	// Sky Emperor
 	if (.TraitExpanded && .@eac == EAJ_STAR_EMPEROR) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_SKY_EMPEROR));	// .@eac|EAJL_FOURTH
+		Job_Options(.@job_opt, roclass(EAJ_SKY_EMPEROR));
 	}
 
+	// Soul Ascetic
 	if (.TraitExpanded && .@eac == EAJ_SOUL_REAPER) {
 		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_SOUL_ASCETIC));	// .@eac|EAJL_FOURTH
+		Job_Options(.@job_opt, roclass(EAJ_SOUL_ASCETIC));
 	}
 
-	// Whether the character can become renewal (baby) expanded class - a class above level 99 without trait points : Rebellion, Kagerou/Oboro, Star Emperor, Soul Reaper
-	if (.RenewalExpanded) {
-		// .BabyClass & .BabyExpanded must be enabled if the is a baby
-		if( !Is_Baby(.@eac) || (.BabyClass && .BabyExpanded) ) {
-			switch (.@nobaby_eac) {
-				case EAJ_SOULLINKER:
-				case EAJ_STAR_GLADIATOR:
-					// (Baby) Soul Linker to (Baby) Soul Reaper
-					// (Baby) Star Gladiator to (Baby) Star Emperor
-					// Star Emperor and Soul Reaper are considered as 3rd class
-					Require_Level(.Req_Third[0], .Req_Third[1]);
-					Job_Options(.@job_opt, roclass(.@eac|EAJL_THIRD));
-					break;
-				case EAJ_NINJA:
-				case EAJ_GUNSLINGER:
-					// (Baby) Ninja to (Baby) Kagerou / Oboro
-					// (Baby) Gunslinger to (Baby) Rebellion
-					// Kagerou, Oboro, Rebellion are considered as 2-1 class
-					Require_Level(.Req_Exp_NJ_GS[0], .Req_Exp_NJ_GS[1]);
-					Job_Options(.@job_opt, roclass(.@eac|EAJL_2_1));
-					break;
-			}
-		}
-	}
+	// Expanded classes: Druid > Karnos > Alitea
+	// Novice -> Druid
+	// Druid -> Karnos
+	// Karnos -> Alitea
 
-	// Classes Personalizadas do evolucao.txt - Summoner -> Druid -> Karnos -> Alitea
-	// So aplicavel quando Summoner é uma 2ª classe (nao classe inicial)
-	// Requisitos conforme evolucao.txt: Summoner->Druid usa 99/50, Druid->Karnos usa 200/70, Karnos->Alitea usa 200/70
-	if (.RenewalClass && BaseJob == Job_Summoner && (.@eac&EAJL_2) && !(.@eac&EAJL_THIRD)) {
-		Require_Level(.Req_Third[0], .Req_Third[1]);
-		Job_Options(.@job_opt, .Job_Druid);
-	}
-	if (.RenewalClass && BaseJob == .Job_Druid && (.@eac&EAJL_2) && !(.@eac&EAJL_THIRD)) {
-		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
+	// Druid -> Karnos
+	if (Class == .Job_Druid) {
+		Require_Level(.Req_Druid_Karnos[0], .Req_Druid_Karnos[1]);
 		Job_Options(.@job_opt, .Job_Karnos);
 	}
-	if (.TraitClass && BaseJob == .Job_Karnos && (.@eac&EAJL_2) && !(.@eac&EAJL_FOURTH)) {
-		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
+
+	// Baby Druid -> Baby Karnos
+	if (Class == .Job_Druid_B) {
+		Require_Level(.Req_Druid_Karnos[0], .Req_Druid_Karnos[1]);
+		Job_Options(.@job_opt, .Job_Karnos_B);
+	}
+
+	// Karnos -> Alitea
+	if (Class == .Job_Karnos) {
+		Require_Level(.Req_Karnos_Alitea[0], .Req_Karnos_Alitea[1]);
 		Job_Options(.@job_opt, .Job_Alitea);
 	}
 
-	// Player is Job_Novice, Job_Novice_High or Job_Baby
-	// Also handle Summoner as starting class (if server config allows it)
-	if ((.@first_eac == EAJ_NOVICE && .@second_eac != EAJ_SUPER_NOVICE) || 
+	//========================================================
+	// First job change: Novice
+	//========================================================
+
+	if ((.@first_eac == EAJ_NOVICE && .@second_eac != EAJ_SUPER_NOVICE) ||
 		(BaseClass == Job_Summoner && !(.@eac&EAJL_2))) {
-		// MAPID_NOVICE, MAPID_SUPER_NOVICE, MAPID_NOVICE_HIGH, MAPID_BABY, or Summoner as starting class
+
 		Require_Level(.Req_First[0], .Req_First[1]);
-		switch(Class) {
+
+		switch (Class) {
 			case Job_Novice:
 			case Job_Summoner:
-				// First job change (Novice or Summoner as starting class)
-				Job_Options(.@job_opt,Job_Swordman,Job_Mage, Job_Archer, Job_Acolyte, Job_Merchant, Job_Thief,Job_Taekwon, Job_Gunslinger, Job_Ninja);
-				if( .BabyNovice )
+				Job_Options(.@job_opt,
+					Job_Swordman,
+					Job_Mage,
+					Job_Archer,
+					Job_Acolyte,
+					Job_Merchant,
+					Job_Thief,
+					Job_Taekwon,
+					Job_Gunslinger,
+					Job_Ninja,
+					.Job_Druid);
+
+				if (.BabyNovice)
 					Job_Options(.@job_opt, Job_Baby);
 				break;
+
 			case Job_Novice_High:
-				// Job change after rebirth
-				if( .LastJob && lastJob )
-					Job_Options(.@job_opt,roclass((eaclass(lastJob)&EAJ_BASEMASK)|EAJL_UPPER));
+				if (.LastJob && lastJob)
+					Job_Options(.@job_opt, roclass((eaclass(lastJob)&EAJ_BASEMASK)|EAJL_UPPER));
 				else
-					Job_Options(.@job_opt, Job_Swordman_High, Job_Mage_High, Job_Archer_High,Job_Acolyte_High, Job_Merchant_High, Job_Thief_High);
+					Job_Options(.@job_opt,
+						Job_Swordman_High,
+						Job_Mage_High,
+						Job_Archer_High,
+						Job_Acolyte_High,
+						Job_Merchant_High,
+						Job_Thief_High);
 				break;
+
 			case Job_Baby:
-				if( !.BabyClass )
+				if (!.BabyClass)
 					break;
-				// First job change as a baby
-				Job_Options(.@job_opt, Job_Baby_Swordman, Job_Baby_Mage,Job_Baby_Archer,Job_Baby_Acolyte, Job_Baby_Merchant,Job_Baby_Thief);
-				if( .BabyExpanded )
-					Job_Options(.@job_opt, Job_Super_Baby, Job_Baby_Taekwon,Job_Baby_Gunslinger, Job_Baby_Ninja);
-				if( .BabySummoner )
+
+				Job_Options(.@job_opt,
+					Job_Baby_Swordman,
+					Job_Baby_Mage,
+					Job_Baby_Archer,
+					Job_Baby_Acolyte,
+					Job_Baby_Merchant,
+					Job_Baby_Thief);
+
+				if (.BabyExpanded)
+					Job_Options(.@job_opt,
+						Job_Super_Baby,
+						Job_Baby_Taekwon,
+						Job_Baby_Gunslinger,
+						Job_Baby_Ninja,
+						.Job_Druid_B);
+
+				if (.BabySummoner)
 					Job_Options(.@job_opt, Job_Baby_Summoner);
 				break;
+
 			default:
 				mes "Ocorreu um erro.";
 				close;
 		}
-	} else if( Is_First_Cls(.@eac) || 				// First Class
-		   Is_First_Cls(.@eac&(~EAJL_UPPER)) ||	// Trans. First Cls
-		   (.BabyClass && Is_First_Cls(.@nobaby_eac)) ) {	// Baby First Cls
-		// Player is First Class (not Novice)
-		// most jobs should have two options here  (2-1 and 2-2)
-		.@class1 = roclass(.@eac|EAJL_2_1); // 2-1
-		.@class2 = roclass(.@eac|EAJL_2_2); // 2-2
-		if(.LastJob && lastJob && (.@eac&EAJL_UPPER)) {
-			// Player is rebirth Cls and linear class changes are enforced
+	} else if (Is_First_Cls(.@eac) ||
+		Is_First_Cls(.@eac&(~EAJL_UPPER)) ||
+		(.BabyClass && Is_First_Cls(.@nobaby_eac))) {
+
+		.@class1 = roclass(.@eac|EAJL_2_1);
+		.@class2 = roclass(.@eac|EAJL_2_2);
+
+		if (.LastJob && lastJob && (.@eac&EAJL_UPPER)) {
 			Require_Level(.Req_Second[0], .Req_Second[1]);
 			Job_Options(.@job_opt, lastJob + Job_Novice_High);
 		} else {
-			// Class is not enforced, player can decide.
-			if( .@class1 > 0 ) { // 2-1
+			if (.@class1 > 0) {
 				Require_Level(.Req_Second[0], .Req_Second[1]);
 				Job_Options(.@job_opt, .@class1);
 			}
-			if( .@class2 > 0 ) { // 2-2
+
+			if (.@class2 > 0) {
 				Require_Level(.Req_Second[0], .Req_Second[1]);
 				Job_Options(.@job_opt, .@class2);
 			}
 		}
 	}
 
-	// Displaying the Job Menu defined by .@job_opt.
-	// .@job_opt should not be changed below this line.
 	function Job_Menu;
 	Job_Menu(.@job_opt);
 	close;
 
-// Displays the job menu
-function	Job_Menu	{
-	// getarg(0) is the .@job_opt array holding all available job changes.
+//============================================================
+// Job Menu
+//============================================================
+
+function Job_Menu {
 	function Confirm_Change;
-	while(true) {
-		.@opt_cnt =  getarraysize(getarg(0));
-		if( .@opt_cnt <= 0 ) {
-			mes "Não há mais classes disponíveis.";
+
+	while (true) {
+		.@opt_cnt = getarraysize(getarg(0));
+
+		if (.@opt_cnt <= 0) {
+			mes "N�o h� mais classes dispon�veis.";
 			close;
 		}
 
-		.@selected = 0; // Just a single job class given, no select needed
+		.@selected = 0;
+
 		if (.@opt_cnt > 1) {
-			// Multiple job classes given. Select one and save it to .@class
-			// After that confirm .@class
 			mes "Selecione uma classe.";
 			.@menu$ = "";
+
 			for (.@i = 0; .@i < .@opt_cnt; .@i++) {
-				if( getelementofarray(getarg(0), .@i) == Job_Novice_High)
+				if (getelementofarray(getarg(0), .@i) == Job_Novice_High)
 					.@jobname$ = "^0055FFRenascimento^000000";
 				else
 					.@jobname$ = jobname(getelementofarray(getarg(0), .@i));
+
 				.@menu$ = .@menu$ + "~" + .@jobname$ + ":";
 			}
-			.@menu$ = .@menu$+"~^777777Cancelar^000000";
+
+			.@menu$ = .@menu$ + "~^777777Cancelar^000000";
 			.@selected = select(.@menu$) - 1;
-			if( .@selected < 0 || .@selected >= .@opt_cnt )
+
+			if (.@selected < 0 || .@selected >= .@opt_cnt)
 				close;
+
 			next;
 			mes .NPCName$;
 		}
+
 		.@class = getelementofarray(getarg(0), .@selected);
+
 		if ((.@class == Job_Super_Novice || .@class == Job_Super_Baby) && BaseLevel < .SNovice) {
-			mes "É necessário um nível base de " + .SNovice + " para se tornar um(a) " + jobname(.@class) + ".";
+			mes "� necess�rio um n�vel base de " + .SNovice + " para se tornar um(a) " + jobname(.@class) + ".";
 			return;
 		}
-		// Confirm the Class
+
 		Confirm_Change(.@class, .@opt_cnt > 1);
 		next;
 		mes .NPCName$;
@@ -428,16 +427,23 @@ function	Job_Menu	{
 	return;
 }
 
-// Executes the actual jobchange and closes.
-function	Job_Change	{
+//============================================================
+// Job Change
+//============================================================
+
+function Job_Change {
 	.@previous_class = Class;
 	.@to_cls = getarg(0);
+
 	next;
 	mes .NPCName$;
-	mes "Agora você é " + callfunc("F_InsertArticle", jobname(.@to_cls)) + "!";
+	mes "Agora voc� � " + callfunc("F_InsertArticle", jobname(.@to_cls)) + "!";
+
 	if (.@to_cls == Job_Novice_High && .LastJob)
-		lastJob = Class; // Saves the lastJob for rebirth
+		lastJob = Class;
+
 	jobchange .@to_cls;
+
 	if (.@to_cls == Job_Novice_High)
 		resetlvl(1);
 	else if (.@to_cls == Job_Baby) {
@@ -445,184 +451,165 @@ function	Job_Change	{
 		resetskill;
 		set SkillPoint,0;
 	}
+
 	specialeffect2 EF_ANGEL2;
 	specialeffect2 EF_ELECTRIC;
+
 	if (.@previous_class != Class) {
 		if (.Platinum)
 			callfunc "F_GetPlatinumSkills";
 		if (.GetJobEquip)
 			Get_Job_Equip();
 	}
-	close; // Always closes after the change
+	close;
 }
 
-function	Confirm_Change	{
-	// Player confirms he want to change into .@class
+//============================================================
+// Confirm Change
+//============================================================
+
+function Confirm_Change {
 	.@class = getarg(0, -1);
 	.@back = getarg(1, false);
-	if( .@class < 0 || eaclass(.@class) == -1 ) {
+
+	if (.@class < 0 || eaclass(.@class) == -1) {
 		mes "Erro de classe desconhecida.";
 		close;
 	}
+
 	mes "Deseja mudar para a classe ^0055FF"+jobname(.@class)+"^000000?";
 	.@job_option$ = " ~ Mudar para a classe ^0055FF"+jobname(.@class)+"^000000";
-	if( .@class == Job_Novice_High)
+
+	if (.@class == Job_Novice_High)
 		.@job_option$ = " ~ ^0055FFRenascimento^000000";
-	if (select(.@job_option$+":~ ^777777" + ((.@back) ?"Voltar" : "Cancelar") + "^000000") == 1) {
+
+	if (select(.@job_option$+":~ ^777777" + ((.@back) ? "Voltar" : "Cancelar") + "^000000") == 1)
 		Job_Change(.@class);
-	}
+
 	if (!.@back)
-		close; // "Cancel" pressed
+		close;
+
 	return;
 }
 
-// Function which gives a job related item to the player
-// the items are the rewards from the original job change quests
-function	Get_Job_Equip	{
-	// Note: The item is dropping, when the player can't hold it.
-	// But that's better than not giving the item at all.
+//============================================================
+// Job Equip
+//============================================================
+
+function Get_Job_Equip {
 	.@eac = eaclass();
-	if( .@eac&EAJL_FOURTH ) {
-		// Fourth Class Items
-		getitem 490087,1; // Hourglass Necklace
-	} else if( .@eac&EAJL_THIRD ) {
-		// Third Class Items
-		getitem 2795,1;	//	Green Apple Ring for every 3rd Class
+
+	if (.@eac&EAJL_FOURTH) {
+		getitem 490087,1;
+	} else if (.@eac&EAJL_THIRD) {
+		getitem 2795,1;
+
 		switch(BaseJob) {
-			case Job_Knight:
-				getitem 5746,1;	break;	//	Rune Circlet [1]
-			case Job_Wizard:
-				getitem 5753,1;	break;	//	Magic Stone Hat [1]
-			case Job_Hunter:
-				getitem 5748,1;	break;	//	Sniper Goggle [1]
-			case Job_Priest:
-				getitem 5747,1;	break;	//	Mitra [1]
-			case Job_Blacksmith:
-				getitem 5749,1;	break;	//	Driver Band [1]
-			case Job_Assassin:
-				getitem 5755,1;	break;	//	Silent Executor [1]
-			case Job_Crusader:
-				getitem 5757,1;	break;	//	Dip Schmidt Helm [1]
-			case Job_Sage:
-				getitem 5756,1;	break;	//	Wind Whisper [1]
-			case Job_Bard:
-				getitem 5751,1;	break;	//	Maestro Song's Hat [1]
-			case Job_Dancer:
-				getitem 5758,1;	break;	//	Dying Swan [1]
-			case Job_Monk:
-				getitem 5754,1;	break;	//	Blazing Soul [1]
-			case Job_Alchemist:
-				getitem 5752,1;	break;	//	Midas Whisper[1]
+			case Job_Knight:	getitem 5746,1; break;
+			case Job_Wizard:	getitem 5753,1; break;
+			case Job_Hunter:	getitem 5748,1; break;
+			case Job_Priest:	getitem 5747,1; break;
+			case Job_Blacksmith:	getitem 5749,1; break;
+			case Job_Assassin:	getitem 5755,1; break;
+			case Job_Crusader:	getitem 5757,1; break;
+			case Job_Sage:	getitem 5756,1; break;
+			case Job_Bard:	getitem 5751,1; break;
+			case Job_Dancer:	getitem 5758,1; break;
+			case Job_Monk:	getitem 5754,1; break;
+			case Job_Alchemist:	getitem 5752,1; break;
 			case Job_Rogue:
-				getitem 5750,1; 		//	Shadow Handicraft [1]
-				getitem 6121,1;			//	Makeover Brush
-				getitem 6122,1;	break;	//	Paint Brush
+				getitem 5750,1;
+				getitem 6121,1;
+				getitem 6122,1;
+				break;
 		}
 	} else if (.@eac&EAJL_2) {
-		// Second Class (And not Third Class)
 		switch(BaseJob) {
-			case Job_Knight:
-				getitem 1163,1;	break;	//	Claymore [0]
-			case Job_Priest:
-				getitem 1522,1;	break;	//	Stunner [0]
-			case Job_Wizard:
-				getitem 1617,1;	break;	//	Survivor's Rod [0]
-			case Job_Blacksmith:
-				getitem 1360,1;	break;	//	Two-Handed-Axe [1]
-			case Job_Hunter:
-				getitem 1718,1;	break;	//	Hunter Bow [0]
-			case Job_Assassin:
-				getitem 1254,1;	break;	//	Jamadhar [0]
-			case Job_Crusader:
-				getitem 1410,1;	break;	//	Lance [0]
-			case Job_Monk:
-				getitem 1807,1;	break;	//	Fist [0]
-			case Job_Sage:
-				getitem 1550,1;	break;	//	Book [3]
-			case Job_Rogue:
-				getitem 1222,1;	break;	//	Damascus [1]
-			case Job_Alchemist:
-				getitem 1126,1;	break;	//	Saber [2]
-			case Job_Bard:
-				getitem 1907,1;	break;	//	Guitar [0]
-			case Job_Dancer:
-				getitem 1960,1;	break;	//	Whip [1]
-			case Job_Super_Novice:
-				getitem 1208,1;	break;	//	Main Gauche [4]
-			case Job_Star_Gladiator:
-				getitem 1550,1;	break;	//	Book [3]
-			case Job_Soul_Linker:
-				getitem 1617,1;	break;	//	Survivor's Rod [0]
+			case Job_Knight:	getitem 1163,1; break;
+			case Job_Priest:	getitem 1522,1; break;
+			case Job_Wizard:	getitem 1617,1; break;
+			case Job_Blacksmith:	getitem 1360,1; break;
+			case Job_Hunter:	getitem 1718,1; break;
+			case Job_Assassin:	getitem 1254,1; break;
+			case Job_Crusader:	getitem 1410,1; break;
+			case Job_Monk:	getitem 1807,1; break;
+			case Job_Sage:	getitem 1550,1; break;
+			case Job_Rogue:	getitem 1222,1; break;
+			case Job_Alchemist:	getitem 1126,1; break;
+			case Job_Bard:	getitem 1907,1; break;
+			case Job_Dancer:	getitem 1960,1; break;
+			case Job_Super_Novice:	getitem 1208,1; break;
+			case Job_Star_Gladiator:	getitem 1550,1; break;
+			case Job_Soul_Linker:	getitem 1617,1; break;
 		}
 	} else {
-		// Neither Second or Third Cls
-		// => First Cls or not covered by the switch
 		switch(BaseClass) {
-			case Job_Swordman:
-				getitem 1108,1;	break;	//	Blade [4]
-			case Job_Mage:
-				getitem 1602,1;	break;	//	Rod [4]
-			case Job_Archer:
-				getitem 1705,1;	break;	//	Composite Bow [4]
-			case Job_Acolyte:
-				getitem 1505,1;	break;	//	Mace [4]
-			case Job_Merchant:
-				getitem 1302,1;	break;	//	Axe [4]
-			case Job_Thief:
-				getitem 1208,1;	break;	//	Main Gauche [4]
-			case Job_Gunslinger:
-				getitem 13101,1; break;	//	Six Shooter [2]
-			case Job_Ninja:
-				getitem 13010,1; break;	//	Asura [2]
+			case Job_Swordman:	getitem 1108,1; break;
+			case Job_Mage:	getitem 1602,1; break;
+			case Job_Archer:	getitem 1705,1; break;
+			case Job_Acolyte:	getitem 1505,1; break;
+			case Job_Merchant:	getitem 1302,1; break;
+			case Job_Thief:	getitem 1208,1; break;
+			case Job_Gunslinger:	getitem 13101,1; break;
+			case Job_Ninja:	getitem 13010,1; break;
 		}
 	}
 	return;
 }
 
+//============================================================
+// OnInit
+//============================================================
+
 OnInit:
-	// Initialisation, do not edit these
 	.NPCName$ = "[Job Master]";
-	
+
 	// Settings
-	.TraitClass = true;				// Habilitar classes de traços para trabalhos normais como Sacerdote, Arqueiro, Mago, Mercador, Espadachim e Gatuno? Classes de traços são classes com pontos de traço (quarta classe de trabalhos normais).
-	.TraitExpanded = true;			// Ativar classes de características expandidas: Hyper Novice, Night Watch, Shinkiro/Shiranui, Spirit Handler, Sky Emperor, Soul Ascetic?
-	.RenewalClass = true;			// Habilitar classes Renovação (somente trabalhos normais)? Classes Renovação são classes acima do Nível Base 100 sem pontos de traço (terceira classe de trabalhos normais).
-	.RebirthClass = true;			// Habilitar classes Renascidas (apenas para trabalhos normais)?
-	.RenewalExpanded = true;		// Ativar classes expandidas renovação: Ex. Super Novice, Rebellion, Kagerou/Oboro, Star Emperor, Soul Reaper?
-	.BabyNovice = true;				// Habilitar classes para Mini Aprendiz? Desabilite se preferir que o jogador precise de um responsável para conseguir um classe para o Mini.
-	.BabyClass = true;				// Habilitar classes Mini?
-	.BabyRenewal = true;			// Habilitar classes Mini Renovação?
-	.BabyExpanded = true;			// Habilitar classes expandidas para Mini: Ex.: Mini Ninja, Mini Taekwon, etc.
-	.BabySummoner = true;			// Habilitar Mini Invocador?
-	.LastJob = true;				// Impor mudanças lineares de classe?
-	.SkillPointCheck = true;		// Obrigar o jogador a usar todos os seus pontos de habilidade?
-	.Platinum = true;				// Obter habilidades de platina automaticamente?
-	.GetJobEquip = true;			// Receber equipamento de trabalho (principalmente armas) ao mudar de classe?
+	.TraitClass = true;
+	.TraitExpanded = true;
+	.RenewalClass = true;
+	.RebirthClass = true;
+	.RenewalExpanded = true;
+	.BabyNovice = true;
+	.BabyClass = true;
+	.BabyRenewal = true;
+	.BabyExpanded = true;
+	.BabySummoner = true;
+	.LastJob = true;
+	.SkillPointCheck = true;
+	.Platinum = true;
+	.GetJobEquip = true;
 
 	// Level Requirements
-	setarray .Req_First[0],1,10; 		// Nível básico mínimo, nível de trabalho para se tornar Primeira classe
-	setarray .Req_Second[0],1,40; 		// Nível básico mínimo, nível de trabalho para se tornar Segunda classe
-	setarray .Req_Rebirth[0],99,50;		// Nível base e classe mínimos para o renascimento
-	setarray .Req_Third[0],99,50;		// Nível base e classe mínimos para mudança para terceira classe, Star Gladiator, Soul Linker
-	setarray .Req_Fourth[0],200,70;		// Nível base e classe mínimos para mudar para a quarta classe
-	setarray .Req_Exp_NJ_GS[0],99,70; 	// Nível básico mínimo, nível de trabalho para se tornarNinja -> Kagerou/Oboro, Gunslinger -> Rebellion
-	setarray .Req_Exp_SNOVI[0],99,99; 	// Nível básico mínimo, nível de trabalho para se tornarExpanded Super Novice
-	setarray .Req_SHandler[0],200,70;	// Nível básico mínimo, nível de trabalho para se tornarSpirit Handler
-	.SNovice = 45;					// Minimum base level to turn into Super Novice
+	setarray .Req_First[0],1,10;
+	setarray .Req_Second[0],1,40;
+	setarray .Req_Rebirth[0],99,50;
+	setarray .Req_Third[0],99,50;
+	setarray .Req_Fourth[0],200,70;
+	setarray .Req_Exp_NJ_GS[0],99,70;
+	setarray .Req_Exp_SNOVI[0],99,99;
+	setarray .Req_SHandler[0],200,70;
 
-	// Classes Novas
+	.SNovice = 45;
+
+	// Official Expanded Classes
 	.Job_Druid = 4351;
 	.Job_Druid_B = 4352;
 	.Job_Karnos = 4353;
 	.Job_Karnos_B = 4354;
 	.Job_Alitea = 4355;
 
+	// Official class requirements
+	setarray .Req_Druid_Karnos[0],99,70;
+	setarray .Req_Karnos_Alitea[0],200,70;
+
 	// Setting adjustments by PACKETVER
-	if( PACKETVER < 20161207 ) {
-		if( .BabyExpanded )
+	if (PACKETVER < 20161207) {
+		if (.BabyExpanded)
 			debugmes "jobmaster: BabyExpanded is disabled due to outdated PACKETVER.";
-		if( .BabySummoner )
+		if (.BabySummoner)
 			debugmes "jobmaster: BabySummoner is disabled due to outdated PACKETVER.";
+
 		.BabyExpanded = false;
 		.BabySummoner = false;
 	}
