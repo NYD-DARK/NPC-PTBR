@@ -75,7 +75,7 @@ OnGuildBreak:
 	disablenpc "Kafra Employee#"+substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
 	setcastledata strnpcinfo(2),CD_GUILD_ID,0;
 	sleep 7000;
-	announce "Base da Guilda ["+getcastlename(strnpcinfo(2))+"] has been abandoned.",0;
+	announce "A Base da Guilda ["+getcastlename(strnpcinfo(2))+"] foi abandonada.",0;
 	donpcevent strnpcinfo(0)+"::OnRecvCastle2";
 	end;
 
@@ -207,7 +207,7 @@ OnTreasureDied:
 -	script	Steward#template	-1,{
 	set .@GID, getcastledata(strnpcinfo(4),CD_GUILD_ID);
 	if (!.@GID) {
-		mes "[ Steward ]";
+		mes "[Mordomo]";
 		mes "Aguardo pelo mestre";
 		mes "que o destino escolherá";
 		mes "para mim. Você acha que tem";
@@ -216,7 +216,7 @@ OnTreasureDied:
 		close;
 	}
 	if (is_guild_leader(.@GID) == false) {
-		mes "[ Steward ]";
+		mes "[Mordomo]";
 		mes "Hmpf. Suas ameaças não";
 		mes "me assustam! Guardiões, expulsem";
 		mes "este infiel daqui!";
@@ -225,7 +225,7 @@ OnTreasureDied:
 		mes "o único e exclusivo ^FF0000"+getguildmaster(.@GID)+"^000000.";
 		close;
 	}
-	mes "[ Steward ]";
+	mes "[Mordomo]";
 	mes "Ah, Mestre ^FF0000"+getguildmaster(.@GID)+"^000000...";
 	mes "Como posso servi-lo hoje?";
 	mes "Havia algum aspecto da";
@@ -234,20 +234,20 @@ OnTreasureDied:
 	next;
 	switch(select("Resumo da Fortaleza:Investir no Crescimento Comercial:Investir no Crescimento da Defesa:Contratar/Demitir Equipe de Armazém:Ir para a sala do Mestre")) {
 	case 1:
-		mes "[ Steward ]";
+		mes "[Mordomo]";
 		mes "O nível de Crescimento Comercial";
-		mes "da fortaleza é ^0000ff"+getcastledata(strnpcinfo(4),CD_CURRENT_ECONOMY)+".";
+		mes "da fortaleza é ^0000ff"+getcastledata(strnpcinfo(4),CD_CURRENT_ECONOMY)+"^000000.";
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY) > 0) {
 			mes "Da última vez, você investiu no";
-			mes "Crescimento Comercial"+getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY)+".";
+			mes "Crescimento Comercial "+getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY)+".";
 		}
 		next;
-		mes "[ Steward ]";
+		mes "[Mordomo]";
 		mes "O nível de proteção da";
-		mes "nossa fortaleza é"+getcastledata(strnpcinfo(4),CD_CURRENT_DEFENSE)+".";
+		mes "nossa fortaleza é "+getcastledata(strnpcinfo(4),CD_CURRENT_DEFENSE)+".";
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE) > 0) {
 			mes "Da última vez, você investiu";
-			mes "na defesa"+getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE)+"vezes.";
+			mes "na defesa "+getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE)+" vezes.";
 		}
 		mes " ";
 		mes "Isso é tudo, mestre.";
@@ -265,7 +265,7 @@ OnTreasureDied:
 		}
 		// Quadruple the cost of investing if you've already invested once.
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY)) set .@eco_invest,.@eco_invest*4;
-		mes "[ Steward ]";
+		mes "[Mordomo]";
 		mes "Aumentar o crescimento";
 		mes "comercial da fortaleza";
 		mes "aumentará a quantidade de";
@@ -273,7 +273,7 @@ OnTreasureDied:
 		mes "Investir no crescimento comercial";
 		mes "ajudará o futuro da guilda.";
 		next;
-		mes "[ Steward ]";
+		mes "[Mordomo]";
 		mes "Você pode fazer um investimento";
 		mes "por dia, mas pode fazer";
 		mes "dois investimentos se pagar";
@@ -282,7 +282,7 @@ OnTreasureDied:
 		mes "mas pode ser bem caro.";
 		next;
 		if (.@Economy == 100) {
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "No entanto, o nível de";
 			mes "crescimento comercial da";
 			mes "fortaleza está em 100%. Não é possível";
@@ -291,7 +291,7 @@ OnTreasureDied:
 			close;
 		}
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY) >= 2) {
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Você já fez dois";
 			mes "investimentos hoje, então terá";
 			mes "que esperar até amanhã";
@@ -299,7 +299,7 @@ OnTreasureDied:
 			close;
 		}
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY) == 0) {
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Você deve pagar ^FF0000"+.@eco_invest+"^000000 Zenys";
 			mes "para fazer um investimento.";
 			mes "Você deseja investir no";
@@ -307,7 +307,7 @@ OnTreasureDied:
 			mes "desta fortaleza agora?";
 		}
 		else {
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Você deve pagar ^FF0000"+.@eco_invest+"^000000";
 			mes "mais Zenys para fazer um segundo";
 			mes "investimento hoje. Você vai";
@@ -317,7 +317,7 @@ OnTreasureDied:
 		switch(select("Investir no Crescimento Comercial:Cancelar")) {
 		case 1:
 			if (getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY) >= 2) {
-				mes "[ Steward ]";
+				mes "[Mordomo]";
 				mes "Você já fez dois";
 				mes "investimentos hoje, então terá";
 				mes "que esperar até amanhã";
@@ -325,7 +325,7 @@ OnTreasureDied:
 				close;
 			}
 			if (Zeny < .@eco_invest) {
-				mes "[ Steward ]";
+				mes "[Mordomo]";
 				mes "Sinto muito, Mestre, mas";
 				mes "você não tem Zeny suficiente";
 				mes "para fazer um investimento";
@@ -334,14 +334,14 @@ OnTreasureDied:
 			}
 			set Zeny, Zeny-.@eco_invest;
 			setcastledata strnpcinfo(4),CD_INVESTED_ECONOMY,getcastledata(strnpcinfo(4),CD_INVESTED_ECONOMY)+1;
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Um uso sábio dos fundos";
 			mes "da guilda, Mestre. Podemos esperar";
 			mes "ver os resultados deste";
 			mes "investimento até amanhã.";
 			close;
 		case 2:
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Como desejar, Mestre.";
 			close;
 		}
@@ -358,7 +358,7 @@ OnTreasureDied:
 		}
 		// Quadruple the cost of investing if you've already invested once.
 		if (getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE)) set .@def_invest,.@def_invest*4;
-		mes "[ Steward ]";
+		mes "[Mordomo]";
 		mes "Investir na defesa da nossa";
 		mes "fortaleza aumentará a";
 		mes "durabilidade dos nossos Guardiões";
@@ -366,13 +366,13 @@ OnTreasureDied:
 		mes "de cada vantagem para nos";
 		mes "proteger dos nossos inimigos.";
 		next;
-		mes "[ Steward ]";
+		mes "[Mordomo]";
 		mes "Você pode investir na defesa";
 		mes "uma vez por dia, mas se pagar";
 		mes "mais Zeny, pode investir";
 		mes "um máximo de duas vezes ao dia.";
 		next;
-		mes "[ Steward ]";
+		mes "[Mordomo]";
 		if (getcastledata(strnpcinfo(4),CD_CURRENT_DEFENSE) == 100) {
 			mes "O Nível de Defesa desta";
 			mes "fortaleza é 100% e não";
@@ -404,7 +404,7 @@ OnTreasureDied:
 		switch(select("Investir na Defesa:Cancelar")) {
 		case 1:
 			if (getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE) >= 2) {
-				mes "[ Steward ]";
+				mes "[Mordomo]";
 				mes "Mestre, você já investiu";
 				mes "na Defesa duas vezes";
 				mes "hoje. Você precisará esperar";
@@ -413,7 +413,7 @@ OnTreasureDied:
 				close;
 			}
 			if (Zeny < .@def_invest) {
-				mes "[ Steward ]";
+				mes "[Mordomo]";
 				mes "Sinto muito, Mestre, mas";
 				mes "você não tem Zeny suficiente";
 				mes "para fazer um investimento";
@@ -422,7 +422,7 @@ OnTreasureDied:
 			}
 			set Zeny, Zeny-.@def_invest;
 			setcastledata strnpcinfo(4),CD_INVESTED_DEFENSE,getcastledata(strnpcinfo(4),CD_INVESTED_DEFENSE)+1;
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Um uso sábio dos fundos";
 			mes "da guilda, Mestre. Aumentar";
 			mes "a frequência de tesouros";
@@ -430,13 +430,13 @@ OnTreasureDied:
 			mes "ajudará a todos nós.";
 			close;
 		case 2:
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Como desejar, Mestre.";
 			close;
 		}
 	case 4:
 		if (getcastledata(strnpcinfo(4),CD_ENABLED_KAFRA) == 1) {
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Você deseja dispensar a";
 			mes "Funcionária Kafra que";
 			mes "contratamos para a guilda?";
@@ -444,7 +444,7 @@ OnTreasureDied:
 			switch(select("Demitir:Cancelar")) {
 			case 1:
 				cutin "kafra_01",2;
-				mes "[ Hired Kafra Employee ]";
+				mes "[Funcionária Kafra Contratada]";
 				mes "Mestre, por favor, reconsidere!";
 				mes "Tenho trabalhado muito duro";
 				mes "pelo sucesso da guilda!";
@@ -454,14 +454,14 @@ OnTreasureDied:
 				next;
 				switch(select("Demitir:Cancelar")) {
 				case 1:
-					mes "[ Hired Kafra Employee ]";
+					mes "[Funcionária Kafra Contratada]";
 					mes "Por quê?! O que eu fiz";
 					mes "para merecer isso? Waaah~!";
 					next;
 					cutin "kafra_01",255;
 					break;
 				case 2:
-					mes "[ Hired Kafra Employee ]";
+					mes "[Funcionária Kafra Contratada]";
 					mes "Obrigado, Mestre!";
 					mes "Obedecerei a cada uma";
 					mes "de suas ordens o melhor que puder!";
@@ -470,7 +470,7 @@ OnTreasureDied:
 				}
 				break;
 			case 2:
-				mes "[ Steward ]";
+				mes "[Mordomo]";
 				mes "Ela trabalha muito duro,";
 				mes "na minha opinião. Era do";
 				mes "nosso melhor interesse";
@@ -479,7 +479,7 @@ OnTreasureDied:
 			}
 			disablenpc "Kafra Employee#"+strnpcinfo(2);
 			setcastledata strnpcinfo(4),CD_ENABLED_KAFRA,0;
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Aquela Funcionária Kafra";
 			mes "foi demitida. Vocês ficaram";
 			mes "realmente insatisfeitos com a";
@@ -487,7 +487,7 @@ OnTreasureDied:
 			close;
 		}
 		else {
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Você contratará uma";
 			mes "Funcionária Kafra para";
 			mes "servir nossa fortaleza? Você";
@@ -496,16 +496,15 @@ OnTreasureDied:
 			switch(select("Contratar:Cancelar")) {
 			case 1:
 				if (getgdskilllv(.@GID,10001) == 0) {
-					mes "[ Steward ]";
+					mes "[Mordomo]";
 					mes "Mestre, não podemos contratar";
 					mes "uma Funcionária Kafra porque";
 					mes "você ainda não obteve a";
 					mes "habilidade de guilda ^FF0000Contrato com Kafra^000000.";
-					mes "habilidade de guilda.";
 					close;
 				}
 				if (Zeny < 10000) {
-					mes "[ Steward ]";
+					mes "[Mordomo]";
 					mes "Mestre, não podemos contratar";
 					mes "uma Funcionária Kafra porque";
 					mes "não temos fundos suficientes";
@@ -515,7 +514,7 @@ OnTreasureDied:
 				set Zeny, Zeny-10000;
 				enablenpc "Kafra Employee#"+strnpcinfo(2);
 				setcastledata strnpcinfo(4),CD_ENABLED_KAFRA,1;
-				mes "[ Steward ]";
+				mes "[Mordomo]";
 				mes "Muito bem. Fechamos";
 				mes "um contrato com a Central";
 				mes "Kafra e contratamos uma";
@@ -523,7 +522,7 @@ OnTreasureDied:
 				mes "fortaleza. Aqui está ela~";
 				next;
 				cutin "kafra_01",2;
-				mes "[ Hired Kafra Employee ]";
+				mes "[Funcionária Kafra Contratada]";
 				mes "Como vai? Fui";
 				mes "enviada pela Matriz da";
 				mes "Kafra para servir às";
@@ -532,7 +531,7 @@ OnTreasureDied:
 				mes "seguir suas ordens, Mestre.";
 				next;
 				cutin "kafra_01",255;
-				mes "[ Steward ]";
+				mes "[Mordomo]";
 				mes "Nosso contrato expirará";
 				mes "após um mês, então devemos";
 				mes "pagar taxas adicionais para";
@@ -540,7 +539,7 @@ OnTreasureDied:
 				mes "a serviço de nossa guilda.";
 				close;
 			case 2:
-				mes "[ Steward ]";
+				mes "[Mordomo]";
 				mes "Como desejar, Mestre.";
 				mes "No entanto, sugiro contratar";
 				mes "uma Funcionária Kafra o quanto";
@@ -551,13 +550,13 @@ OnTreasureDied:
 			}
 		}
 	case 5:
-		mes "[ Steward ]";
+		mes "[Mordomo]";
 		mes "Deseja entrar na";
 		mes "Sala do Tesouro da Guilda?";
 		mes "Apenas você, o Líder da";
 		mes "Guilda, tem permissão para entrar.";
 		next;
-		mes "[ Steward ]";
+		mes "[Mordomo]";
 		mes "Lembre-se de abrir";
 		mes "as Caixas de Tesouro no";
 		mes "momento certo. Caso contrário, o";
@@ -566,7 +565,7 @@ OnTreasureDied:
 		next;
 		switch(select("Ir para a Sala do Tesouro:Cancelar")) {
 		case 1:
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Permita-me guiá-lo";
 			mes "pelo caminho secreto até";
 			mes "a Sala do Tesouro.";
@@ -586,7 +585,7 @@ OnTreasureDied:
 			warp strnpcinfo(4),.@i[0],.@i[1];
 			end;
 		case 2:
-			mes "[ Steward ]";
+			mes "[Mordomo]";
 			mes "Os itens na Sala do Tesouro";
 			mes "são produzidos uma vez ao dia.";
 			mes "Portanto, você deve obter";
@@ -620,8 +619,8 @@ OnStartArena:
 	// Disable Kafra
 	disablenpc "Kafra Employee#"+strnpcinfo(2);
 
-	announce "O ["+getguildname(.@GID)+"] guild conquered the ["+.@region$+" "+charat(strnpcinfo(2),3)+"] stronghold of "+getcastlename(strnpcinfo(4))+"!",bc_all|bc_woe;
-	mapannounce strnpcinfo(4),"The emperium has been shattered!",bc_map,"0x00FF00",FW_NORMAL,20,0,40;
+	announce "A guilda ["+getguildname(.@GID)+"] conquistou a fortaleza ["+.@region$+" "+charat(strnpcinfo(2),3)+"] de "+getcastlename(strnpcinfo(4))+"!",bc_all|bc_woe;
+	mapannounce strnpcinfo(4),"O Emperium foi despedaçado!",bc_map,"0x00FF00",FW_NORMAL,20,0,40;
 	donpcevent "Manager#"+strnpcinfo(4)+"::OnReset";
 	maprespawnguildid strnpcinfo(4),getcastledata(strnpcinfo(4),CD_GUILD_ID),2;
 	donpcevent "Manager#"+strnpcinfo(4)+"::OnRecvCastle2";
@@ -629,7 +628,7 @@ OnStartArena:
 	sleep 10000;
 	if (agitcheck2()) {
 		donpcevent "Manager#"+strnpcinfo(4)+"::OnChange";
-		mapannounce strnpcinfo(4),"Rebuild this stronghold's Guardian Stones and Fortress Gates to secure your guild's new aquisition!",bc_map,"0x00FF00",FW_NORMAL,20,0,40;
+		mapannounce strnpcinfo(4),"Reconstrua as Pedras Guardiãs e os Portões desta fortaleza para proteger a nova conquista da sua guilda!",bc_map,"0x00FF00",FW_NORMAL,20,0,40;
 	}
 	end;
 }
@@ -659,7 +658,7 @@ OnStartArena:
 		else {
 			if (!agitcheck2()) {
 				mes .@n$;
-				mes "Eu sou"+strnpcinfo(1)+", guardião deste";
+				mes "Eu sou "+strnpcinfo(1)+", guardião deste";
 				mes "castelo. Por ora,";
 				mes "tudo está tranquilo neste local.";
 				next;
@@ -765,7 +764,7 @@ OnStartArena:
 			}
 			else {
 				mes .@n$;
-				mes "Saudações,"+strcharinfo(0)+".";
+				mes "Saudações, "+strcharinfo(0)+".";
 				mes "Quais são suas ordens?";
 				next;
 				switch(select("Aumentar Defesa do Castelo:Relatório de Situação:Cancelar")) {
@@ -807,11 +806,11 @@ OnStartArena:
 					mes .@n$;
 					mes "Nosso status de defesa é...";
 					setarray .@status$[0],"^4D4DFFOperational","^FF0000Destroyed","^008000Repairing";
-					mes "1ª Pedra Guardiã:"+.@status$[getd("$agit_"+strnpcinfo(2)+"[0]")]+"^000000";
-					mes "2ª Pedra Guardiã:"+.@status$[getd("$agit_"+strnpcinfo(2)+"[1]")]+"^000000";
-					mes "1º Portão da Fortaleza:"+.@status$[getd("$agit_"+strnpcinfo(2)+"[2]")]+"^000000";
-					mes "2º Portão da Fortaleza:"+.@status$[getd("$agit_"+strnpcinfo(2)+"[3]")]+"^000000";
-					mes "3º Portão da Fortaleza:"+.@status$[getd("$agit_"+strnpcinfo(2)+"[4]")]+"^000000";
+					mes "1ª Pedra Guardiã: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[0]")]+"^000000";
+					mes "2ª Pedra Guardiã: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[1]")]+"^000000";
+					mes "1º Portão da Fortaleza: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[2]")]+"^000000";
+					mes "2º Portão da Fortaleza: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[3]")]+"^000000";
+					mes "3º Portão da Fortaleza: "+.@status$[getd("$agit_"+strnpcinfo(2)+"[4]")]+"^000000";
 					close;
 				case 3:
 					mes .@n$;
@@ -840,7 +839,7 @@ OnInit:
 	cutin "kafra_01",2;
 	set .@GID, getcastledata(strnpcinfo(4),CD_GUILD_ID);
 	if (getcharid(2) == .@GID && getgdskilllv(.@GID,10001)) {
-		mes "[Kafra Employee]";
+		mes "[Funcionária Kafra]";
 		mes "Bem-vindo, membro orgulhoso";
 		mes "da guilda ^FF0000"+GetGuildName(.@GID)+"^000000!";
 		mes "A Corporação Kafra está pronta";
@@ -849,22 +848,22 @@ OnInit:
 		switch(select("Usar Armazém:Usar Serviço de Teleporte:Alugar Carrinho:Cancelar")) {
 		case 1:
 			if(!callfunc("F_CanOpenStorage")){
-				mes "[Kafra Employee]";
+				mes "[Funcionária Kafra]";
 				mes "Sinto muito, mas você deve";
-				mes "ter pelo menos Aprendiz Perícia";
+				mes "ter pelo menos Habilidades Básicas";
 				mes "Nv. 6 para usar o Armazém.";
 			}
 			else openstorage;
 			break;
 		case 2:
-			mes "[Kafra Employee]";
+			mes "[Funcionária Kafra]";
 			mes "Por favor, informe seu";
 			mes "destino de teleporte.";
 			next;
 			switch(select("Rachel -> 200 z:Cancelar")) {
 			case 1:
 				if (Zeny < 200) {
-					mes "[Kafra Employee]";
+					mes "[Funcionária Kafra]";
 					mes "Sinto muito, mas você não";
 					mes "tem Zeny suficiente para pagar";
 					mes "a taxa de teletransporte. Poderia,";
@@ -883,19 +882,19 @@ OnInit:
 			break;
 		case 3:
 			if (BaseClass != Job_Merchant) {
-				mes "[Kafra Employee]";
+				mes "[Funcionária Kafra]";
 				mes "Sinto muito, mas o serviço de";
 				mes "aluguel de Carrinho só pode ser";
 				mes "usado por personagens das classes Mercador, Ferreiro";
 				mes "e Alquimista.";
 			}
 			else if (checkcart() == 1) {
-				mes "[Kafra Employee]";
+				mes "[Funcionária Kafra]";
 				mes "Hm? Você já";
 				mes "alugou um Carrinho.";
 			}
 			else {
-				mes "[Kafra Employee]";
+				mes "[Funcionária Kafra]";
 				mes "A taxa de aluguel de Carrinho";
 				mes "é 800 Zeny. Você gostaria";
 				mes "de alugar um Carrinho?";
@@ -903,7 +902,7 @@ OnInit:
 				switch(select("Alugar Carrinho:Cancelar")) {
 				case 1:
 					if (Zeny < 800) {
-						mes "[Kafra Employee]";
+						mes "[Funcionária Kafra]";
 						mes "Sinto muito, mas você não";
 						mes "tem Zeny suficiente para alugar";
 						mes "um de nossos Carrinhos.";
@@ -920,7 +919,7 @@ OnInit:
 			}
 			break;
 		case 4:
-			mes "[Kafra Employee]";
+			mes "[Funcionária Kafra]";
 			mes "Obrigado por usar o";
 			mes "Serviço Kafra. Onde quer";
 			mes "que você vá, a Kafra estará";
@@ -934,11 +933,11 @@ OnInit:
 		end;
 	}
 	else {
-		mes "[Kafra Employee]";
+		mes "[Funcionária Kafra]";
 		mes "Sinto muito, mas fui";
 		mes "contratada exclusivamente";
 		mes "para os membros da";
-		mes "^FF0000"+getguildname(.@GID)+"^000000 Guilda.";
+		mes "guilda ^FF0000"+getguildname(.@GID)+"^000000.";
 		mes "Você terá que pedir a outra";
 		mes "Funcionária Kafra para te ajudar...";
 		close2;
@@ -982,20 +981,20 @@ OnInit:
 			setarray .@stone$[0],"Elunium","Oridecon","Pedras";
 			set .@i, select("Elunium:Oridecon:Pedra")-1;
 			if (.@i == 2) set .@nice,.@nice+10;
-			mes "^3355FF"+.@stone$[.@i]+"foi";
+			mes "^3355FF"+.@stone$[.@i]+" foi";
 			mes "colocada no centro.^000000";
 			next;
 			set .@i, select("Elunium:Oridecon:Pedra")-1;
 			if (.@i == 0) set .@nice,.@nice+10;
 			mes "^3355FFVocê forrou o";
 			mes "lado de fora do centro";
-			mes "com um pouco de"+.@stone$[.@i]+".^000000";
+			mes "com um pouco de "+.@stone$[.@i]+".^000000";
 			next;
 			set .@i, select("Elunium:Oridecon:Pedra")-1;
 			if (.@i == 1) set .@nice,.@nice+10;
 			mes "^3355FFVocê cobriu o";
 			mes "restante dos materiais";
-			mes "com um pouco de"+.@stone$[.@i]+".^000000";
+			mes "com um pouco de "+.@stone$[.@i]+".^000000";
 			next;
 			mes "^3355FFAgora você precisa organizar";
 			mes "as Gemas encantadas";
@@ -1015,7 +1014,7 @@ OnInit:
 				mes "propriedades mágicas e poder.^000000";
 				next;
 				set .@j, select("Gema Vermelha:Gema Amarela:Gema Azul")-1;
-				mes "^3355FFVocê colocou a"+.@color$[.@j]+"Gema.^000000";
+				mes "^3355FFVocê colocou a Gema "+.@color$[.@j]+".^000000";
 				if (.@i == .@j) {
 					mes "^3355FFNo entanto, o Sistema de Reparo";
 					mes "da Pedra do Guardião falhou devido";
@@ -1059,10 +1058,10 @@ OnInit:
 						setd .@var$+"["+(.@num-1)+"]",0;
 						set .@df_all,getd(.@var$+"[0]")+getd(.@var$+"[1]");
 						if (!.@df_all) {
-							mapannounce strnpcinfo(4),"Both Guardian Stones have been erected, bolstering this stronghold's defenses!",bc_map,"0x00ff00";
+							mapannounce strnpcinfo(4),"Ambas as Pedras Guardiãs foram erguidas, reforçando as defesas desta fortaleza!",bc_map,"0x00ff00";
 							donpcevent "RL0#"+strnpcinfo(4)+"::OnEnable";
 						}
-						else mapannounce strnpcinfo(4),"The "+strnpcinfo(1)+"foi reparado(a) com sucesso.",bc_map,"0x00ff00";
+						else mapannounce strnpcinfo(4),"A "+strnpcinfo(1)+" foi reparada com sucesso.",bc_map,"0x00ff00";
 						if (getd(.@var$+"[5]") == 1)
 							donpcevent "gard"+.@num+"#"+strnpcinfo(4)+"::OnEnable";
 						end;
@@ -1298,10 +1297,10 @@ OnEnable:
 							close2;
 							donpcevent "RL"+.@num+"#"+strnpcinfo(4)+"::OnEnable";
 							disablenpc();
-							if (.@num == 1) set .@str$,"1st";
-							else if (.@num == 2) set .@str$,"2nd";
-							else if (.@num == 3) set .@str$,"3rd";
-							mapannounce strnpcinfo(4),"The "+.@str$+"O Portão da Fortaleza foi reconstruído!",bc_map,"0x00ff00";
+							if (.@num == 1) set .@str$,"1º";
+							else if (.@num == 2) set .@str$,"2º";
+							else if (.@num == 3) set .@str$,"3º";
+							mapannounce strnpcinfo(4),"O "+.@str$+" Portão da Fortaleza foi reconstruído!",bc_map,"0x00ff00";
 							if (.@num == 1) setd .@var$+"[2]",0;
 							else {
 								setarray getd(.@var$+"["+.@num+"]"),2,0;
@@ -1419,8 +1418,8 @@ OnTimer3600000:
 	setd .@var$, getd(.@var$)+1;
 	set getd(".MyMobCount_"+charat(strnpcinfo(1),4)+strnpcinfo(2)),getd(".MyMobCount_"+charat(strnpcinfo(1),4)+strnpcinfo(2))+1;
 	callsub OnSummon,getd(.@var$);
-	setarray .count$[5],"1st","2nd","3rd","4th","5th";
-	mapannounce strnpcinfo(2),"The "+.count$[getd(.@var$)]+"Guardião foi invocado da Casa do Portão.",bc_map,"0xff4500";
+	setarray .count$[5],"1º","2º","3º","4º","5º";
+	mapannounce strnpcinfo(2),"O "+.count$[getd(.@var$)]+" Guardião foi invocado da Casa do Portão.",bc_map,"0xff4500";
 	if (getd(.@var$) == 9) {
 		setd .@var$,0;
 		stopnpctimer;
@@ -1496,10 +1495,10 @@ OnGuardianStoneDied:
 	if (getd(.@var$+"[0]") == 1 || getd(.@var$+"[0]") == 2) set .@destroyed, .@destroyed+1;
 	if (getd(.@var$+"[1]") == 1 || getd(.@var$+"[1]") == 2) set .@destroyed, .@destroyed+1;
 	if (.@destroyed == 2) {
-		mapannounce strnpcinfo(2),"All of the Guardian Stones have been destroyed!",bc_map,"0x00ff00";
+		mapannounce strnpcinfo(2),"Todas as Pedras Guardiãs foram destruídas!",bc_map,"0x00ff00";
 		donpcevent "RL0#"+strnpcinfo(2)+"::OnDisable";
 	}
-	else mapannounce strnpcinfo(2),"The "+((.@num == 1)?"1º":"2nd")+" Guardian Stone has been destroyed!",bc_map,"0x00ff00";
+	else mapannounce strnpcinfo(2),"A "+((.@num == 1)?"1ª":"2ª")+" Pedra Guardiã foi destruída!",bc_map,"0x00ff00";
 	donpcevent "gard"+.@num+"#"+strnpcinfo(2)+"::OnReset";
 	initnpctimer;
 	end;
@@ -1693,8 +1692,8 @@ OnBarrierDestroyed:
 	if (getd(".MyMobCount_"+.@num+strnpcinfo(2)) == 0) {
 		set .@var$,substr(strnpcinfo(2),0,1)+substr(strnpcinfo(2),8,9);
 		setd "$agit_"+.@var$+"["+(.@num+1)+"]",1;
-		setarray .@count$[0],"1st","2nd","3rd";
-		mapannounce strnpcinfo(2),"The "+.@count$[.@num-1]+"O Portão da Fortaleza foi destruído.",bc_map,"0x00ff00";
+		setarray .@count$[0],"1º","2º","3º";
+		mapannounce strnpcinfo(2),"O "+.@count$[.@num-1]+" Portão da Fortaleza foi destruído.",bc_map,"0x00ff00";
 		delwall .@var$+"_"+strnpcinfo(1);
 	}
 	end;
@@ -1750,9 +1749,9 @@ function	script	ReturnFlag	{
 	set .@str$, (compare(strnpcinfo(4),"aru"))?"Arunafeltz":"Schwarzwald";
 	.@GID =  getcastledata(.@map$,CD_GUILD_ID);
 	if (!.@GID) {
-		mes "[ "+.@str$+"Edito Real ]";
+		mes "[Édito Real de "+.@str$+"]";
 		mes "O Sagrado Reino de";
-		mes .@str$+"declara que";
+		mes .@str$+" declara que";
 		mes "ninguém reivindicou o senhorio";
 		mes "sobre esta fortaleza ainda. Aquele";
 		mes "que quebrar o Emperium será";
@@ -1760,7 +1759,7 @@ function	script	ReturnFlag	{
 		close;
 	}
 	if (getcharid(2) == .@GID && getarg(1,0)) {
-		mes "[ Ringing Voice ]";
+		mes "[Voz Ecoante]";
 		mes "Corajoso(a),";
 		mes "você deseja retornar";
 		mes "à sua fortaleza?";
@@ -1780,13 +1779,13 @@ function	script	ReturnFlag	{
 		}
 		close;
 	}
-	mes "[ "+.@str$+"Edito Real ]";
+	mes "[Édito Real de "+.@str$+"]";
 	mes "O Sagrado Reino de";
-	mes .@str$+"decreta que";
+	mes .@str$+" decreta que";
 	mes "esta fortaleza pertence";
 	mes "à guilda ^FF0000"+getguildname(.@GID)+"^000000.";
 	next;
-	mes "[ "+.@str$+"Edito Real ]";
+	mes "[Édito Real de "+.@str$+"]";
 	mes "^FF0000"+getguildmaster(.@GID)+"^000000 é";
 	mes "o Líder da guilda ^FF0000"+getguildname(.@GID)+"^000000.";
 	mes "Qualquer um que se oponha deve";
@@ -1822,7 +1821,7 @@ function	script	ReturnFlag	{
 //============================================================
 -	script	Sunflower#template	-1,{
 	if (getcharid(2) == getcastledata(strnpcinfo(4),CD_GUILD_ID)) {
-		mes "- It's an amazingly huge sunflower; as big as a human! ... You feel something mysterious emanating from the flower. -";
+		mes "- É um girassol incrivelmente enorme, quase do tamanho de um humano! ... Você sente algo misterioso emanando da flor. -";
 		next;
 		switch(select("Segurar a haste.:Não fazer nada.")) {
 		case 1:

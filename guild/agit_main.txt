@@ -121,7 +121,7 @@ OnAgitBreak:
 	SetCastleData strnpcinfo(2),CD_GUILD_ID, .@GID;
 
 	// Announce that the Emperium is destroyed, and respawn all but new castle-occupants.
-	mapannounce strnpcinfo(2),"The emperium has been destroyed.",bc_map|bc_woe,"0x00CCFF",FW_NORMAL,12;
+	mapannounce strnpcinfo(2),"O Emperium foi destruído.",bc_map|bc_woe,"0x00CCFF",FW_NORMAL,12;
 	MapRespawnGuildID strnpcinfo(2),.@GID,6;
 
 	// Refresh castle data, disable Kafra and reset Invest information.
@@ -141,7 +141,7 @@ OnAgitBreak:
 	if( agitcheck() )
 		donpcevent "Agit#"+strnpcinfo(2)+"::OnStartArena";
 	sleep 7000;
-	announce "O [" + getcastlename(strnpcinfo(2)) + "] castle has been conquered by the [" + getguildName(.@GID) + "] guild.",bc_all|bc_woe;
+	announce "O castelo [" + getcastlename(strnpcinfo(2)) + "] foi conquistado pela guilda [" + getguildName(.@GID) + "].",bc_all|bc_woe;
 	end;
 
 // War of Emperium has ended.
@@ -163,7 +163,7 @@ OnGuildBreak:
 	SetCastleData strnpcinfo(2),CD_GUILD_ID,0;
 	// Wait before refreshing guild information.
 	sleep 7000;
-	Announce "Guild Base [" + GetCastleName(strnpcinfo(2)) + "] has been abandoned.",0;
+	Announce "A Base da Guilda [" + GetCastleName(strnpcinfo(2)) + "] foi abandonada.",0;
 	donpcevent strnpcinfo(0)+"::OnRecvCastle";
 	end;
 
@@ -343,14 +343,14 @@ OnRecvCastle:
 
 	cutin "kafra_01",2;
 	if (getcharid(2) == .@GID) {
-		mes "[Kafra Employee]";
-		mes "Bem-vindo(a). ^ff0000" + GetGuildName(.@GID) + "^000000 Membro.";
+		mes "[Funcionária Kafra]";
+		mes "Bem-vindo(a), membro da guilda ^ff0000" + GetGuildName(.@GID) + "^000000.";
 		mes "A Corporação Kafra estará com você aonde quer que vá.";
 		next;
 		switch (select("Usar Armazém:Usar Serviço de Teleporte:Alugar um Carrinho:Cancelar")) {
 		case 1:
 			if(!callfunc("F_CanOpenStorage")){
-				mes "[Kafra Employee]";
+				mes "[Funcionária Kafra]";
 				mes "Sinto muito, mas você";
 				mes "precisa da Habilidade Básica";
 				mes "de Aprendiz nível 6 para";
@@ -359,7 +359,7 @@ OnRecvCastle:
 				cutin "",255;
 				end;
 			}
-			mes "[Kafra Employee]";
+			mes "[Funcionária Kafra]";
 			mes "Aqui, deixe-me abrir";
 			mes "seu Armazém para você.";
 			mes "Obrigado por usar";
@@ -369,18 +369,18 @@ OnRecvCastle:
 			openstorage;
 			end;
 		case 2:
-			mes "[Kafra Employee]";
+			mes "[Funcionária Kafra]";
 			mes "Por favor, escolha";
 			mes "seu destino.";
 			next;
 			switch (select(.@destination$+"-> 200z:Cancelar")) {
 			case 1:
 				if (Zeny < 200) {
-					mes "[Kafra Employee]";
+					mes "[Funcionária Kafra]";
 					mes "Sinto muito, mas você não tem";
 					mes "zeny suficiente para o Serviço";
 					mes "de Teleporte. A taxa para se";
-					mes "teleportar para"+.@destination$+"é 200 zenys.";
+					mes "teleportar para "+.@destination$+" é de 200 zenys.";
 					close2;
 					cutin "",255;
 					end;
@@ -397,7 +397,7 @@ OnRecvCastle:
 			}
 		case 3:
 			if (BaseClass != Job_Merchant) {
-				mes "[Kafra Employee]";
+				mes "[Funcionária Kafra]";
 				mes "Sinto muito, mas o";
 				mes "serviço de aluguel de Carrinho";
 				mes "está disponível apenas para Mercadores,";
@@ -409,7 +409,7 @@ OnRecvCastle:
 				end;
 			}
 			if (checkcart()) {
-				mes "[Kafra Employee]";
+				mes "[Funcionária Kafra]";
 				mes "Você já possui";
 				mes "um Carrinho equipado.";
 				mes "Infelizmente, não podemos";
@@ -419,7 +419,7 @@ OnRecvCastle:
 				cutin "",255;
 				end;
 			}
-			mes "[Kafra Employee]";
+			mes "[Funcionária Kafra]";
 			mes "A taxa de aluguel do";
 			mes "Carrinho é 800 zenys. Você";
 			mes "gostaria de alugar um Carrinho?";
@@ -427,7 +427,7 @@ OnRecvCastle:
 			switch (select("Alugar um Carrinho.:Cancelar")) {
 			case 1:
 				if (Zeny < 800) {
-					mes "[Kafra Employee]";
+					mes "[Funcionária Kafra]";
 					mes "Sinto muito, mas você";
 					mes "não tem zenys";
 					mes "suficientes para pagar a taxa de";
@@ -448,7 +448,7 @@ OnRecvCastle:
 				end;
 			}
 		case 4:
-			mes "[Kafra Employee]";
+			mes "[Funcionária Kafra]";
 			mes "Nós, aqui na Corporação Kafra,";
 			mes "estamos sempre nos esforçando para oferecer a você os melhores serviços. Esperamos atender às suas necessidades de aventura e padrões de excelência.";
 			close2;
@@ -456,7 +456,7 @@ OnRecvCastle:
 			end;
 		}
 	}
-	mes "[Kafra Employee]";
+	mes "[Funcionária Kafra]";
 	mes "Fui instruída a oferecer meus serviços apenas para a guilda ^ff0000"+GetGuildName(.@GID)+"^000000. Por favor, procure outro funcionário Kafra por aqui. Desculpe pelo inconveniente.";
 	close2;
 	cutin "",255;
@@ -617,20 +617,20 @@ OnRecvCastle:
 	}
 	mes "["+strnpcinfo(1)+"]";
 	mes "Bem-vindo(a). Meu honorável mestre, ^ff0000"+strcharinfo(0)+"^000000...";
-	mes "Seu humilde servo,"+strnpcinfo(1)+", está aqui para servi-lo.";
+	mes "Seu humilde servo, "+strnpcinfo(1)+", está aqui para servi-lo.";
 	next;
 	switch (select("Resumo do Castelo:Investir em crescimento comercial:Investir nas Defesas do Castelo:Invocar Guardião:Contratar / Demitir um funcionário Kafra:Ir para a sala do Mestre")) {
 	case 1:
 		mes "["+strnpcinfo(1)+"]";
 		mes "Vou relatar o informativo do Castelo, Mestre.";
 		mes " ";
-		mes "^0000ffAgora, o nível de crescimento comercial é"+GetCastleData(strnpcinfo(2),CD_CURRENT_ECONOMY)+".";
+		mes "^0000ffAgora, o nível de crescimento comercial é "+GetCastleData(strnpcinfo(2),CD_CURRENT_ECONOMY)+".";
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY)) {
-			mes "Você investiu"+GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY)+"vezes no último dia.";
+			mes "Você investiu "+GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY)+" vezes no último dia.";
 		}
-		mes "Agora, o nível de Defesa do Castelo é"+GetCastleData(strnpcinfo(2),CD_CURRENT_DEFENSE)+".^000000";
+		mes "Agora, o nível de Defesa do Castelo é "+GetCastleData(strnpcinfo(2),CD_CURRENT_DEFENSE)+".^000000";
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE)) {
-			mes "^0000ff- Você investiu"+GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE)+"vezes no último dia.^000000";
+			mes "^0000ff- Você investiu "+GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE)+" vezes no último dia.^000000";
 		}
 		mes " ";
 		mes "Isso é tudo que tenho a relatar, Mestre.";
@@ -828,18 +828,18 @@ OnRecvCastle:
 			switch (select("Demitir:Cancelar")) {
 			case 1:
 				cutin "kafra_01",2;
-				mes "[ Hired Kafra Employee ]";
+				mes "[Funcionária Kafra Contratada]";
 				mes "Eu trabalhei tão duro... Como pode fazer isso, Mestre?... Por favor... Por favor, reconsidere... Verifique novamente, Mestre... Por favor...";
 				next;
 				switch (select("Demitir:Cancelar")) {
 				case 1:
-					mes "[ Hired Kafra Employee ]";
+					mes "[Funcionária Kafra Contratada]";
 					mes "Ah, meu Deus! Isso é um absurdo!";
 					next;
 					cutin "",255;
 					break;
 				case 2:
-					mes "[ Hired Kafra Employee ]";
+					mes "[Funcionária Kafra Contratada]";
 					mes "Trabalharei duro para você... Obrigada!";
 					close;
 				}
@@ -858,7 +858,7 @@ OnRecvCastle:
 		}
 		mes "["+strnpcinfo(1)+"]";
 		mes "Você deseja entrar em contato com a Central da Kafra e contratar uma funcionária para o nosso Castelo?";
-		mes "^ff0000 10.000 zenys são necessários pelos serviços delas.";
+		mes "^ff0000 10.000 zenys são necessários pelos serviços dela.^000000";
 		next;
 		switch (select("Contratar.:Cancelar")) {
 		case 1:
@@ -879,7 +879,7 @@ OnRecvCastle:
 			mes "Obtivemos um contrato com a Central da Kafra e contratamos uma funcionária da Kafra.";
 			next;
 			cutin "kafra_01",2;
-			mes "[ Hired Kafra Employee ]";
+			mes "[Funcionária Kafra Contratada]";
 			mes "Como vai? Fui enviada pela Central.";
 			mes "Farei o meu melhor para não manchar a reputação da Guilda.";
 			next;
@@ -922,7 +922,7 @@ OnRecvCastle:
 	set .@GID,GetCastleData(strnpcinfo(2),CD_GUILD_ID);
 
 	if (.@GID == 0) {
-		mes "[Ringing Voice]";
+		mes "[Voz Ecoante]";
 		mes "'Aqueles que superam uma provação mostram grande bravura... e encontrarão o caminho para outra provação.'";
 		close;
 	}
@@ -964,7 +964,7 @@ OnRecvCastle:
 		end;
 	}
 
-	mes "[Ringing Voice]";
+	mes "[Voz Ecoante]";
 	mes "'Apenas os verdadeiramente bravos podem fazer o teste.'";
 	next;
 	mes " ";
