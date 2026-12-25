@@ -15,6 +15,7 @@
 //= 1.6 Added Illusion of Underwater [Capuche]
 //= 1.7 Added Illusion of Twins [Capuche]
 //= 1.8 Added Illusion of Teddy Bear [Atemo]
+//= 1.9 Added IIllusion of Labyrinth [Atemo]
 //============================================================
 
 //============================================================
@@ -5602,7 +5603,7 @@ alberta,211,28,5	script	Knight Aylvar#illtur	4_M_YOUNGKNIGHT,{
 			close;
 		}
 		if (checkweight(25315,1) == 0) {
-			mes "- ^424242EStopped handing the piece over.^000000 -";
+			mes "- ^424242Parou de entregar a peça.^000000 -";
 			next;
 			mes "[Knight Aylvar]";
 			mes "Sinto muito," + .@player_name$ + ". Você já tem muita coisa. Imagino que seja difícil encontrar meu amigo agora.";
@@ -5658,7 +5659,7 @@ alberta,211,28,5	script	Knight Aylvar#illtur	4_M_YOUNGKNIGHT,{
 		next;
 		mes "- ^424242Como a garota que estava lá me disse, apertei o pedaço do casco de tartaruga e senti o vento soprando meu cabelo novamente.^000000 -";
 		next;
-		npctalk "Aylvar :" + .@player_name$ + ", please be careful!", "", bc_self;
+		npctalk "Aylvar: " + .@player_name$ + ", por favor tome cuidado!", "", bc_self;
 		mes "- ^424242Antes que meus olhos ficassem completamente escuros, minhas bochechas sentiram o ar mais frio vindo da caverna....^000000 -";
 		close2;
 		warp "tur_d03_i",132,187;
@@ -7172,7 +7173,7 @@ tur_d04_i,26,167,5	script	Archeologist Leiphen#illtur02	2_M_ALCHE,{
 	if (ill_turtle > 10) {
 		switch( isbegin_quest(16106) ) {
 		case 0:
-			npctalk "Arqueólogo Leiphen : Se" + .@player_name$ + " can sooth the entangled spirits, I'd like to talk with them someday. About this place...", "", bc_self;
+			npctalk "Arqueólogo Leiphen: Se " + .@player_name$ + " conseguir acalmar os espíritos presos, eu gostaria de conversar com eles um dia. Sobre este lugar...", "", bc_self;
 			end;
 		case 1:
 			npctalk "Arqueólogo Leiphen : Olá," + .@player_name$ + ".", "", bc_self;
@@ -12805,3 +12806,738 @@ ein_d02_i,169,244,1	script	Sirumsireum Teddy Bear#ITBz02	4_TEDDY_BEAR_B_L,{
 	npctalk "Urso de Pelúcia: O que você fez comigo...", "", bc_self;
 	end;
 }
+
+
+//============================================================
+//= Illusion of Labyrinth
+//============================================================
+prt_maze01,99,27,0	script	#iol000	HIDDEN_WARP_NPC,4,4,{
+	end;
+OnTouch:
+	if (BaseLevel < 170)
+		end;
+	.@npc_name$ = "Twisted Crack#1";
+	removespecialeffect EF_GROUNDSAMPLE, AREA, .@npc_name$;
+	removespecialeffect EF_ICEWALL, AREA, .@npc_name$;
+	specialeffect EF_GROUNDSAMPLE, AREA, .@npc_name$;
+	specialeffect EF_ICEWALL, AREA, .@npc_name$;
+
+	cloakoffnpcself( .@npc_name$ );
+
+	if (ill_laby < 2) {
+		cloakoffnpcself( "Irene#1" );
+		end;
+	}
+	if (ill_laby == 2) {
+		cloakoffnpcself( "Irene#1" );
+		cloakoffnpcself( "Esmeralda#1" );
+		end;
+	}
+	if (ill_laby < 5) {
+		cloakoffnpcself( "Esmeralda#1" );
+		end;
+	}
+	cloakoffnpcself( "Andrea#1" );
+	cloakoffnpcself( "Anes#1" );
+	cloakoffnpcself( "Silvano#1" );
+	cloakoffnpcself( "Cecilia#1" );
+	end;
+}
+
+prt_maze01,97,21,7	script(CLOAKED)	Andrea#1	4_M_ANDREA,{
+	if (ill_laby < 5)
+		end;
+	if (ill_laby == 5) {
+		mes "[Andrea]";
+		mes "Ouvi a história da líder da guilda, Esmeralda. Você é quem nos salvou.";
+		next;
+		select( "Não é como se eu tivesse feito algo grandioso, na verdade." );
+		mes "[Andrea]";
+		mes "Que palavras humildes. Eu quase não consegui voltar à vida, nem mesmo como uma alma. Muito obrigado.";
+		next;
+		select( "Para onde a Esmeralda foi?" );
+		mes "[Andrea]";
+		mes "Ah, a líder da guilda disse que tinha algumas coisas para preparar e foi para a base da guilda por um momento. Ela disse que iria direto para a entrada do labirinto.";
+		next;
+		mes "[Andrea]";
+		mes "Além disso, ela me perguntou se" + strcharinfo(0) + "gostaria de se juntar a nós como um membro convidado da guilda.";
+		next;
+		mes "[Andrea]";
+		mes "Não temos mão de obra para arrecadar fundos para a revitalização da guilda. Portanto, estamos em uma situação em que qualquer ajuda é bem-vinda.";
+		next;
+		mes "[Andrea]";
+		mes "Se pudermos conquistar este recém-revelado Labirinto Distorcido, será a faísca que poderá reviver nossa guilda. A única pessoa por perto da guilda que pode fazer isso é" + strcharinfo(0) + ".";
+		next;
+		mes "[Andrea]";
+		mes strcharinfo(0) + ", você seria capaz de trabalhar como membro convidado da nossa guilda?";
+		next;
+		if (select( "Acho que isso é pedir demais.", "Quais são os benefícios de ser um?" ) == 1) {
+			mes "[Andrea]";
+			mes "Ah... certo, acho que foi um pedido um pouco irrazoável.";
+			close;
+		}
+		mes "[Andrea]";
+		mes "Mesmo sendo apenas almas, adquirimos muito conhecimento enquanto vagávamos por este Labirinto Distorcido.";
+		next;
+		mes "[Andrea]";
+		mes "Nós lhe daremos várias solicitações e forneceremos a compensação adequada. Você gostaria de trabalhar como membro convidado da guilda?";
+		next;
+		if (select( "Acho que vou passar.", "Sim, pela compensação!" ) == 1) {
+			mes "[Andrea]";
+			mes "Ah... certo, acho que foi um pedido um pouco irrazoável.";
+			close;
+		}
+		mes "[Andrea]";
+		mes "Obrigado. Agora, em nome da guilda, gostaríamos de pedir a" + strcharinfo(0) + "uma solicitação relacionada a este Labirinto Distorcido.";
+		ill_laby = 6;
+		completequest 12489;
+		close;
+	}
+	switch( checkquest(12490,PLAYTIME) ) {
+	case -1:
+		break;
+	case 0:
+	case 1:
+		mes "[Andrea]";
+		mes "Ainda não é hora de fazer uma nova solicitação. Por enquanto, complete a solicitação anterior primeiro.";
+		close;
+	case 2:
+		erasequest 12490;
+		break;
+	}
+	mes "[Andrea]";
+	if (F_queststatus(HAVEQUEST,12470,12471,12472,12473,12474,12475,12476,12477) != 0)
+		mes "Você ainda tem missões que não conseguiu completar ontem. ^ff0000Se você aceitar uma nova missão agora, a missão que não conseguiu completar ontem será continuada hoje.^000000 Você quer aceitar todas as missões de hoje?";
+	else
+		mes strcharinfo(0) + ", tenho muitas solicitações para você. Você quer aceitar todas as solicitações?";
+	next;
+	if (select( "Agora não.", "Aceitar tudo." ) == 1) {
+		mes "[Andrea]";
+		mes "Por favor, volte quando estiver pronto para receber outra solicitação.";
+		close;
+	}
+	setquest 12490;
+	for ( .@quest_id = 12470; .@quest_id <= 12477; ++.@quest_id ) {
+		if (isbegin_quest(.@quest_id) == 0)
+			setquest .@quest_id;
+	}
+	mes "[Andrea]";
+	mes "Por favor, trabalhe duro hoje também.";
+	mes "Obrigado sempre.";
+	close;
+
+OnInit:
+	setunittitle( getnpcid(0), "<Priest Guild New Member>" );
+
+	// Main quest
+	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "isbegin_quest(12489) == 1" );
+
+	// Daily quest
+	questinfo( QTYPE_DAILYQUEST, QMARK_YELLOW, "ill_laby == 6 && checkquest(12490,PLAYTIME) == -1" );	// note: no questinfo when playtime == 2
+	end;
+}
+
+prt_maze01,101,25,3	script(CLOAKED)	Silvano#1	4_M_SILVANO,{
+	if (checkweight(1201,3) == 0) {
+		mes "Você parece ter muitos tipos ou peso de itens. Por favor, limpe seu inventário.";
+		close;
+	}
+	removespecialeffect 1090;
+
+	if (ill_laby < 6) {
+		mes "[Silvano]";
+		mes "Obrigado pela sua ajuda," + strcharinfo(0) + ". A líder da guilda deixou uma mensagem através de ^0000ffAndrea^000000.";
+		close;
+	}
+	mes "[Silvano]";
+	mes "Se você completou uma missão, pode receber uma recompensa. Gostaria de recebê-la agora?";
+	next;
+	if (select( "Agora não.", "Sim, por favor." ) == 1) {
+		mes "[Silvano]";
+		mes "Esperarei o máximo que puder.";
+		close;
+	}
+	.@quest_12470 = checkquest(12470,HUNTING);
+	.@quest_12471 = checkquest(12471,HUNTING);
+	.@quest_12472 = checkquest(12472,HUNTING);
+	.@quest_12473 = checkquest(12473,HUNTING);
+	.@quest_12474 = checkquest(12474,HUNTING);
+	.@quest_12475 = checkquest(12475,HUNTING);
+	.@quest_12476 = checkquest(12476,HUNTING);
+	.@quest_12477 = checkquest(12477,HUNTING);
+	.@quest_12478 = checkquest(12478,HUNTING);
+	.@quest_12479 = checkquest(12479,HUNTING);
+	.@quest_12480 = checkquest(12480,HUNTING);
+	.@quest_12481 = checkquest(12481,HUNTING);
+
+	if (.@quest_12470 != 2 && .@quest_12471 != 2 && .@quest_12472 != 2 && .@quest_12473 != 2 && .@quest_12474 != 2 && .@quest_12475 != 2 && .@quest_12476 != 2 && .@quest_12477 != 2 && .@quest_12478 != 2 && .@quest_12479 != 2 && .@quest_12480 != 2 && .@quest_12481 != 2) {	// no daily quest done
+		mes "[Silvano]";
+		mes "Não há missões completadas. Por favor, volte a falar comigo após completar pelo menos uma solicitação.";
+		close;
+	}
+	if (.@quest_12470 == 2) {
+		getexp 1750000,1137500;
+		getitem 25271,1;	// IllusionStone
+		erasequest 12470;
+		mes "^0000ff[Diária] Vingança de Andrea I^000000 completada";
+		next;
+	}
+	if (.@quest_12471 == 2) {
+		getexp 1750000,1137500;
+		getitem 25271,1;	// IllusionStone
+		erasequest 12471;
+		mes "^0000ff[Diária] Vingança de Andrea II^000000 completada";
+		next;
+	}
+	if (.@quest_12472 == 2) {
+		getexp 1750000,1137500;
+		getitem 25271,1;	// IllusionStone
+		erasequest 12472;
+		mes "^0000ff[Diária] Vingança de Anes I^000000 completada";
+		next;
+	}
+	if (.@quest_12473 == 2) {
+		getexp 1750000,1137500;
+		getitem 25271,1;	// IllusionStone
+		erasequest 12473;
+		mes "^0000ff[Diária] Vingança de Anes II^000000 completada";
+		next;
+	}
+	if (.@quest_12474 == 2) {
+		getexp 1750000,1137500;
+		getitem 25781,1;	// Little_Lovely_Candle
+		erasequest 12474;
+		mes "^0000ff[Diária] Vingança de Silvano I^000000 completada";
+		next;
+	}
+	if (.@quest_12475 == 2) {
+		getexp 1750000,1137500;
+		getitem 25782,1;	// Medicinal_Stuff
+		erasequest 12475;
+		mes "^0000ff[Diária] Vingança de Silvano II^000000 completada";
+		next;
+	}
+	if (.@quest_12476 == 2) {
+		getexp 1750000,1137500;
+		getitem 25783,1;	// Cold_Holy_Water
+		erasequest 12476;
+		mes "^0000ff[Diária] Vingança de Cecilia I^000000 completada";
+		next;
+	}
+	if (.@quest_12477 == 2) {
+		getexp 1750000,1137500;
+		getitem 25784,1;	// Small_Flashlight
+		erasequest 12477;
+		mes "^0000ff[Diária] Vingança de Cecilia II^000000 completada";
+		next;
+	}
+	if (.@quest_12478 == 2) {
+		getexp 2500000,1625000;
+		getitem 25781,3;
+		erasequest 12478;
+		mes "^0000ff[Semanal] Purificação da Alma - Andrea^000000 completada";
+		next;
+	}
+	if (.@quest_12479 == 2) {
+		getexp 2500000,1625000;
+		getitem 25782,3;
+		erasequest 12479;
+		mes "^0000ff[Semanal] Purificação da Alma - Anes^000000 completada";
+		next;
+	}
+	if (.@quest_12480 == 2) {
+		getexp 2500000,1625000;
+		getitem 25783,3;
+		erasequest 12480;
+		mes "^0000ff[Semanal] Purificação da Alma - Silvano^000000 completada";
+		next;
+	}
+	if (.@quest_12481 == 2) {
+		getexp 2500000,1625000;
+		getitem 25784,3;	// Small_Flashlight
+		erasequest 12481;
+		mes "^0000ff[Semanal] Purificação da Alma - Cecilia^000000 completada";
+		next;
+	}
+	mes "[Silvano]";
+	mes "Todos os pagamentos de compensação pelas missões completadas foram realizados.";
+	close;
+
+OnInit:
+	setunittitle( getnpcid(0), "<Priest Guild New Member>" );
+
+	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(12470,HUNTING) == 2" );
+	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(12471,HUNTING) == 2" );
+	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(12472,HUNTING) == 2" );
+	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(12473,HUNTING) == 2" );
+	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(12474,HUNTING) == 2" );
+	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(12475,HUNTING) == 2" );
+	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(12476,HUNTING) == 2" );
+	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "checkquest(12477,HUNTING) == 2" );
+	end;
+}
+
+prt_maze01,101,21,1	script(CLOAKED)	Cecilia#1	4_F_CECILIA,{
+	if (ill_laby < 6) {
+		mes "[Cecilia]";
+		mes "Obrigado por sua ajuda," + strcharinfo(0) + ". O líder da guilda deixou uma mensagem através de ^0000ffAndrea^000000.";
+		close;
+	}
+	mes "[Cecilia]";
+	mes "Há algo em que eu possa lhe ajudar?";
+	next;
+	if (select( "Nada", "Você pode me mandar para fora?" ) == 1) {
+		mes "[Cecilia]";
+		mes "Sinto muito, não pude te ajudar.";
+		close;
+	}
+	warp "prt_fild01",136,365;
+	end;
+
+OnInit:
+	setunittitle( getnpcid(0), "<Priest Guild New Member>" );
+	end;
+}
+
+prt_maze01,97,25,5	script(CLOAKED)	Anes#1	4_F_ANES,{
+	if (checkweight(1201,3) == 0) {
+		mes "Parece que você tem tipos ou pesos de itens demais. Por favor, limpe seu inventário.";
+		close;
+	}
+	if (ill_laby < 5)
+		end;
+	if (ill_laby == 5) {
+		mes "[Anes]";
+		mes "Obrigado por sua ajuda," + strcharinfo(0) + ". O líder da guilda deixou uma mensagem através de ^0000ffAndrea^000000.";
+		close;
+	}
+	.@quest_12478 = checkquest(12478,HUNTING);
+	.@quest_12479 = checkquest(12479,HUNTING);
+	.@quest_12480 = checkquest(12480,HUNTING);
+	.@quest_12481 = checkquest(12481,HUNTING);
+
+	if (.@quest_12478 == -1 && .@quest_12479 == -1 && .@quest_12480 == -1 && .@quest_12481 == -1)
+		.@state = 0;
+	else if (.@quest_12478 == 2 || .@quest_12479 == 2 || .@quest_12480 == 2 || .@quest_12481 == 2)
+		.@state = 2;
+	else
+		.@state = 1;
+
+	switch( checkquest(12491,PLAYTIME) ) {
+	case -1:
+		break;
+	case 0:
+	case 1:
+		mes "[Anes]";
+		mes "Ainda não é hora de fazer uma nova solicitação. Por enquanto, por favor, complete a missão anterior primeiro.";
+		close;
+	case 2:
+		erasequest 12491;
+		break;
+	}
+
+	switch( .@state ) {
+	case 0:
+		mes "[Anes]";
+		mes strcharinfo(0) + ", existe uma solicitação semanal que você pode receber. Você gostaria de recebê-la?";
+		next;
+		if (select( "Agora não", "Receber 1 solicitação semanal" ) == 1) {
+			mes "[Anes]";
+			mes "Por favor, volte quando estiver pronto para receber outra solicitação.";
+			close;
+		}
+		setquest 12491;
+		setquest rand(12478, 12481);
+		mes "[Anes]";
+		mes "Espero que as bênçãos de Deus estejam com você esta semana também.";
+		close;
+	case 1:
+		mes "[Anes]";
+		mes "Ainda existem missões não concluídas. ^ff0000Se você aceitar novas missões agora, as missões inacabadas da semana passada serão excluídas.^000000 Você gostaria de aceitar novas missões semanais?";
+		next;
+		if (select( "Cancelar", "Receber a solicitação semanal" ) == 1) {
+			mes "[Anes]";
+			mes "Volte quando estiver pronto para aceitar a missão.";
+			close;
+		}
+		if (isbegin_quest(12478) > 0)
+			erasequest 12478;
+		if (isbegin_quest(12479) > 0)
+			erasequest 12479;
+		if (isbegin_quest(12480) > 0)
+			erasequest 12480;
+		if (isbegin_quest(12481) > 0)
+			erasequest 12481;
+		setquest 12491;
+		setquest rand(12478, 12481);
+		mes "[Anes]";
+		mes "Que Deus te abençoe esta semana também.";
+		close;
+	case 2:
+		end;
+	}
+	end;
+
+OnInit:
+	setunittitle( getnpcid(0), "<Priest Guild New Member>" );
+
+	questinfo( QTYPE_EVENT, QMARK_YELLOW, "ill_laby == 6 && checkquest(12491,PLAYTIME) == -1" );	// note: type event is not a mistake
+
+	// no questinfo when playtime 2
+	// questinfo( QTYPE_EVENT, QMARK_YELLOW, "checkquest(12491,PLAYTIME) == 2" );
+
+	// unknown questinfo hunting completed
+	end;
+}
+
+prt_maze01,99,23,5	script(CLOAKED)	Twisted Crack#1	CLEAR_NPC,{
+	if (BaseLevel < 170)
+		end;
+	if (ill_laby < 2) {
+		mes "Além da fenda retorcida, um labirinto familiar, porém estranho, se revela.";
+		close;
+	}
+	mes "Além da fenda retorcida, um labirinto familiar, porém estranho, se revela.";
+	mes "^ff0000Se você entrar, talvez não consiga sair novamente.^000000";
+	next;
+	if (select( "Fingir que não viu", "Entrar pela fenda" ) == 1) {
+		mes "^0000ffA curiosidade matou o gato. Vamos enterrar isso silenciosamente.^000000";
+		close;
+	}
+	warp "prt_mz03_i",99,26;
+	end;
+
+OnInit:
+	questinfo( QTYPE_CLICKME, QMARK_YELLOW, "isbegin_quest(12484) == 1 || isbegin_quest(12485) == 1 || isbegin_quest(12486) == 1 || isbegin_quest(12487) == 1" );
+	end;
+}
+
+prt_maze01,97,26,5	script(CLOAKED)	Irene#1	4_F_ERENE,2,2,{
+	if (BaseLevel < 170)
+		end;
+	if (ill_laby == 0) {
+		mes "[Irene]";
+		mes "Ai! Desculpe. Eu não tive a intenção de te assustar!";
+		next;
+		select( "Uau! Você me assustou!" );
+		mes "[Irene]";
+		mes "Por favor, não aponte sua arma para mim e me escute! Por favor.";
+		next;
+		select( "Acalme-se." );
+		mes "[Irene]";
+		mes "Obrigado. Meu nome é Irene, membro da guilda de Sacerdote de Prontera. Ah... Existe um pequeno motivo para isso estar acontecendo agora.";
+		next;
+		select( "Você morreu enquanto caçava?" );
+		mes "[Irene]";
+		mes "Sim... Encontrei essa fenda suspeita durante o treinamento com outros 4 novos membros da guilda. Eles correram para dentro deste lugar, então eu os segui...";
+		next;
+		mes "[Irene]";
+		mes "Por favor, eu gostaria que você informasse nosso líder de guilda sobre a situação atual. Estamos recrutando pessoas perto da catedral em Prontera. Vou esperar por outros membros da guilda que possam sair daqui...";
+		next;
+		if (select( "Desculpe, não posso te ajudar.", "Tudo bem, sem problemas." ) == 1) {
+			mes "[Irene]";
+			mes "Bem, sim... deve ter sido um pedido irracional... desculpe..";
+			close;
+		}
+		mes "[Irene]";
+		mes "Obrigado! Aqui está uma nota com a localização do líder da guilda! Por favor!";
+		next;
+		select( "Vamos sair primeiro." );
+		ill_laby = 1;
+		setquest 12482;
+		warp "prt_fild01",136,365;
+		end;
+	}
+	if (ill_laby == 1) {
+		mes "[Irene]";
+		mes "Se você olhar a nota que lhe dei, a localização do líder da guilda está escrita nela.";
+		close2;
+		warp "prt_fild01",136,365;
+		end;
+	}
+	if (ill_laby == 2) {
+		mes "[Irene]";
+		mes "Ugh, parece que não há vestígios dos meus restos mortais...";
+		next;
+		mes "[Esmeralda]";
+		mes "Felizmente, sua relíquia guardiã está armazenada na guilda, então a ressurreição é possível. Pode custar um pouco de dinheiro, no entanto.";
+		next;
+		mes "[Irene]";
+		mes "Sinto muito...";
+		close;
+	}
+	if (ill_laby == 3) {
+		mes "[Irene]";
+		mes "Preciso voltar para a guilda em breve. É bastante embaraçoso por causa do estado da minha alma.";
+		close2;
+		cloakonnpcself();
+		end;
+	}
+	end;
+
+OnTouch:
+	if (ill_laby == 0) {
+		npctalk "Ai! Desculpe. Eu não tive a intenção de te assustar!", "", bc_self;
+		end;
+	}
+	end;
+
+OnInit:
+	setunittitle( getnpcid(0), "<Priest Guild Member>" );
+
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 170 && ill_laby == 0" );
+	end;
+}
+
+prt_maze01,101,26,3	script(CLOAKED)	Esmeralda#1	4_GEFFEN_09,{
+	if (ill_laby < 2)
+		end;
+	if (ill_laby == 2) {
+		mes "[Esmeralda]";
+		mes "Irene, pare de chorar e caia na real.";
+		next;
+		mes "[Esmeralda]";
+		mes "Felizmente, sua relíquia guardiã está armazenada na guilda, então a ressurreição é possível. Pode custar um pouco de dinheiro, no entanto.";
+		next;
+		mes "[Irene]";
+		mes "Sinto muito...";
+		next;
+		mes "[Esmeralda]";
+		mes "Precisamos ressuscitar essa encrenqueira o mais rápido possível, então vou mandá-la de volta para a guilda primeiro.";
+		next;
+		mes "[Esmeralda]";
+		mes "Tenho que agradecer, mas como você já me ajudou, posso lhe pedir mais um favor?";
+		next;
+		if (select( "Você realmente não tem vergonha na cara.", "Uh... claro que sim." ) == 1) {
+			mes "[Esmeralda]";
+			mes "Ah, acho que é isso. Eu realmente não tenho vergonha. Nós cuidaremos do resto.";
+			close;
+		}
+		mes "[Esmeralda]";
+		mes "Irene fez um contrato de alma com a relíquia guardiã há muito tempo, então não acho que haverá problemas com sua ressurreição.";
+		next;
+		mes "[Esmeralda]";
+		mes "Há um total de mais 4 pessoas desaparecidas. Esses caras não têm um contrato com a relíquia guardiã, então não aparecem na forma de espírito. Ha... realmente...";
+		next;
+		select( "Assinar um contrato com uma relíquia guardiã é como um seguro?" );
+		mes "[Esmeralda]";
+		mes "Sim, já que nossa guilda é composta inteiramente de sacerdotes, parece que não haveriam acidentes fatais, mas eles acontecem com bastante frequência.";
+		next;
+		mes "[Esmeralda]";
+		mes "Assim que você entra, você firma um contrato com uma relíquia guardiã e passa por uma cerimônia que ressuscita completamente sua alma e corpo mesmo após a morte.";
+		next;
+		mes "[Esmeralda]";
+		mes "O problema é que os 4 novos recrutas, que desapareceram hoje, nem passaram por esse processo.";
+		next;
+		select( "Eu preciso recuperar os restos mortais e trazê-los de volta?" );
+		mes "[Esmeralda]";
+		mes "Ah... bem, até os menores vestígios do corpo servem. Quanto mais intacto estiver, mais barato será o preço da ressurreição, mas você precisa salvá-lo primeiro.";
+		next;
+		select( "(Parece um conserto de móveis)" );
+		mes "[Esmeralda]";
+		mes "Sacerdotes treinam várias coisas. Durante o processo de treinamento, existem muitas coisas que não são muito bonitas.";
+		next;
+		if (select( "Bem, parece perigoso, então eu...", "Tudo bem, eu farei isso." ) == 1) {
+			mes "[Esmeralda]";
+			mes "Ah, acho que é isso. Nós cuidaremos do resto.";
+			close;
+		}
+		mes "[Esmeralda]";
+		mes "Obrigado. Coletei informações sobre os 4 membros da guilda, então, se precisar de algo, por favor, verifique. Talvez vestígios dos meus membros estejam além desta fenda distorcida.";
+		close2;
+		ill_laby = 3;
+		erasequest 12483;
+		setquest 12484;
+		setquest 12485;
+		setquest 12486;
+		setquest 12487;
+		end;
+	}
+	if (ill_laby == 3) {
+		mes "[Esmeralda]";
+		mes "Coletei informações sobre os 4 membros da guilda, então, se precisar de algo, por favor, verifique. Talvez vestígios dos meus membros estejam além desta fenda distorcida.";
+		close;
+	}
+	if (ill_laby == 4) {
+		mes "[Esmeralda]";
+		mes "Oh, obrigado. Eu quase desisti, mas você realmente salvou todos os nossos novos recrutas.";
+		next;
+		select( "(Esses restos mortais podem realmente ser chamados de novos recrutas?)" );
+		mes "[Esmeralda]";
+		mes "Muito obrigado. Primeiro, precisamos invocar as almas dos membros da nossa guilda para esta área. Acho que este lugar será melhor do que a cidade até que o trabalho de reavivamento seja concluído.";
+		next;
+		mes "[Esmeralda]";
+		mes "Ah, e é um pouco difícil mostrar o processo de invocação de alma da nossa guilda se você não for um membro. Você poderia, por favor, sair da masmorra por um momento?";
+		next;
+		if (select( "Não posso apenas assistir?", "Claro" ) == 1) {
+			mes "[Esmeralda]";
+			mes "Ah, seria um pouco estranho mostrar isso para alguém de fora da guilda...";
+			close;
+		}
+		mes "[Esmeralda]";
+		mes "Obrigado pela sua consideração. Então, vou enviá-lo para fora por um tempo.";
+		close2;
+		ill_laby = 5;
+		erasequest 12488;
+		setquest 12489;
+		warp "prt_fild01",136,365;
+		end;
+	}
+	end;
+
+OnInit:
+	setunittitle( getnpcid(0), "<Priest Guild Leader>" );
+
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(12483) == 1" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(12488) == 1" );
+	end;
+}
+
+prontera,212,320,0	script	#iol002	HIDDEN_WARP_NPC,4,4,{
+	end;
+OnTouch:
+	if (ill_laby == 1) {
+		cloakoffnpcself( "Esmeralda#2" );
+		end;
+	}
+	end;
+}
+
+prontera,212,320,3	script(CLOAKED)	Esmeralda#2	4_GEFFEN_09,2,3,{
+	if (ill_laby == 1) {
+		mes "[Esmeralda]";
+		mes "Huh? O que está acontecendo? Aconteceu alguma coisa com os membros da nossa guilda?";
+		next;
+		select( "(Informá-la sobre a coisa terrível que aconteceu com a guilda de Sacerdote)" );
+		mes "[Esmeralda]";
+		mes "Nossos novos recrutas estão desaparecidos?";
+		mes "Suspiro... É uma tradição da guilda? É sempre assim todo ano...";
+		next;
+		mes "[Esmeralda]";
+		mes "Obrigado por me contar. Acho que terei que ir cuidar desses caras. Que as bênçãos de Deus estejam com você, aventureiro...";
+		close2;
+		ill_laby = 2;
+		erasequest 12482;
+		setquest 12483;
+		cloakonnpcself();
+		end;
+	}
+	end;
+
+OnTouch:
+	if (ill_laby == 1) {
+		npctalk "Guiada pela luz, a guilda de Sacerdote de Prontera está recrutando novos membros", "", bc_self;
+		end;
+	}
+	end;
+
+OnInit:
+	setunittitle( getnpcid(0), "<Priest Guild Leader>" );
+
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(12482) == 1" );
+	end;
+}
+
+prt_mz03_i,107,104,0	script	#iold01	HIDDEN_WARP_NPC,4,4,{
+	end;
+OnTouch:
+	if (ill_laby == 3 && isbegin_quest(12484) == 1) {
+		cloakoffnpcself( "Trace of Andrea#D" );
+		end;
+	}
+	end;
+}
+
+prt_mz03_i,10,18,0	script	#iold02	HIDDEN_WARP_NPC,4,4,{
+	end;
+OnTouch:
+	if (ill_laby == 3 && isbegin_quest(12485) == 1) {
+		cloakoffnpcself( "Trace of Anes#D" );
+		end;
+	}
+	end;
+}
+
+prt_mz03_i,135,68,0	script	#iold03	HIDDEN_WARP_NPC,4,4,{
+	end;
+OnTouch:
+	if (ill_laby == 3 && isbegin_quest(12486) == 1) {
+		cloakoffnpcself( "Trace of Silvano#D" );
+		end;
+	}
+	end;
+}
+
+prt_mz03_i,183,26,0	script	#iold04	HIDDEN_WARP_NPC,4,4,{
+	end;
+OnTouch:
+	if (ill_laby == 3 && isbegin_quest(12487) == 1) {
+		cloakoffnpcself( "Trace of Cecilia#D" );
+		end;
+	}
+	end;
+}
+
+prt_mz03_i,107,104,3	script(CLOAKED)	Trace of Andrea#D	4_M_ANDREA_D,{
+	getmapxy .@map$,.@x,.@y, BL_NPC;
+
+	switch( .@x ) {
+	case 107:	// Trace of Andrea#D
+		.@quest_id = 12484;
+		break;
+	case 10:	// Trace of Anes#D
+		.@quest_id = 12485;
+		break;
+	case 135:	// Trace of Silvano#D
+		.@quest_id = 12486;
+		break;
+	case 183:	// Trace of Cecilia#D
+		.@quest_id = 12487;
+		break;
+	}
+	if (ill_laby == 3 && isbegin_quest(.@quest_id) == 1) {
+		mes "^0000ffVocê encontrou o" + strnpcinfo(1) + ". Gostaria de cuidar disso?^000000";
+		next;
+		if (select( "Cancelar", "Cuidar disso" ) == 1) {
+			mes "^0000ffProcesso cancelado.^000000";
+			close;
+		}
+		progressbar "FFFF00",5;
+		specialeffect EF_HO_UP;
+		erasequest .@quest_id;
+		cloakonnpcself();
+		if (F_queststatus(HAVEQUEST,12484,12485,12486,12487) == 0) {
+			ill_laby = 4;
+			setquest 12488;
+			mes "^0000ffVocê encontrou vestígios dos membros da guilda. Vamos encontrar Esmeralda dentro do labirinto.^000000";
+			close2;
+			warp "prt_fild01",136,365;
+			end;
+		}
+		end;
+	}
+	end;
+
+OnInit:
+	getmapxy .@map$,.@x,.@y, BL_NPC;
+
+	switch( .@x ) {
+	case 107:	// Trace of Andrea#D
+		.@quest_id = 12484;
+		break;
+	case 10:	// Trace of Anes#D
+		.@quest_id = 12485;
+		break;
+	case 135:	// Trace of Silvano#D
+		.@quest_id = 12486;
+		break;
+	case 183:	// Trace of Cecilia#D
+		.@quest_id = 12487;
+		break;
+	}
+	questinfo( QTYPE_CLICKME, QMARK_YELLOW, "isbegin_quest(" + .@quest_id + ") == 1" );
+	end;
+}
+prt_mz03_i,10,18,3	duplicate(Trace of Andrea#D)	Trace of Anes#D	4_F_ANES_D
+prt_mz03_i,135,68,3	duplicate(Trace of Andrea#D)	Trace of Silvano#D	4_M_SILVANO_D
+prt_mz03_i,183,26,3	duplicate(Trace of Andrea#D)	Trace of Cecilia#D	4_F_CECILIA_D

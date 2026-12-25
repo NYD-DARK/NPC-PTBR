@@ -1771,6 +1771,13 @@ iz_dun04,43,46,3	script	Eden Member Callandiva	745,{
 
 moc_para01,112,96,5	script	Administrator Michael	4_M_RUSMAN1,{
 	mes "[Michael]";
+	mes "Como posso ajudar você hoje?";
+	next;
+	if (select("Armas Modernas do Éden (Nv. 45 / 100)", "Quests e Equipamentos Clássicos") == 1) {
+		callfunc "F_EdenNew_Michael";
+		end;
+	}
+	mes "[Michael]";
 	mes "Por que você veio aqui?";
 	next;
 	switch (select("Para obter suprimentos:Onde é aqui?:Melhorar equipamento")) {
@@ -1872,6 +1879,11 @@ moc_para01,112,96,5	script	Administrator Michael	4_M_RUSMAN1,{
 				callsub S_Select,"",
 					1699,"Eden Foxtail Staff I","Staff","MATK+135, attack 120","";//P_Foxtail1
 			}
+			if (Class == Job_Druid || Class == Job_Karnos || Class == Job_Baby_Karnos || Class == Job_Alitea) {
+				callsub S_Select,"Temos uma maça e uma adaga",
+					16004,"Eden Mace I","Mace","Attack 142","",//P_Mace1
+					13050,"Eden Dagger I","Dagger","MATK+60, attack 124","";//P_Dagger1
+			}
 			mes "Deixe-me ver... você receberá...";
 			mes "as Botas II e o Uniforme II do Grupo Eden.";
 			next;
@@ -1953,6 +1965,11 @@ moc_para01,112,96,5	script	Administrator Michael	4_M_RUSMAN1,{
 				callsub S_Select,"",
 					26100,"Eden Foxtail Staff II","Staff","MATK+165, attack 135","";//P_Foxtail1
 			}
+			if (Class == Job_Druid || Class == Job_Karnos || Class == Job_Baby_Karnos || Class == Job_Alitea) {
+				callsub S_Select,"Temos um machado de uma mão e uma maça do Paraíso",
+					520045,"Paradise Druid Axe","One-handed axe","Attack 160","",//2Para_Axe_DR
+					590099,"Paradise Druid Mace","Mace","MATK+160, attack 100","";//2Para_Mace_DR
+			}
 			mes "Deixe-me ver... você receberá...";
 			mes "as Botas III e o Uniforme III do Grupo Eden.";
 			next;
@@ -2012,7 +2029,7 @@ moc_para01,112,96,5	script	Administrator Michael	4_M_RUSMAN1,{
 				disable_items;
 				mes "Qual bônus de atributo você deseja aprimorar?";
 				next;
-				switch (select("Aprimorar STR:Aprimorar AGI:Aprimorar VIT:Aprimorar INT:Aprimorar DEX:Aprimorar LUK:Deixa para lá.")) {
+				switch (select("Aprimorar FOR:Aprimorar AGI:Aprimorar VIT:Aprimorar INT:Aprimorar DES:Aprimorar SOR:Deixa para lá.")) {
 				case 1: callsub S_Upgrade,"STR",4701;
 				case 2: callsub S_Upgrade,"AGI",4731;
 				case 3: callsub S_Upgrade,"VIT",4741;
@@ -3739,6 +3756,13 @@ spl_fild02,377,149,3	script	Dispatched Instructor#08	4_M_DST_MASTER,{
 }
 
 moc_para01,111,83,3	script	Blacksmith Thorn#2nd10	2_M_OLDBLSMITH,{
+	mes "[Thorn]";
+	mes "O que você procura?";
+	next;
+	if (select("Equipamentos Modernos do Éden (Nv. 100)", "Quests e Fortalecimento Clássicos") == 1) {
+		callfunc "F_EdenNew_Thorn";
+		end;
+	}
 	if (checkweight(2571,5) == 0) {
 		mes "- Você tem muitos itens no inventário para continuar -";
 		close;
@@ -3972,6 +3996,12 @@ moc_para01,111,83,3	script	Blacksmith Thorn#2nd10	2_M_OLDBLSMITH,{
 				getitem 13114,1; //P.Revolver III
 			else if (Class == Job_Summoner)
 				getitem 26101,1; //P.Foxtail III
+			else if (Class == Job_Druid || Class == Job_Karnos || Class == Job_Baby_Karnos || Class == Job_Alitea) {
+				callsub L_Select,"",
+					13066,"Eden Group Dagger III","Dagger, MATK +80, ATK 165", //P.Dagger3
+					16014,"Eden Group Mace III","Mace, Attack 172", //P.Mace3
+					1391,"Eden Group Axe I","Axe, Attack 195"; //P.Two-Handed Axe I
+			}
 			else {
 				mes "Hmm, você é elegível para receber equipamento.";
 				mes "Sim, eu entendo.";
@@ -4099,6 +4129,13 @@ S_Enchant:
 }
 
 moc_para01,112,79,3	script	Weapons Expert BK#2nd11	4_M_REPAIR,{
+	mes "[Especialista BK]";
+	mes "Como posso ajudar você hoje?";
+	next;
+	if (select("Equipamentos Modernos Iniciantes (Nv. 10)", "Armas Clássicas do Éden (Quests)") == 1) {
+		callfunc "F_EdenNew_BK";
+		end;
+	}
 	setarray .@wplist[0],
 		1197,	// P_Slayer3
 		13434,	// P_Saber3
