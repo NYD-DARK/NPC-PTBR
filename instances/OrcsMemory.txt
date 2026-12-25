@@ -41,25 +41,25 @@ gef_fild10,242,202,0	script	Dimensional Gorge Piece	406,{
 	set .@md_name$,"Orc's Memory";
 
 	if (!instance_check_party(.@party_id,2,30,80)) {
-		mes "Apenas usu·rios entre os NÌveis ^ff000030 ~ 80^000000 podem entrar nesta Dungeon.";
+		mes "Apenas usu√°rios entre os N√≠veis ^ff000030 ~ 80^000000 podem entrar nesta masmorra.";
 		close;
 	}
 
 	set .@orctime,checkquest(12059,PLAYTIME);
 	if (.@orctime == -1) {
 		if (is_party_leader() == true) {
-			mes "Status do grupo confirmado. VocÍ gostaria de agendar a entrada para a"+.@md_name$+"?";
+			mes "Status do grupo confirmado. Voc√™ gostaria de agendar a entrada para "+.@md_name$+"?";
 			next;
-			switch(select("Reservar a"+.@md_name$+":Entrar na Dungeon:Cancelar")) {
+			switch(select("Reservar a"+.@md_name$+":Entrar na Masmorra:Cancelar")) {
 			case 1:
 				if (instance_create(.@md_name$) < 0) {
 					mes "Nome do Grupo:"+ getpartyname(.@party_id);
-					mes "LÌder do Grupo:"+strcharinfo(0);
+					mes "L√≠der do Grupo:"+strcharinfo(0);
 					mes "^0000ff"+.@md_name$+"^000000 - Falha na reserva.";
 					close;
 				}
-				mes "^0000ff"+.@md_name$+"^000000- Tentando agendar uma entrada";
-				mes "ApÛs fazer uma reserva, vocÍ deve selecionar 'Entrar na Dungeon' no menu se desejar entrar na"+.@md_name$+".";
+				mes "^0000ff"+.@md_name$+"^000000 - Tentando agendar uma entrada";
+				mes "Ap√≥s fazer uma reserva, voc√™ deve selecionar 'Entrar na Masmorra' no menu se desejar entrar em "+.@md_name$+".";
 				close;
 			case 2:
 				callsub L_Enter,0;
@@ -67,21 +67,21 @@ gef_fild10,242,202,0	script	Dimensional Gorge Piece	406,{
 				close;
 			}
 		}
-		if(select(.@md_name$ + "Entrar na Memorial Dungeon:Cancelar") == 2)
+		if(select(.@md_name$ + "Entrar na Masmorra Memorial:Cancelar") == 2)
 			end;
 		callsub L_Enter,1;
 	} else if (.@orctime == 0 || .@orctime == 1) {
-		mes "VocÍ pode entrar na Dungeon se ela tiver sido gerada.";
+		mes "Voc√™ pode entrar na masmorra se ela tiver sido gerada.";
 		next;
-		if(select("Entrar na Dungeon"+.@md_name$+":Cancelar") == 2)
+		if(select("Entrar na Masmorra"+.@md_name$+":Cancelar") == 2)
 			close;
 		callsub L_Enter,0;
 	} else if (.@orctime == 2) {
-		mes "^0000ffTodos os registros e efeitos posteriores relacionados ‡ Dungeon MemÛria dos Orcs foram deletados. VocÍ pode agora regenerar ou reentrar na dungeon.^000000";
+		mes "^0000ffTodos os registros e efeitos posteriores relacionados √† Masmorra Mem√≥ria dos Orcs foram apagados. Agora voc√™ pode recriar ou entrar novamente na masmorra.^000000";
 		erasequest 12059;
 		close;
 	}
-	mes "Para gerar uma dungeon, vocÍ deve ser o LÌder do Grupo e ter pelo menos 2 membros no grupo.";
+	mes "Para gerar uma masmorra, voc√™ deve ser o L√≠der do Grupo e ter pelo menos 2 membros no grupo.";
 	close;
 L_Enter:
 	switch(instance_enter("Orc's Memory")) {
@@ -89,14 +89,14 @@ L_Enter:
 		mes "Ocorreu um erro desconhecido.";
 		close;
 	case IE_NOINSTANCE:
-		mes "A Memorial Dungeon MemÛria dos Orcs n„o existe.";
-		mes "A Memorial Dungeon foi destruÌda pelo LÌder do Grupo ou devido ao limite de tempo. Por favor, tente novamente apÛs 2 horas.";
+		mes "A Masmorra Memorial Mem√≥ria dos Orcs n√£o existe.";
+		mes "A Masmorra Memorial foi destru√≠da pelo L√≠der do Grupo ou devido ao limite de tempo. Por favor, tente novamente ap√≥s 2 horas.";
 		close;
 	case IE_NOMEMBER:
-		mes "Apenas um membro do grupo pode entrar na Memorial Dungeon.";
+		mes "Apenas um membro do grupo pode entrar na Masmorra Memorial.";
 		close;
 	case IE_OK:
-		mapannounce "gef_fild10", getpartyname( getcharid(1) ) +"membro do grupo"+strcharinfo(0)+" has entered the Orc's Memory.",bc_map,"0x00ff99";
+		mapannounce "gef_fild10", strcharinfo(0)+", membro do grupo "+getpartyname( getcharid(1) )+", entrou na Mem√≥ria dos Orcs.",bc_map,"0x00ff99";
 		if (checkquest(12059) == -1) setquest 12059;
 		//warp "1@orcs",179,15;
 		if (getarg(0) == 0) close;
@@ -107,56 +107,56 @@ L_Enter:
 
 gef_fild10,238,202,6	script	Mad Scientist#orc	865,{
 	if (BaseLevel < 50) {
-		mes "O Cientista Louco n„o parece notar vocÍ e continua murmurando sozinho...";
+		mes "O Cientista Louco n√£o parece notar voc√™ e continua murmurando sozinho...";
 		close;
 	}
 	if (mad == 0) {
-		mes "[Mad Scientist]";
+		mes "[Cientista Maluco]";
 		mes "Haha, nenhum Orc chega perto de mim!";
-		mes "O poder do Desfiladeiro Dimensional È imbatÌvel!!";
+		mes "O poder do Desfiladeiro Dimensional √© imbat√≠vel!!";
 		next;
-		switch(select("Orcs n„o atacam vocÍ?:Nem pense nisso!")) {
+		switch(select("Orcs n√£o atacam voc√™?:Nem pense nisso!")) {
 		case 1:
-			mes "[Mad Scientist]";
-			mes "…, È... Eu sei que È difÌcil de acreditar. N„o te culpo.";
+			mes "[Cientista Maluco]";
+			mes "√â, √©... Eu sei que √© dif√≠cil de acreditar. N√£o te culpo.";
 			mes "Eu costumava estudar o Desfiladeiro Dimensional descoberto perto de Morocc.";
-			mes "De acordo com minha pesquisa, os minerais encontrados l· possuem um poder enorme dentro deles!";
+			mes "De acordo com minha pesquisa, os minerais encontrados l√° possuem um poder enorme dentro deles!";
 			next;
 			break;
 		case 2:
-			mes "[Mad Scientist]";
-			mes "VocÍ È uma pessoa bem desconfiada, hein?";
+			mes "[Cientista Maluco]";
+			mes "Voc√™ √© uma pessoa bem desconfiada, hein?";
 			next;
 			break;
 		}
-		select("Oh? Tipo o quÍ, viajar para um espaÁo alternativo?");
-		mes "[Mad Scientist]";
-		mes "Muito inteligente! Eu acabei de fazer isso, na verdade! T· vendo aquela est·tua ali? N„o È um MonÛlito comum!";
+		select("Oh? Tipo o qu√™, viajar para um espa√ßo alternativo?");
+		mes "[Cientista Maluco]";
+		mes "Muito inteligente! Eu acabei de fazer isso, na verdade! T√° vendo aquela est√°tua ali? N√£o √© um Mon√≥lito comum!";
 		next;
-		mes "[Mad Scientist]";
-		mes "Eu a criei com uma combinaÁ„o da nossa tecnologia e a energia ilimitada que descobri no Desfiladeiro! Quer tentar?";
+		mes "[Cientista Maluco]";
+		mes "Eu a criei com uma combina√ß√£o da nossa tecnologia e a energia ilimitada que descobri no Desfiladeiro! Quer tentar?";
 		next;
-		select("...Hum, isso n„o parece legal?");
-		mes "[Mad Scientist]";
-		mes "Ei, desde quando algo t„o interessante precisa ser legal!? Que tal! VocÍ pode falar com os Orcs! Vamos!";
+		select("...Hum, isso n√£o parece legal?");
+		mes "[Cientista Maluco]";
+		mes "Ei, desde quando algo t√£o interessante precisa ser legal!? Que tal! Voc√™ pode falar com os Orcs! Vamos!";
 		next;
-		mes "[Mad Scientist]";
-		mes "… prov·vel que eles apenas te deem um monte de instruÁıes quando te virem, ent„o improvise! Eles sempre dizem a mesma coisa, a ponto de eu ter memorizado tudo!";
+		mes "[Cientista Maluco]";
+		mes "√â prov√°vel que eles apenas te deem um monte de instru√ß√µes quando te virem, ent√£o improvise! Eles sempre dizem a mesma coisa, a ponto de eu ter memorizado tudo!";
 		next;
-		switch(select("Tudo bem... O que eu faÁo?:Hum, talvez n„o.")) {
+		switch(select("Tudo bem... O que eu fa√ßo?:Hum, talvez n√£o.")) {
 		case 1:
-			mes "[Mad Scientist]";
-			mes "Muito bem! Apenas sente nas m„os desta est·tua! E tente agir naturalmente quando estiver l· dentro!";
+			mes "[Cientista Maluco]";
+			mes "Muito bem! Apenas sente nas m√£os desta est√°tua! E tente agir naturalmente quando estiver l√° dentro!";
 			set mad,1;
 			close;
 		case 2:
-			mes "[Mad Scientist]";
-			mes "Ah, t· bom, faÁa como quiser!";
+			mes "[Cientista Maluco]";
+			mes "Ah, t√° bom, fa√ßa como quiser!";
 			close;
 		}
 	} else if (mad == 1) {
-		mes "[Mad Scientist]";
-		mes "Hum? Coloque sua m„o naquela Est·tua Monemus se vocÍ quiser experimentar viajar atravÈs das dimensıes!";
+		mes "[Cientista Maluco]";
+		mes "Hum? Coloque sua m√£o naquela Est√°tua Monemus se voc√™ quiser experimentar viajar atrav√©s das dimens√µes!";
 		close;
 	} else {
 		set mad,1;
@@ -194,19 +194,19 @@ OnMyMobDead:
 		else if ((.@mob_ran > 28) && (.@mob_ran < 30)) {
 			monster .@map$,0,0,"High Orc",1213,.@mob_dead_num,instance_npcname("#Resurrect Monsters1")+"::OnMyMobDead";
 			if (rand(1,10) == 9) {
-				mapannounce .@map$, "High Orc: We need more defenses! Get more people here!",bc_map,"0xff4444";
+				mapannounce .@map$, "Orc Her√≥ico: Precisamos de mais defesas! Tragam mais refor√ßos aqui!",bc_map,"0xff4444";
 			}
 		}
 		else if ((.@mob_ran > 26) && (.@mob_ran < 29)) {
 			areamonster .@map$,41,91,51,81,"High Orc",1213,.@mob_dead_num,instance_npcname("#Resurrect Monsters1")+"::OnMyMobDead";
 			if (rand(1,10) == 9) {
-				mapannounce .@map$, "Where are the High Orcs!? Get them to stop the enemies!",bc_map,"0xff4444";
+				mapannounce .@map$, "Onde est√£o os Orcs Her√≥icos!? Mandem eles deterem os inimigos!",bc_map,"0xff4444";
 			}
 		}
 		else {
 			areamonster .@map$,17,187,27,177,"High Orc",1213,.@mob_dead_num,instance_npcname("#Resurrect Monsters1")+"::OnMyMobDead";
 			if (rand(1,5) == 3) {
-				mapannounce .@map$, "Caution: The army's starting to concentrate at Zone No. 4.",bc_map,"0x77ff77";
+				mapannounce .@map$, "Aten√ß√£o: O ex√©rcito est√° come√ßando a se concentrar na Zona N¬∫ 4.",bc_map,"0x77ff77";
 			}
 			if (rand(1,100) == 50) {
 				initnpctimer;
@@ -216,12 +216,12 @@ OnMyMobDead:
 	end;
 
 OnTimer10:
-	mapannounce instance_mapname("1@orcs"), "Gritos do Chefe Orc de ProteÁ„o: Parece que isso vai demorar mais do que o esperado. Convoquem os Golens Estalactites!",bc_map,"0xff4444";
+	mapannounce instance_mapname("1@orcs"), "Gritos do Chefe Orc de Prote√ß√£o: Parece que isso vai demorar mais do que o esperado. Convoquem os Golens Estalactites!",bc_map,"0xff4444";
 	end;
 
 OnTimer4010:
 	set .@map$, instance_mapname("1@orcs");
-	mapannounce .@map$, "Stalactic Golems are digging out of the deep underground.",bc_map,"0x77ff77";
+	mapannounce .@map$, "Golens Estal√°cticos est√£o surgindo das profundezas subterr√¢neas.",bc_map,"0x77ff77";
 	areamonster .@map$,17,187,27,177,"Stalactic Golem",1278,20,instance_npcname("#Resurrect Monsters1")+"::OnMyMobDead";
 	stopnpctimer;
 	end;
@@ -288,7 +288,7 @@ OnMyMobDead:
 		if (.@mob_dead_num > 0) {
 			areamonster .@map$,43,155,47,159,"Orc Archer",1189,.@mob_dead_num,instance_npcname("#Resurrect Monsters3")+"::OnMyMobDead";
 			if (rand(1,3) == 3) {
-				mapannounce .@map$, "High Orc: Attack them from behind! Cut off their support!",bc_map,"0xff4444";
+				mapannounce .@map$, "Orc Her√≥ico: Ataquem eles por tr√°s! Cortem o suporte!",bc_map,"0xff4444";
 			}
 		}
 	}
@@ -340,39 +340,39 @@ OnEnable:
 	end;
 
 OnTimer10:
-	mapannounce instance_mapname("1@orcs"), "Kruger: Droga... O que te atrasou tanto!! Eu n„o tenho o dia todo!!",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@orcs"), "Kruger: Droga... O que te atrasou tanto!! Eu n√£o tenho o dia todo!!",bc_map,"0xffff00";
 	end;
 
 OnTimer5710:
-	mapannounce instance_mapname("1@orcs"), "Kruger: Meu plano era deixar nossos companheiros abrirem o port„o, mas est· tudo arruinado desde que fui pego pelo Xam„ Orc.",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@orcs"), "Kruger: Meu plano era deixar nossos companheiros abrirem o port√£o, mas est√° tudo arruinado desde que fui pego pelo Xam√£ Orc.",bc_map,"0xffff00";
 	end;
 
 OnTimer14610:
-	mapannounce instance_mapname("1@orcs"), "Gritos do Chefe Orc de ProteÁ„o: Sinto cheiro de traidor... Enviem algumas patrulhas para a entrada!!",bc_map,"0xff4444";
+	mapannounce instance_mapname("1@orcs"), "Gritos do Chefe Orc de Prote√ß√£o: Sinto cheiro de traidor... Enviem algumas patrulhas para a entrada!!",bc_map,"0xff4444";
 	end;
 
 OnTimer20210:
-	mapannounce instance_mapname("1@orcs"), "Kruger: Droga... Eles estar„o aqui a qualquer minuto. Ok. Escute-me agora.",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@orcs"), "Kruger: Droga... Eles estar√£o aqui a qualquer minuto. Ok. Escute-me agora.",bc_map,"0xffff00";
 	end;
 
 OnTimer24910:
-	mapannounce instance_mapname("1@orcs"), "Kruger: O Xam„ Orc selou o 1∫ subsolo dividindo-o em 4 zonas. Cada zona tem um Orc Encantado que possui o poder de abrir a prÛxima zona.",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@orcs"), "Kruger: O Xam√£ Orc selou o 1¬∫ subsolo dividindo-o em 4 zonas. Cada zona tem um Orc Encantado que possui o poder de abrir a pr√≥xima zona.",bc_map,"0xffff00";
 	end;
 
 OnTimer34310:
-	mapannounce instance_mapname("1@orcs"), "Kruger: Encontre esses Orcs Encantados e livre-se deles para avanÁar para a prÛxima zona.",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@orcs"), "Kruger: Encontre esses Orcs Encantados e livre-se deles para avan√ßar para a pr√≥xima zona.",bc_map,"0xffff00";
 	end;
 
 OnTimer39710:
-	mapannounce instance_mapname("1@orcs"), "Kruger: Tente evitar encontrar outros Orcs alÈm dos Encantados. Toda vez que vocÍ mata um Orc normal, Orcs Guerreiros se reunir„o no ˙ltimo caminho para o 2∫ andar.",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@orcs"), "Kruger: Tente evitar encontrar outros Orcs al√©m dos Encantados. Toda vez que voc√™ mata um Orc normal, Orcs Guerreiros se reunir√£o no √∫ltimo caminho para o 2¬∫ andar.",bc_map,"0xffff00";
 	end;
 
 OnTimer49210:
-	mapannounce instance_mapname("1@orcs"), "Kruger: Na pior das hipÛteses, o caminho para o 2∫ andar pode ficar completamente bloqueado. Para o seu prÛprio bem, vocÍ deve ser o mais furtivo possÌvel.",bc_map,"0xffff00";
+	mapannounce instance_mapname("1@orcs"), "Kruger: Na pior das hip√≥teses, o caminho para o 2¬∫ andar pode ficar completamente bloqueado. Para o seu pr√≥prio bem, voc√™ deve ser o mais furtivo poss√≠vel.",bc_map,"0xffff00";
 	end;
 
 OnTimer56310:
-	mapannounce instance_mapname("1@orcs"), "Miss„o: Entre furtivamente e livre-se dos 'Orcs Encantados'. Evitar batalhas com outros Orcs È a melhor maneira de chegar ao 2∫ andar.",bc_map,"0x44ffff";
+	mapannounce instance_mapname("1@orcs"), "Miss√£o: Entre furtivamente e livre-se dos 'Orcs Encantados'. Evitar batalhas com outros Orcs √© a melhor maneira de chegar ao 2¬∫ andar.",bc_map,"0x44ffff";
 	donpcevent instance_npcname("#Resurrect Monsters1")+"::OnEnable";
 	donpcevent instance_npcname("#Resurrect Monsters2")+"::OnEnable";
 	donpcevent instance_npcname("#Resurrect Monsters3")+"::OnEnable";
@@ -406,11 +406,11 @@ OnContinue:
 	end;
 
 OnTimer10300:
-	mapannounce instance_mapname("1@orcs"), "Sussurro de Kruger: Os Orcs aqui costumavam ser meus companheiros. Eles apenas perderam a vontade desde que a Xam„ Orc comeÁou a control·-los com sua magia.",bc_map,"0xff4499";
+	mapannounce instance_mapname("1@orcs"), "Sussurro de Kruger: Os Orcs aqui costumavam ser meus companheiros. Eles apenas perderam a vontade desde que a Xam√£ Orc come√ßou a control√°-los com sua magia.",bc_map,"0xff4499";
 	end;
 
 OnTimer18700:
-	mapannounce instance_mapname("1@orcs"), "Sussurro de Kruger: N„o h· nada que possamos fazer a n„o ser derrotar a Xam„ Orc se quisermos salvar as tribos restantes.",bc_map,"0xff4499";
+	mapannounce instance_mapname("1@orcs"), "Sussurro de Kruger: N√£o h√° nada que possamos fazer a n√£o ser derrotar a Xam√£ Orc se quisermos salvar as tribos restantes.",bc_map,"0xff4499";
 	stopnpctimer;
 	end;
 }
@@ -435,11 +435,11 @@ OnContinue:
 	end;
 
 OnTimer30300:
-	mapannounce instance_mapname("1@orcs"), "Sussurro de Kruger: Vi os corpos da nossa tribo. Parece que a Xam„ Orc usou esses Orcs para os seus rituais.",bc_map,"0xff4499";
+	mapannounce instance_mapname("1@orcs"), "Sussurro de Kruger: Vi os corpos da nossa tribo. Parece que a Xam√£ Orc usou esses Orcs para os seus rituais.",bc_map,"0xff4499";
 	end;
 
 OnTimer37600:
-	mapannounce instance_mapname("1@orcs"), "Sussurro de Kruger: ... Tudo isso tem a ver comigo. Eu sou o respons·vel por esse mal.",bc_map,"0xff4499";
+	mapannounce instance_mapname("1@orcs"), "Sussurro de Kruger: ... Tudo isso tem a ver comigo. Eu sou o respons√°vel por esse mal.",bc_map,"0xff4499";
 	stopnpctimer;
 	end;
 }
@@ -468,7 +468,7 @@ OnTimer30300:
 	end;
 
 OnTimer32700:
-	mapannounce instance_mapname("1@orcs"), "Vamos descansar um pouco quando chegarmos ao 2∫ subsolo apÛs passar por aqui.",bc_map,"0xff4499";
+	mapannounce instance_mapname("1@orcs"), "Vamos descansar um pouco quando chegarmos ao 2¬∫ subsolo ap√≥s passar por aqui.",bc_map,"0xff4499";
 	stopnpctimer;
 	end;
 }
@@ -544,13 +544,13 @@ OnMyMobDead:
 		else if ((.@mob_ran > 26) && (.@mob_ran < 29)) {
 			areamonster .@map$,157,112,167,122,"High Orc",1213,.@mob_dead_num,instance_npcname("#2Resurrect Monsters1")+"::OnMyMobDead";
 			if (rand(1,10) == 9) {
-				mapannounce .@map$, "Warning: High Orcs are gathering near area 3.",bc_map,"0xff4444";
+				mapannounce .@map$, "Aviso: Orcs Her√≥icos est√£o se reunindo perto da √°rea 3.",bc_map,"0xff4444";
 			}
 		}
 		else {
 			areamonster .@map$,173,13,183,23,"High Orc",1213,.@mob_dead_num,instance_npcname("#2Resurrect Monsters1")+"::OnMyMobDead";
 			if (rand(1,5) == 3) {
-				mapannounce .@map$, "Caution: The Forces have started to concentrate at the Shaman's Altar.",bc_map,"0x77ff77";
+				mapannounce .@map$, "Aten√ß√£o: As for√ßas come√ßaram a se concentrar no Altar da Xam√£.",bc_map,"0x77ff77";
 			}
 			if (rand(1,70) == 50) {
 				initnpctimer;
@@ -560,12 +560,12 @@ OnMyMobDead:
 	end;
 
 OnTimer10:
-	mapannounce instance_mapname("2@orcs"), "Voz de algum lugar: Tolos... VocÍs realmente acham que o altar cairia assim?",bc_map,"0xff4444";
+	mapannounce instance_mapname("2@orcs"), "Voz de algum lugar: Tolos... Voc√™s realmente acham que o altar cairia assim?",bc_map,"0xff4444";
 	end;
 
 OnTimer4010:
 	set .@map$, instance_mapname("2@orcs");
-	mapannounce .@map$, "[ Wraiths were summoned by an unknown power ]",bc_map,"0x77ff77";
+	mapannounce .@map$, "[ Espectros foram invocados por um poder desconhecido ]",bc_map,"0x77ff77";
 	areamonster .@map$,167,25,177,35,"Wraith",1475,30,instance_npcname("#2Resurrect Monsters1")+"::OnMyMobDead";
 	stopnpctimer;
 	end;
@@ -596,7 +596,7 @@ OnMyMobDead:
 		if (.@mob_dead_num > 0) {
 			areamonster .@map$,168,10,184,26,"Orc Archer",1189,.@mob_dead_num,instance_npcname("#2Resurrect Monsters3")+"::OnMyMobDead";
 			if (rand(1,15) == 3) {
-				mapannounce .@map$, "Warning: Orc Archer teams are gathering near the altar.",bc_map,"0xff4444";
+				mapannounce .@map$, "Aviso: Equipes de Orcs Arqueiros est√£o se reunindo perto do altar.",bc_map,"0xff4444";
 			}
 		}
 	}
@@ -648,27 +648,27 @@ OnEnable:
 	end;
 
 OnTimer10:
-	mapannounce instance_mapname("2@orcs"), "Sussurro de Kruger: Vou dizer como chegar ao altar da Xam„.",bc_map,"0xffff00";
+	mapannounce instance_mapname("2@orcs"), "Sussurro de Kruger: Vou dizer como chegar ao altar da Xam√£.",bc_map,"0xffff00";
 	end;
 
 OnTimer3510:
-	mapannounce instance_mapname("2@orcs"), "Sussurro de Kruger: VocÍ vÍ os braseiros que iluminam o caminho? Destranque a prÛxima zona fortalecendo suas chamas.",bc_map,"0xffff00";
+	mapannounce instance_mapname("2@orcs"), "Sussurro de Kruger: Voc√™ v√™ os braseiros que iluminam o caminho? Destranque a pr√≥xima zona fortalecendo suas chamas.",bc_map,"0xffff00";
 	end;
 
 OnTimer10710:
-	mapannounce instance_mapname("2@orcs"), "Sussurro de Kruger: … claro que esses monstros n„o deixar„o vocÍ tocar nos braseiros t„o facilmente.",bc_map,"0xffff00";
+	mapannounce instance_mapname("2@orcs"), "Sussurro de Kruger: √â claro que esses monstros n√£o deixar√£o voc√™ tocar nos braseiros t√£o facilmente.",bc_map,"0xffff00";
 	end;
 
 OnTimer16310:
-	mapannounce instance_mapname("2@orcs"), "Sussurro de Kruger: Mas ainda assim, tente manter as batalhas discretas para que a Xam„ n„o proteja o altar com seu esquadr„o do exÈrcito.",bc_map,"0xffff00";
+	mapannounce instance_mapname("2@orcs"), "Sussurro de Kruger: Mas ainda assim, tente manter as batalhas discretas para que a Xam√£ n√£o proteja o altar com seu esquadr√£o do ex√©rcito.",bc_map,"0xffff00";
 	end;
 
 OnTimer21910:
-	mapannounce instance_mapname("2@orcs"), "Sussurro de Kruger: Apenas o LÌder do Grupo pode fortalecer as chamas, ent„o proteja seu lÌder.",bc_map,"0xffff00";
+	mapannounce instance_mapname("2@orcs"), "Sussurro de Kruger: Apenas o L√≠der do Grupo pode fortalecer as chamas, ent√£o proteja seu l√≠der.",bc_map,"0xffff00";
 	end;
 
 OnTimer23910:
-	mapannounce instance_mapname("2@orcs"), "Miss„o: Destranque a zona acendendo os braseiros. Eles sÛ podem ser acesos em uma certa ordem, ent„o tome cuidado.",bc_map,"0x4444ff";
+	mapannounce instance_mapname("2@orcs"), "Miss√£o: Destranque a zona acendendo os braseiros. Eles s√≥ podem ser acesos em uma certa ordem, ent√£o tome cuidado.",bc_map,"0x4444ff";
 	donpcevent instance_npcname("#2Resurrect Monsters1")+"::OnEnable";
 	donpcevent instance_npcname("#2Resurrect Monsters3")+"::OnEnable";
 	donpcevent instance_npcname("Torch#1-1")+"::OnEnable";
@@ -718,7 +718,7 @@ OnInstanceInit:
 OnEnable:
 	set .@map$, instance_mapname("2@orcs");
 	monster .@map$,109,156,"Safeguard Chief",1981,1,instance_npcname("#Mobs Control")+"::OnMyMobDead1";
-	mapannounce .@map$, "The Chief Orc of Safeguards: Oh!! Looks like I have company. Defeat me if you can!!",bc_map,"0xff8888";
+	mapannounce .@map$, "Chefe Orc dos Guardas: Oh!! Parece que tenho companhia. Derrotem-me se puderem!!",bc_map,"0xff8888";
 	end;
 
 OnContinue:
@@ -749,7 +749,7 @@ OnInstanceInit:
 OnEnable:
 	set .@map$, instance_mapname("2@orcs");
 	monster .@map$,67,64,"Orc Sniper",1982,1,instance_npcname("#Mobs Control")+"::OnMyMobDead2";
-	mapannounce .@map$, "Orc Sniper: Hah! Pretty impressive that you made it this far, but your foolish little trip ends here...",bc_map,"0xff8888";
+	mapannounce .@map$, "Orc Atirador: Hah! Impressionante terem chegado t√£o longe, mas sua pequena viagem tola termina aqui...",bc_map,"0xff8888";
 	end;
 
 OnContinue:
@@ -780,7 +780,7 @@ OnInstanceInit:
 OnEnable:
 	set .@map$, instance_mapname("2@orcs");
 	monster .@map$,152,147,"Depraved Orc Spirit",1983,1,instance_npcname("#Mobs Control")+"::OnMyMobDead3";
-	mapannounce .@map$, "Depraved Orc Spirit: I smell flesh! Hungry! Wanna try some human meat!!",bc_map,"0xff8888";
+	mapannounce .@map$, "Esp√≠rito Orc Depravado: Sinto cheiro de carne! Estou com fome! Quero provar carne humana!!",bc_map,"0xff8888";
 	end;
 
 OnContinue:
@@ -791,19 +791,19 @@ OnContinue:
 	end;
 
 OnTimer10:
-	mapannounce instance_mapname("2@orcs"), "Xam„ Cargalache: Hahaha!! Ent„o, vocÍs finalmente chegaram aqui. O Mercen·rio que vocÍs enviaram era simplesmente horrÌvel. Aquele Orc est˙pido est· ficando frio debaixo dos meus pÈs.",bc_map,"0xffff00";
+	mapannounce instance_mapname("2@orcs"), "Xam√£ Cargalache: Hahaha!! Ent√£o, voc√™s finalmente chegaram aqui. O Mercen√°rio que voc√™s enviaram era simplesmente horr√≠vel. Aquele Orc est√∫pido est√° ficando frio debaixo dos meus p√©s.",bc_map,"0xffff00";
 	end;
 
 OnTimer6810:
-	mapannounce instance_mapname("2@orcs"), "Xam„ Cargalache: Meu servo leal, v· pegar esses intrusos!",bc_map,"0xffff00";
+	mapannounce instance_mapname("2@orcs"), "Xam√£ Cargalache: Meu servo leal, v√° pegar esses intrusos!",bc_map,"0xffff00";
 	end;
 
 OnTimer10310:
-	mapannounce instance_mapname("2@orcs"), "HerÛi Orc Depravado: Como quiser, meu mestre.",bc_map,"0xff7777";
+	mapannounce instance_mapname("2@orcs"), "Her√≥i Orc Depravado: Como quiser, meu mestre.",bc_map,"0xff7777";
 	end;
 
 OnTimer13110:
-	mapannounce instance_mapname("2@orcs"), "Cuidado: VocÍ foi descoberto pela Xam„ Cargalache. O plano de Kruger para assassinar a Xam„ falhou. VocÍ deve derrotar Cargalache e encontrar vestÌgios de Kruger.",bc_map,"0x8888ff";
+	mapannounce instance_mapname("2@orcs"), "Cuidado: Voc√™ foi descoberto pela Xam√£ Cargalache. O plano de Kruger para assassinar a Xam√£ falhou. Voc√™ deve derrotar Cargalache e encontrar vest√≠gios de Kruger.",bc_map,"0x8888ff";
 	stopnpctimer;
 	end;
 
@@ -831,19 +831,19 @@ OnMyMobDead:
 	set .@map$, instance_mapname("2@orcs");
 	set .@mob_ran,rand(1,5);
 	if (.@mob_ran == 1) {
-		mapannounce .@map$, "Shaman Cargalache: How... How could this be... How could someone like you...!!",bc_map,"0xffff00";
+		mapannounce .@map$, "Xam√£ Cargalache: Como... como isso √© poss√≠vel... como algu√©m como voc√™s...!!",bc_map,"0xffff00";
 	}
 	else if (.@mob_ran == 2) {
-		mapannounce .@map$, "Shaman Cargalache: How is it that I've been overpowered by mere humans!",bc_map,"0xffff00";
+		mapannounce .@map$, "Xam√£ Cargalache: Como pude ser superada por meros humanos!",bc_map,"0xffff00";
 	}
 	else if (.@mob_ran == 3) {
-		mapannounce .@map$, "Shaman Cargalache: This... This can't be the end...",bc_map,"0xffff00";
+		mapannounce .@map$, "Xam√£ Cargalache: Este... este n√£o pode ser o fim...",bc_map,"0xffff00";
 	}
 	else if (.@mob_ran == 4) {
-		mapannounce .@map$, "Shaman Cargalache: I... Can't die... Yet...!",bc_map,"0xffff00";
+		mapannounce .@map$, "Xam√£ Cargalache: Eu... n√£o posso morrer... ainda...!",bc_map,"0xffff00";
 	}
 	else {
-		mapannounce .@map$, "Shaman Cargalache: Defeated by these fools... It can't be happening...!",bc_map,"0xffff00";
+		mapannounce .@map$, "Xam√£ Cargalache: Derrotada por esses tolos... isso n√£o pode estar acontecendo...!",bc_map,"0xffff00";
 	}
 	donpcevent instance_npcname("#2Resurrect Monsters1")+"::OnDisable";
 	donpcevent instance_npcname("#2Resurrect Monsters3")+"::OnDisable";
@@ -869,31 +869,31 @@ OnTouch_:
 	if (yong_odun < 2) {
 		mes "[Kruger]";
 		mes "*Tossindo*";
-		mes ""+strcharinfo(0)+", È vocÍ...";
+		mes ""+strcharinfo(0)+", √© voc√™...";
 		next;
 		mes "["+strcharinfo(0)+"] ";
-		mes "N„o se mova! VocÍ est· ferido!";
+		mes "N√£o se mova! Voc√™ est√° ferido!";
 		next;
 		mes "[Kruger]";
-		mes "Est·... tudo bem.. Estou morrendo...";
+		mes "Est√°... tudo bem.. Estou morrendo...";
 		mes "....";
-		mes "A Xam„? O que aconteceu com a Xam„?";
+		mes "A Xam√£? O que aconteceu com a Xam√£?";
 		next;
 		mes "["+strcharinfo(0)+"] ";
-		mes "A Xam„ est· morta agora. Quem era aquela Xam„ na verdade?";
+		mes "A Xam√£ est√° morta agora. Quem era aquela Xam√£ na verdade?";
 		next;
-		mes "Kruger pareceu aliviado ao ouvir sobre a morte da Xam„, mas vocÍ nota a express„o amarga em seu rosto.";
+		mes "Kruger pareceu aliviado ao ouvir sobre a morte da Xam√£, mas voc√™ nota a express√£o amarga em seu rosto.";
 		next;
 		mes "[Kruger]";
-		mes "Eu.. eu simplesmente n„o pude matar minha prÛpria filha...";
-		mes "Obrigado, tenho certeza de que ela finalmente est· livre do pesadelo que sufocava sua alma.";
+		mes "Eu.. eu simplesmente n√£o pude matar minha pr√≥pria filha...";
+		mes "Obrigado, tenho certeza de que ela finalmente est√° livre do pesadelo que sufocava sua alma.";
 		next;
-		mes "Kruger estava prestes a dizer algo mais, mas deu seu ˙ltimo suspiro antes que pudesse...";
+		mes "Kruger estava prestes a dizer algo mais, mas deu seu √∫ltimo suspiro antes que pudesse...";
 		set yong_odun,2;
 		close;
 	}
 	else {
-		mes "VocÍ pode ver o corpo sem vida de Kruger, deitado pacificamente no ch„o.";
+		mes "Voc√™ pode ver o corpo sem vida de Kruger, deitado pacificamente no ch√£o.";
 		close;
 	}
 
