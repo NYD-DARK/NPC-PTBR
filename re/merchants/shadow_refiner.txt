@@ -12,15 +12,28 @@
 //============================================================
 -	script	::ShadowBlacksmith	-1,{
 	if( getbattleflag( "feature.refineui" ) ){
-		mes "[Shadow Blacksmith]";
-		mes "Agora, Basta está encarregado do refino de equipamentos sombrios.";
-		mes "Se quiser refinar um equipamento sombrio, por favor, visite-o.";
-		close;
+		mes "[Ferreiro Sombrio]";
+		mes "Incomodado por ter muitos equipamentos Sombrios iguais?";
+		mes "Se você me trouxer uma taxa e os materiais necessários, posso convertê-los em uma parte diferente. É claro,";
+		mes "ainda estou aprendendo a técnica, então não consigo fazer isso para todos os itens Sombrios ainda.";
+		next;
+		switch(select("Converter Sombrio para outra parte..:Você não refina mais?")) {
+			case 1:
+				mes "[Ferreiro Sombrio]";
+				mes "Não fique muito desapontado se não puder converter o Sombrio que você tem para outra parte, é apenas porque minhas habilidades ainda são insuficientes.";
+				close2;
+				item_reform(101243);
+				end;
+			case 2:
+				mes "[Ferreiro Sombrio]";
+				mes "Basta agora é o responsável por refinar itens Sombrios. Por favor, vá procurá-lo se precisar refinar.";
+				close;
+		}
 	}
 
 	.@zeny_cost = 200000; // Zeny cost is 200,000 according to official script [Secret]
 	disable_items;
-	mes "[Shadow Blacksmith]";
+	mes "[Ferreiro Sombrio]";
 	mes "Quer refinar um equipamento sombrio? Escolha a sua sorte!";
 	next;
 	setarray .@indices[1], EQI_SHADOW_ARMOR, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_SHOES, EQI_SHADOW_ACC_R, EQI_SHADOW_ACC_L;
@@ -30,17 +43,17 @@
 	.@menu$ = .@menu$ + "Informações de refino";
 	.@choice = select(.@menu$);
 	if (.@choice == .@indlen + 1) { // Informações de refino
-		mes "[Shadow Blacksmith]";
+		mes "[Ferreiro Sombrio]";
 		mes "Quando um equipamento sombrio é refinado, ele ganha bônus extras, assim como os itens normais.";
 		next;
-		mes "[Shadow Blacksmith]";
+		mes "[Ferreiro Sombrio]";
 		mes "Arma: ATQ, ATQM + 1 de aumento a cada +1 de sucesso no refino.";
 		mes "Outros: HP + 10 de aumento a cada +1 de sucesso no refino.";
 		next;
-		mes "[Shadow Blacksmith]";
+		mes "[Ferreiro Sombrio]";
 		mes "Todos os tipos de Oridecon e Elunium podem ser usados para refinar equipamentos sombrios. Cada tentativa também custará 20.000 zenys.";
 		next;
-		mes "[Shadow Blacksmith]";
+		mes "[Ferreiro Sombrio]";
 		mes "Minérios HD podem ser usados em equipamentos com nível de refino +7 ou superior e evitarão que o item seja destruído enquanto você continuar falando comigo.";
 		close;
 	}
@@ -48,7 +61,7 @@
 	.@part = .@indices[.@choice];
 
 	if (!getequipisequiped(.@part)) {
-		mes "[Shadow Blacksmith]";
+		mes "[Ferreiro Sombrio]";
 		mes "Não há nada aqui!";
 		close;
 	}
@@ -57,7 +70,7 @@
 
 	while(1) {
 		.@equip_refine = getequiprefinerycnt(.@part);
-		mes "[Shadow Blacksmith]";
+		mes "[Ferreiro Sombrio]";
 		mes "Eu preciso de" + callfunc("F_InsertComma", .@zeny_cost) + "zenys como taxa para CADA tentativa de refino.";
 		mes "Escolha seu Minério e comece a refinar.";
 		next;
@@ -90,7 +103,7 @@
 			break;
 		case 3:// HD
 			if (.@equip_refine < 7) {
-				mes "[Shadow Blacksmith]";
+				mes "[Ferreiro Sombrio]";
 				mes "Minérios HD só podem ser usados em itens com nível de refino +7 ou superior.";
 				close;
 			}
@@ -98,32 +111,32 @@
 			.@choose = .@material[2];
 			break;
 		case 4:
-			mes "[Shadow Blacksmith]";
+			mes "[Ferreiro Sombrio]";
 			mes "Você cancelou o refino.";
 			close;
 		}
 		if (!countitem(.@choose)) {
-			mes "[Shadow Blacksmith]";
+			mes "[Ferreiro Sombrio]";
 			mes "Você não possui"+ getitemname(.@choose) +".";
 			close;
 		}
 		if (Zeny < .@zeny_cost) {
-			mes "[Shadow Blacksmith]";
+			mes "[Ferreiro Sombrio]";
 			mes "Você não tem zenys suficientes.";
 			close;
 		}
 		if (.@equip_refine > 9) {
-			mes "[Shadow Blacksmith]";
+			mes "[Ferreiro Sombrio]";
 			mes "Equipamentos Sombrios podem ser refinados até o máximo de +10...";
 			close;
 		}
 		if (!getequipisenableref(.@part)) {
-			mes "[Shadow Blacksmith]";
+			mes "[Ferreiro Sombrio]";
 			mes "Este item não pode ser refinado.";
 			close;
 		}
 		if (getequippercentrefinery(.@part) < 100) {
-			mes "[Shadow Blacksmith]";
+			mes "[Ferreiro Sombrio]";
 			mes "O nível de refino seguro para Equipamentos Sombrios é +4.";
 			if (!.@hoihoi)
 				mes "Equipamentos sombrios podem ser destruídos em refinamentos subsequentes. Quer começar?";
@@ -131,12 +144,12 @@
 				mes "O próximo refinamento, caso falhe, reduzirá o nível de refino. Deseja refinar?";
 			next;
 			if (select("Prosseguir","Cancelar") == 2) {
-				mes "[Shadow Blacksmith]";
+				mes "[Ferreiro Sombrio]";
 				mes "Heh, eu sabia!";
 				close;
 			}
 		}
-		mes "[Shadow Blacksmith]";
+		mes "[Ferreiro Sombrio]";
 		mes "Bem, então... aqui vamos nós!";
 		next;
 		delitem .@choose,1;
@@ -148,7 +161,7 @@
 
 		if (getequippercentrefinery(.@part, .@is_enriched) > rand(100)) {
 			successrefitem .@part;
-			mes "[Shadow Blacksmith]";
+			mes "[Ferreiro Sombrio]";
 			mes "Funcionou! Funcionou!";
 			next;
 		} else {
@@ -156,7 +169,7 @@
 				downrefitem .@part;
 			else
 				failedrefitem .@part;
-			mes "[Shadow Blacksmith]";
+			mes "[Ferreiro Sombrio]";
 			mes "Oh, pelos deuses!";
 			close;
 		}
