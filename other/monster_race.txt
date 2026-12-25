@@ -149,7 +149,7 @@ OnInit:
 }
 
 p_track01,73,22,1	script	Ticket Helper#single	899,{
-	mes "[Ticket Helper]";
+	mes "[Ajudante de Bilhetes]";
 	mes "Bem-vindo à";
 	mes "Arena de Corrida de Monstros.";
 	mes "Se você deseja participar";
@@ -158,7 +158,7 @@ p_track01,73,22,1	script	Ticket Helper#single	899,{
 	mes "6 monstros da lista.";
 	next;
 	if (!checkweight("Spawn",200)) {
-		mes "[Ticket Helper]";
+		mes "[Ajudante de Bilhetes]";
 		mes "Espere, espere...";
 		mes "Não posso te dar";
 		mes "nada agora.";
@@ -169,12 +169,12 @@ p_track01,73,22,1	script	Ticket Helper#single	899,{
 	.@m = select ("Status do Monstro", "Monstro 1", "Monstro 2", "Monstro 3", "Monstro 4", "Monstro 5", "Monstro 6") - 1;
 	if (.@m == 0) {
 		for ( .@i = 1; .@i <= 6; .@i++ )
-			mes "Monstro"+.@i+"[^CC6600Sorte^000000:" + getd("$@mr_1_luk"+.@i) + "] [^EE0000HP^000000:" + getd("$@mr_1_tire"+.@i) + "]";
+			mes "Monstro "+.@i+"[^CC6600Sorte^000000:" + getd("$@mr_1_luk"+.@i) + "] [^EE0000HP^000000:" + getd("$@mr_1_tire"+.@i) + "]";
 		close;
 	} else {
 		if ($@mon_time_1_1 == 1) {
 			if (monster_race_1) {
-				mes "[Ticket Helper]";
+				mes "[Ajudante de Bilhetes]";
 				mes "Você selecionou o";
 				mes "Monstro ^FF0000"+ monster_race_1 +"^000000 para a";
 				mes "Corrida de Monstros Individual.";
@@ -183,8 +183,8 @@ p_track01,73,22,1	script	Ticket Helper#single	899,{
 				mes "então, por favor, aguarde. Obrigado.";
 				close;
 			}
-			mes "[Ticket Helper]";
-			mes "Você escolheu o Monstro"+.@m+"?";
+			mes "[Ajudante de Bilhetes]";
+			mes "Você escolheu o Monstro "+.@m+"?";
 			mes "Muito bem, por favor, aguarde";
 			mes "até que o início da corrida seja";
 			mes "anunciado. Se o monstro que";
@@ -193,7 +193,7 @@ p_track01,73,22,1	script	Ticket Helper#single	899,{
 			monster_race_1 = .@m;
 			close;
 		}
-		mes "[Ticket Helper]";
+		mes "[Ajudante de Bilhetes]";
 		mes "Sinto muito, mas uma Corrida";
 		mes "de Monstros já está em progresso.";
 		mes "Se você deseja participar, por favor, aguarde a próxima corrida.";
@@ -212,7 +212,7 @@ OnEnable:
 	getmapxy(.@m$,.@x,.@y,BL_NPC);
 	setarray .@mob[1], 1725,1726,1727,1728,1730,1729;
 	.@n = atoi( strnpcinfo(2) );
-	monster "p_track01",58,.@y,"The "+ callfunc("F_GetNumSuffix",.@n) +" Racer",.@mob[.@n],1,strnpcinfo(0)+"::OnMyMobDead";
+	monster "p_track01",58,.@y,"O "+.@n+"º Corredor",.@mob[.@n],1,strnpcinfo(0)+"::OnMyMobDead";
 	end;
 
 OnDisable:
@@ -230,9 +230,9 @@ OnTouchNPC:
 	sleep 1000;
 	mapannounce "p_track01","Temos um vencedor...!",bc_map,"0x33FF66";
 	sleep 1000;
-	mapannounce "p_track01","Monstro"+.@n+" is the winner of this race!",bc_map,"0x33FF66";
+	mapannounce "p_track01","O Monstro "+.@n+" é o vencedor desta corrida!",bc_map,"0x33FF66";
 	sleep 4000;
-	mapannounce "p_track01","Se você apostou no Monstro"+.@n+" in this race, talk to the Medal Distributor to receive your prize!",bc_map,"0x33FF66";
+	mapannounce "p_track01","Se você apostou no Monstro "+.@n+" nesta corrida, fale com o Distribuidor de Medalhas para receber seu prêmio!",bc_map,"0x33FF66";
 	sleep 2000;
 	mapannounce "p_track01","Por favor, lembre-se de que só podemos distribuir Medalhas de Prêmio por 5 minutos após cada corrida.",bc_map,"0x33FF66";
 	sleep 1000;
@@ -255,7 +255,7 @@ p_track01,30,28,0	duplicate(Runner_main)	Runner No. 6#6	-1,1,0
 
 p_track01,67,45,5	script	Medal Distributor#single	845,{
 	if (!checkweight("Spawn",200)) {
-		mes "[Medal Distributor]";
+		mes "[Distribuidor de Medalhas]";
 		mes "Sinto muito, mas não posso";
 		mes "recompensá-lo com medalhas";
 		mes "até que você libere mais espaço";
@@ -263,7 +263,7 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 		close;
 	}
 	if (countitem("Monster_Ticket")) {// 7514
-		mes "[Medal Distributor]";
+		mes "[Distribuidor de Medalhas]";
 		mes "Olá~";
 		mes "Se você apostou no";
 		mes "monstro vencedor em uma corrida";
@@ -271,7 +271,7 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 		mes "seu bilhete de jogo aqui por";
 		mes "algumas Medalhas de Prêmio.";
 		next;
-		mes "[Medal Distributor]";
+		mes "[Distribuidor de Medalhas]";
 		mes "Lembre-se de que você só";
 		mes "pode trocar Bilhetes de Jogo";
 		mes "vencedores por Medalhas de Prêmio";
@@ -281,7 +281,7 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 		next; 
 		if ($@monster_race) {
 			if (monster_race_1 == $@monster_race) {
-				mes "[Medal Distributor]";
+				mes "[Distribuidor de Medalhas]";
 				mes "Oh, parabéns, você";
 				mes "tem um bilhete vencedor para";
 				mes "uma Corrida de Monstros Individual! Então,";
@@ -289,15 +289,15 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 				mes "Bilhete de Corrida por Medalhas de Prêmio?";
 				next;
 				if (select("Sim, por favor.:Não, obrigado.") == 2) {
-					mes "[Medal Distributor]";
+					mes "[Distribuidor de Medalhas]";
 					mes "Hum, tem certeza? Você";
 					mes "só pode trocar um Bilhete de";
 					mes "Corrida vencedor por Medalhas de Prêmio";
 					mes "por pouco tempo após a corrida. Se cometeu um erro, você";
-					mes "deve me perguntar novamente rápido.";
+					mes "deve falar comigo novamente rápido.";
 					close;
 				}
-				mes "[Medal Distributor]";
+				mes "[Distribuidor de Medalhas]";
 				mes "Deixe-me ver seu bilhete...";
 				mes "Oh! Parabéns, você";
 				mes "ganhou! Pode me dizer seu nome?";
@@ -305,8 +305,8 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 				input .@input$;
 				if (.@input$ == strcharinfo(0)) {
 					.@insa = rand(1,1000);
-					mes "[Medal Distributor]";
-					mes "Ah,"+strcharinfo(0)+".";
+					mes "[Distribuidor de Medalhas]";
+					mes "Ah, "+strcharinfo(0)+".";
 					mes "Você pode trocar este";
 					mes "bilhete por uma Medalha de Prêmio";
 					mes "inserindo o número de troca";
@@ -315,19 +315,19 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 					next;
 					input .@input;
 					if (!.@input) {
-						mes "[Medal Distributor]";
+						mes "[Distribuidor de Medalhas]";
 						mes "Oh? Você não quer";
 						mes "trocar seu";
 						mes "bilhete vencedor?";
 						close;
 					} else if (.@input == .@insa) {
-						mes "[Medal Distributor]";
+						mes "[Distribuidor de Medalhas]";
 						mes "Obrigado! Você inseriu";
 						mes "o número correto...";
 						mes "Tudo parece estar";
 						mes "em ordem. Certo!";
 						next;
-						mes "[Medal Distributor]";
+						mes "[Distribuidor de Medalhas]";
 						mes "Agora, por favor, aceite suas";
 						mes "Medalhas de Prêmio! Você pode";
 						mes "trocá-las com";
@@ -338,7 +338,7 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 						getitem 7515,4; //Marvelous_Medal
 						close;
 					}
-					mes "[Medal Distributor]";
+					mes "[Distribuidor de Medalhas]";
 					mes "Sinto muito, mas parece";
 					mes "que você inseriu o";
 					mes "número do bilhete incorreto.";
@@ -346,7 +346,7 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 					mes "mais tarde?";
 					close;
 				}
-				mes "[Medal Distributor]";
+				mes "[Distribuidor de Medalhas]";
 				mes "O que é isto...?";
 				mes "Acho que há um problema...";
 				mes "Você inseriu seu nome";
@@ -354,7 +354,7 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 				mes "seu nome e tente novamente.";
 				close;
 			}
-			mes "[Medal Distributor]";
+			mes "[Distribuidor de Medalhas]";
 			mes "Talvez você não tenha apostado";
 			mes "no monstro vencedor na";
 			mes "última corrida, mas espero que";
@@ -362,7 +362,7 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 			close;
 		}
 	}
-	mes "[Medal Distributor]";
+	mes "[Distribuidor de Medalhas]";
 	mes "Olá~";
 	mes "Se você apostou no";
 	mes "monstro vencedor em uma corrida";
@@ -370,7 +370,7 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 	mes "seu bilhete de jogo aqui por";
 	mes "algumas Medalhas de Prêmio.";
 	next;
-	mes "[Medal Distributor]";
+	mes "[Distribuidor de Medalhas]";
 	mes "Lembre-se de que você só";
 	mes "pode trocar Bilhetes de Jogo";
 	mes "vencedores por Medalhas de Prêmio";
@@ -440,21 +440,21 @@ OnInit:
 }
 
 p_track01,76,36,1	script	Exit Guide#single	798,{
-	mes "[Exit Guide]";
+	mes "[Guia de Saída]";
 	mes "Se você tiver um Bilhete de";
 	mes "Corrida vencedor, certifique-se";
 	mes "de trocá-lo por Medalhas de";
 	mes "Prêmio agora. Todos os Bilhetes";
 	mes "de Corrida tornam-se inválidos quando a próxima corrida começa.";
 	next;
-	mes "[Exit Guide]";
+	mes "[Guia de Saída]";
 	mes "Se você deseja sair da";
 	mes "arena, eu posso guiá-lo";
 	mes "para fora. Você gostaria de";
 	mes "sair da arena agora mesmo?";
 	next;
 	if (select("Sim:Não") == 2) {
-		mes "[Exit Guide]";
+		mes "[Guia de Saída]";
 		mes "Muito bem.";
 		mes "Apenas me avise";
 		mes "sempre que estiver";
@@ -462,13 +462,13 @@ p_track01,76,36,1	script	Exit Guide#single	798,{
 		close;
 	}
 	if (!countitem(7514)) {
-		mes "[Exit Guide]";
+		mes "[Guia de Saída]";
 		mes "Obrigado pela";
 		mes "sua preferência e";
 		mes "espero que nos visite";
 		mes "novamente em breve~";
 	} else {
-		mes "[Exit Guide]";
+		mes "[Guia de Saída]";
 		mes "De acordo com nossas";
 		mes "políticas, devo pegar o seu";
 		mes "Bilhete de Corrida antes de sair.";
@@ -619,7 +619,7 @@ hugel,58,72,6	script	Eckar Ellebird#single	798,{
 	}
 	if ($@monster_race == 0) {
 		mes "[Eckar Ellebird]";
-		mes "Agora, uma Corrida de Monstro";
+		mes "Agora, uma Corrida de Monstros";
 		mes "está em progresso. É tarde demais para fazer uma aposta, mas se você quiser";
 		mes "assistir, a taxa é de 500 zenys";
 		mes "para espectadores. Você gostaria de entrar na Arena de Corrida de Monstros?";
@@ -668,31 +668,31 @@ OnDisable:
 }
 
 p_track01,39,49,3	script	Game Guide#single	845,{
-	mes "[Game Guide]";
+	mes "[Guia do Jogo]";
 	mes "Bem-vindo à";
 	mes "Arena de Corrida de Monstros.";
 	mes "Como posso ajudar?";
 	next;
 	switch(select("Informações da Corrida de Monstros:Informações de Aposta:Informações de Resgate de Bilhetes")) {
 	case 1:
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "As Corridas de Monstros originaram-se de";
 		mes "simples jogos infantis nos quais";
 		mes "Bichos de Estimação corriam uns contra os outros. Isso cresceu para um passatempo";
 		mes "adulto tão popular que construímos uma arena de corridas em Hugel.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Nossa Arena de Corrida de Monstros hospeda";
 		mes "dois tipos de corridas. Primeiro, temos a Corrida de Monstro Único,";
 		mes "na qual aqueles que apostaram no monstro em 1º lugar são recompensados.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Depois, temos a Corrida de Monstros";
 		mes "Dupla, na qual as probabilidades da casa e as recompensas são maiores do que na";
 		mes "Corrida de Monstro Único: você deve apostar em 2 monstros, e eles devem ficar em";
 		mes "1º e 2º lugar para você ganhar.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Embora uma pequena taxa de";
 		mes "entrada seja necessária, só";
 		mes "usamos o dinheiro para dar prêmios aos";
@@ -700,7 +700,7 @@ p_track01,39,49,3	script	Game Guide#single	845,{
 		mes "arena. Portanto, não estamos";
 		mes "lucrando com este empreendimento.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Além disso, proibimos que outros";
 		mes "façam apostas pessoais";
 		mes "e jogatinas, usando itens e";
@@ -708,14 +708,14 @@ p_track01,39,49,3	script	Game Guide#single	845,{
 		mes "dessas corridas. Esse tipo de";
 		mes "jogo de azar é ilegal aqui...";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Assim que entrar na Arena de Corrida, você receberá um Bilhete de Corrida.";
 		mes "Tenha em mente que Bilhetes de Corrida vencedores só podem ser trocados por";
 		mes "Medalhas de Prêmio durante uma janela de 5 minutos após o fim da corrida.";
 		next;
 		break;
 	case 2:
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Antes de fazer uma aposta, você";
 		mes "deve pegar um Bilhete de Corrida gratuito";
 		mes "com o Auxiliar de Bilhetes. Marquei a";
@@ -726,7 +726,7 @@ p_track01,39,49,3	script	Game Guide#single	845,{
 		next;
 		break;
 	case 3:
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Se você apostou no vencedor";
 		mes "de uma Corrida de Monstro Único, ou";
 		mes "nos vencedores de 1º ou 2º lugar";
@@ -734,20 +734,20 @@ p_track01,39,49,3	script	Game Guide#single	845,{
 		mes "você pode trocar seu Bilhete de";
 		mes "Corrida por Medalhas de Prêmio.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "No entanto, você deve trocar";
 		mes "seu Bilhete de Corrida com o";
 		mes "Distribuidor de Medalhas dentro da";
 		mes "janela de 5 minutos após o fim";
-		mes "da corrida. ^FF0000Seu bilhete torna-se^FFFFFF ^FF0000 inválido após esses 5 minutos.^000000";
+		mes "da corrida. ^FF0000Seu bilhete torna-se inválido após esses 5 minutos.^000000";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Quando essa janela de 5 minutos";
 		mes "acabar, você será teletransportado para fora, e nós começaremos imediatamente";
 		mes "a nos preparar para a próxima corrida. Certifique-se de lembrar dessa";
 		mes "informação quando for apostar.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Se você ainda não recebeu";
 		mes "seu Bilhete de Corrida gratuito,";
 		mes "por favor visite o Auxiliar";
@@ -757,7 +757,7 @@ p_track01,39,49,3	script	Game Guide#single	845,{
 		next;
 		break;
 	}
-	mes "[Game Guide]";
+	mes "[Guia do Jogo]";
 	mes "Obrigado, e espero que";
 	mes "você aproveite seu tempo";
 	mes "aqui na Arena de";
@@ -1260,7 +1260,7 @@ OnDisable:
 
 p_track02,73,22,1	script	Ticket Helper#2	899,{
 	if (!checkweight("Spawn",200)) {
-		mes "[Ticket Helper]";
+		mes "[Ajudante de Bilhetes]";
 		mes "Bem-vindo à";
 		mes "Arena de Corridas.";
 		mes "Se quiser participar da";
@@ -1268,7 +1268,7 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 		mes "selecione 1 dos 6 monstros";
 		mes "da lista.";
 		next;
-		mes "[Ticket Helper]";
+		mes "[Ajudante de Bilhetes]";
 		mes "Espere, espere...";
 		mes "Não posso te dar";
 		mes "nada agora.";
@@ -1277,7 +1277,7 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 		close;
 	}
 	if (!monster_race_2_1 && !monster_race_2_2) {
-		mes "[Ticket Helper]";
+		mes "[Ajudante de Bilhetes]";
 		mes "Olá!";
 		mes "Interessado em apostar na";
 		mes "Corrida de Monstros em Dupla?";
@@ -1288,10 +1288,10 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 		switch(select("Verificar Status do Monstro:Apostar na Corrida:Corrida de Monstros?:Cancelar")) {
 		case 1:
 			for ( .@i = 1; .@i <= 6; .@i++ )
-				mes "Monstro"+.@i+"[^CC6600Sorte^000000:" + getd("$@mon_r02_Luk"+.@i) + "] [^EE0000HP^000000:" + getd("$@mon_r02_tire"+.@i) + "]";
+				mes "Monstro "+.@i+"[^CC6600Sorte^000000:" + getd("$@mon_r02_luk"+.@i) + "] [^EE0000HP^000000:" + getd("$@mon_r02_tire"+.@i) + "]";
 			close;
 		case 2:
-			mes "[Ticket Helper]";
+			mes "[Ajudante de Bilhetes]";
 			mes "Certo, escolha quais dois";
 			mes "monstros você acha que";
 			mes "chegarão em 1º e 2º lugar.";
@@ -1299,35 +1299,35 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 			mes "chegarem em 1º e 2º, em";
 			mes "qualquer ordem, você ganha.";
 			next;
-			mes "[Ticket Helper]";
+			mes "[Ajudante de Bilhetes]";
 			mes "Agora, por favor, me diga";
 			mes "sua primeira escolha de um";
 			mes "dos monstros que";
 			mes "ganharão esta corrida.";
 			next;
 			for ( .@i = 1; .@i <= 6; .@i++ )
-				.@menu$ = .@menu$ + "Monstro"+ .@i +":";
+				.@menu$ = .@menu$ + "Monstro "+ .@i +":";
 			while (1) {
 				if ( .@m1 > 0 )
-					.@menu$ = replacestr( .@menu$, "Monstro"+ .@m1, "" );
+					.@menu$ = replacestr( .@menu$, "Monstro "+ .@m1, "" );
 				.@m = select (.@menu$);
 				switch (.@m) {
-					case 1: setarray .@string$, "a friendly","Poring type monster"; break;
-					case 2: setarray .@string$, "an adorable","Lunatic type monster"; break;
-					case 3: setarray .@string$, "a darling","Savage Babe monster"; break;
-					case 4: setarray .@string$, "a gentle baby","Desert Wolf monster"; break;
-					case 5: setarray .@string$, "a small, yet","demonic, Deviruchi"; break;
-					case 6: setarray .@string$, "a naughty","Baphomet Jr. monster"; break;
+					case 1: setarray .@string$, "um amigável","monstro do tipo Poring"; break;
+					case 2: setarray .@string$, "um adorável","monstro do tipo Lunático"; break;
+					case 3: setarray .@string$, "um querido","monstro Bebê Selvagem"; break;
+					case 4: setarray .@string$, "um dócil","monstro Filhote de Lobo"; break;
+					case 5: setarray .@string$, "um pequeno, porém","demoníaco, Deviruchi"; break;
+					case 6: setarray .@string$, "um monstro Bafomé Jr.","bem travesso"; break;
 				}
-				mes "[Ticket Helper]";
+				mes "[Ajudante de Bilhetes]";
 				mes "Você escolheu";
-				mes "^0000FFMonstro"+.@m+"^000000,"+.@string$[0];
+				mes "^0000FFMonstro "+.@m+"^000000, "+.@string$[0];
 				mes .@string$[1]+".";
 				mes "Tem certeza de que quer";
 				mes "escolher este monstro?";
 				next;
 				if (select("Sim:Não") == 2) {
-					mes "[Ticket Helper]";
+					mes "[Ajudante de Bilhetes]";
 					mes "Você cancelou";
 					mes "sua aposta. OK,";
 					mes "eu entendo. Talvez";
@@ -1336,7 +1336,7 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 					close;			
 				}
 				if (.@m1 == 0) {
-					mes "[Ticket Helper]";
+					mes "[Ajudante de Bilhetes]";
 					mes "Agora, por favor, faça";
 					mes "sua segunda escolha";
 					mes "para o monstro que";
@@ -1346,9 +1346,9 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 					.@m1 = .@m;
 				} else {
 					if (!$@mon_time_2_2) {
-						mes "[Ticket Helper]";
+						mes "[Ajudante de Bilhetes]";
 						mes "Você apostou em";
-						mes "^0000FFMonstro"+.@m1+"^000000 e ^0000FFMonstro"+.@m+"^000000";
+						mes "^0000FFMonstro "+.@m1+"^000000 e ^0000FFMonstro "+.@m+"^000000";
 						mes "para vencer esta corrida. Boa sorte!";
 						mes "Espero muito que as";
 						mes "probabilidades joguem a seu favor~";
@@ -1357,7 +1357,7 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 						monster_race_2_2 = .@m;
 						getitem 7514,1; //Monster_Ticket
 					} else {
-						mes "[Ticket Helper]";
+						mes "[Ajudante de Bilhetes]";
 						mes "Sinto muito, mas uma";
 						mes "corrida está em andamento.";
 						mes "Por favor, aguarde e faça";
@@ -1367,24 +1367,24 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 				}
 			}
 		case 3:
-			mes "[Ticket Helper]";
+			mes "[Ajudante de Bilhetes]";
 			mes "As Corridas de Monstros originaram-se";
 			mes "de brincadeiras simples de criança onde";
 			mes "Pets corriam uns contra os outros. Isso virou um passatempo adulto";
 			mes "tão popular que construímos uma arena em Hugel.";
 			next;
-			mes "[Ticket Helper]";
+			mes "[Ajudante de Bilhetes]";
 			mes "Nossa Arena de Corridas de Monstros hospeda";
 			mes "dois tipos de corridas. Primeiro, a Corrida de Monstro Simples,";
 			mes "na qual aqueles que apostaram no 1º lugar são recompensados.";
 			next;
-			mes "[Eclar Ellbird]";
+			mes "[Ajudante de Bilhetes]";
 			mes "Depois, temos a Corrida de";
 			mes "Monstros em Dupla, na qual aqueles que apostaram nos monstros de 1º e 2º lugares";
 			mes "são recompensados igualmente. As";
 			mes "probabilidades da casa e recompensas são maiores na Dupla do que na Simples.";
 			next;
-			mes "[Ticket Helper]";
+			mes "[Ajudante de Bilhetes]";
 			mes "Embora seja cobrada uma";
 			mes "pequena taxa de entrada, nós";
 			mes "apenas usamos o dinheiro para";
@@ -1392,7 +1392,7 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 			mes "participantes e manter esta";
 			mes "arena. Portanto, não lucramos.";
 			next;
-			mes "[Ticket Helper]";
+			mes "[Ajudante de Bilhetes]";
 			mes "Além disso, proibimos que";
 			mes "outros façam apostas";
 			mes "pessoais, usando itens e";
@@ -1400,12 +1400,12 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 			mes "destas corridas. Esse tipo de";
 			mes "jogo de azar é ilegal aqui...";
 			next;
-			mes "[Ticket Helper]";
+			mes "[Ajudante de Bilhetes]";
 			mes "Assim que entrar na Arena de Corridas, você receberá um Bilhete de Corrida.";
 			mes "Lembre-se que Bilhetes de Corrida vencedores só podem ser trocados por";
 			mes "Medalhas de Prêmio durante um período de 5 minutos após o fim da corrida.";
 			next;
-			mes "[Ticket Helper]";
+			mes "[Ajudante de Bilhetes]";
 			mes "Você já está aqui";
 			mes "dentro da Arena de";
 			mes "Corrida de Monstros, então pode";
@@ -1413,7 +1413,7 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 			mes "É mais divertido do que parece~";
 			close;
 		case 4:
-			mes "[Ticket Helper]";
+			mes "[Ajudante de Bilhetes]";
 			mes "Você cancelou";
 			mes "sua aposta. Certo,";
 			mes "eu entendo. Talvez";
@@ -1423,13 +1423,13 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 		}
 	} else {
 		if (countitem(7514)) {
-			mes "[Ticket Helper]";
+			mes "[Ajudante de Bilhetes]";
 			mes "Você apostou em";
-			mes "^0000FFMonstro" + monster_race_2_1 + "^000000 e ^0000FFMonstro" + monster_race_2_2 + "^000000";
+			mes "^0000FFMonstro " + monster_race_2_1 + "^000000 e ^0000FFMonstro " + monster_race_2_2 + "^000000";
 			mes "para esta Corrida de Monstros Dupla.";
 			next;
 		} 
-		mes "[Ticket Helper]";
+		mes "[Ajudante de Bilhetes]";
 		mes "O início da corrida será";
 		mes "anunciado através de um aviso.";
 		mes "Você pode consultar seu Minimapa";
@@ -1446,31 +1446,31 @@ OnInit:
 }
 
 p_track02,39,49,3	script	Game Guide#double	845,{
-	mes "[Game Guide]";
+	mes "[Guia do Jogo]";
 	mes "Bem-vindo à";
 	mes "Arena de Corrida de Monstros.";
 	mes "Como posso ajudá-lo?";
 	next;
 	switch(select("Informações da Corrida:Informações de Aposta:Informações de Resgate de Bilhete")) {
 	case 1:
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "As Corridas de Monstros originaram-se de";
 		mes "brincadeiras infantis simples, nas quais";
 		mes "Bichinhos de Estimação corriam uns contra os outros. Isso cresceu para um";
 		mes "passatempo adulto tão popular que construímos uma arena de corrida em Hugel.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Nossa Arena de Corrida de Monstros sedia";
 		mes "dois tipos de corrida. Primeiro, temos a Corrida de Monstro Individual,";
 		mes "na qual aqueles que apostaram no monstro em 1º lugar são recompensados.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Então, temos a Corrida de";
 		mes "Monstros Dupla, onde as probabilidades e recompensas são maiores que nas";
 		mes "Individuais: você deve apostar em 2 monstros, e eles devem ficar em";
 		mes "1º e 2º lugares para você vencer.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Embora uma pequena taxa de";
 		mes "entrada seja necessária, nós";
 		mes "usamos o dinheiro apenas para";
@@ -1478,7 +1478,7 @@ p_track02,39,49,3	script	Game Guide#double	845,{
 		mes "e manter esta arena. Portanto,";
 		mes "não lucramos com este empreendimento.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Além disso, proibimos que";
 		mes "outros façam apostas pessoais,";
 		mes "usando itens e zenys, com base";
@@ -1486,14 +1486,14 @@ p_track02,39,49,3	script	Game Guide#double	845,{
 		mes "Esse tipo de jogo é ilegal";
 		mes "aqui...";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Ao entrar na Arena, você receberá um Bilhete de Corrida.";
 		mes "Lembre-se de que Bilhetes premiados só podem ser trocados por";
 		mes "Medalhas de Prêmio dentro de uma janela de 5 minutos após o fim da corrida.";
 		next;
 		break;
 	case 2:
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Antes de fazer uma aposta, você";
 		mes "deve pegar um Bilhete de Corrida";
 		mes "gratuito com o Ajudante de Bilhetes.";
@@ -1504,7 +1504,7 @@ p_track02,39,49,3	script	Game Guide#double	845,{
 		next;
 		break;
 	case 3:
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Se você apostou no vencedor";
 		mes "de uma Corrida Individual, ou";
 		mes "nos vencedores de 1º ou 2º lugar";
@@ -1512,20 +1512,20 @@ p_track02,39,49,3	script	Game Guide#double	845,{
 		mes "você pode trocar seu Bilhete de";
 		mes "Corrida por Medalhas de Prêmio.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "No entanto, você deve trocar";
 		mes "seu Bilhete de Corrida com o";
 		mes "Distribuidor de Medalhas dentro";
 		mes "da janela de 5 minutos após o";
-		mes "fim da corrida. ^FF0000Seu bilhete torna-se^FFFFFF ^FF0000 inválido após estes 5 minutos.^000000";
+		mes "fim da corrida. ^FF0000Seu bilhete torna-se inválido após estes 5 minutos.^000000";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Quando esse tempo de 5 minutos";
 		mes "acabar, você será teleportado para fora, e começaremos imediatamente";
 		mes "a preparar a próxima corrida. Certifique-se de lembrar disso";
 		mes "ao fazer suas apostas.";
 		next;
-		mes "[Game Guide]";
+		mes "[Guia do Jogo]";
 		mes "Se você ainda não recebeu";
 		mes "seu Bilhete de Corrida gratuito,";
 		mes "por favor, visite o Ajudante de";
@@ -1535,7 +1535,7 @@ p_track02,39,49,3	script	Game Guide#double	845,{
 		next;
 		break;
 	}
-	mes "[Game Guide]";
+	mes "[Guia do Jogo]";
 	mes "Obrigado, e espero que";
 	mes "você aproveite seu tempo";
 	mes "aqui na Arena de";
@@ -1545,14 +1545,14 @@ p_track02,39,49,3	script	Game Guide#double	845,{
 
 p_track02,67,45,5	script	Medal Distributor#medal	845,{
 	if (!checkweight("Jellopy",20)) {
-		mes "[Medal Distributor]";
+		mes "[Distribuidor de Medalhas]";
 		mes "Sinto muito, mas não posso";
 		mes "recompensá-lo com medalhas";
 		mes "até que você libere espaço";
 		mes "no seu Inventário.";
 		close;
 	}
-	mes "[Medal Distributor]";
+	mes "[Distribuidor de Medalhas]";
 	mes "Olá~";
 	mes "Se você apostou no monstro";
 	mes "vencedor em uma corrida recente,";
@@ -1561,7 +1561,7 @@ p_track02,67,45,5	script	Medal Distributor#medal	845,{
 	mes "Medalhas de Prêmio.";
 	next;
 	if (!countitem(7514)) {
-		mes "[Medal Distributor]";
+		mes "[Distribuidor de Medalhas]";
 		mes "Lembre-se de que você só";
 		mes "pode trocar Bilhetes premiados";
 		mes "por Medalhas logo após o fim";
@@ -1570,7 +1570,7 @@ p_track02,67,45,5	script	Medal Distributor#medal	845,{
 		mes "em troca de itens.";
 		close;
 	}
-	mes "[Medal Distributor]";
+	mes "[Distribuidor de Medalhas]";
 	mes "Lembre-se de que você só";
 	mes "pode trocar Bilhetes premiados";
 	mes "por Medalhas logo após o fim";
@@ -1579,7 +1579,7 @@ p_track02,67,45,5	script	Medal Distributor#medal	845,{
 	mes "em troca de itens.";
 	next;
 	if ((monster_race_2_1 == $@mon_race_2_1 && monster_race_2_2 == $@mon_race_2_2) || (monster_race_2_1 == $@mon_race_2_2 && monster_race_2_2 == $@mon_race_2_1)) {
-		mes "[Medal Distributor]";
+		mes "[Distribuidor de Medalhas]";
 		mes "Parabéns! É muito difícil";
 		mes "adivinhar os vencedores de uma";
 		mes "Corrida de Monstros Dupla, você";
@@ -1588,7 +1588,7 @@ p_track02,67,45,5	script	Medal Distributor#medal	845,{
 		mes "premiado por Medalhas?";
 		next;
 		if (select("Sim, por favor.:Não, obrigado.") == 1) {
-			mes "[Medal Distributor]";
+			mes "[Distribuidor de Medalhas]";
 			mes "Ok, tudo certo, então aqui";
 			mes "estão suas Medalhas de Prêmio~";
 			mes "Se quiser trocar essas medalhas";
@@ -1600,7 +1600,7 @@ p_track02,67,45,5	script	Medal Distributor#medal	845,{
 			getitem 7515,15; //Marvelous_Medal
 			close;
 		}
-		mes "[Medal Distributor]";
+		mes "[Distribuidor de Medalhas]";
 		mes "Hmm, tem certeza? Você só";
 		mes "pode trocar um Bilhete de";
 		mes "Corrida premiado por Medalhas";
@@ -1608,21 +1608,21 @@ p_track02,67,45,5	script	Medal Distributor#medal	845,{
 		mes "fale comigo rápido.";
 		close;
 	} else if (!monster_race_2_1 && !monster_race_2_2) {
-		mes "[Medal Distributor]";
+		mes "[Distribuidor de Medalhas]";
 		mes "Bem, mais sorte na próxima...";
 		mes "Embora você não possa ser";
 		mes "sortudo sempre, é sempre";
 		mes "divertido apostar nas corridas!";
 		close;
 	} else if (monster_race_2_1 == 7 && monster_race_2_2 == 7) {
-		mes "[Medal Distributor]";
+		mes "[Distribuidor de Medalhas]";
 		mes "Obrigado por visitar a Arena";
 		mes "de Corrida de Monstros, espero";
 		mes "que aproveite seu tempo aqui.";
 		mes "Até a próxima~";
 		close;
 	} else if (monster_race_2_1 != $@mon_race_2_1 || monster_race_2_2 != $@mon_race_2_2) {
-		mes "[Medal Distributor]";
+		mes "[Distribuidor de Medalhas]";
 		mes "Talvez você não tenha apostado";
 		mes "no monstro vencedor na última";
 		mes "corrida, mas espero que você";
@@ -1636,21 +1636,21 @@ OnInit:
 }
 
 p_track02,76,38,1	script	Exit Guide#double	798,{
-	mes "[Exit Guide]";
+	mes "[Guia de Saída]";
 	mes "Se você tem um Bilhete de";
 	mes "Corrida premiado, certifique-se";
 	mes "de resgatá-lo por Medalhas";
 	mes "agora. Todos os bilhetes tornam-se";
 	mes "inválidos quando a próxima corrida começa.";
 	next;
-	mes "[Exit Guide]";
+	mes "[Guia de Saída]";
 	mes "Se deseja sair da";
 	mes "arena, posso guiá-lo para";
 	mes "fora. Você quer sair da";
 	mes "arena agora mesmo?";
 	next;
 	if (select("Sim:Não") == 2) {
-		mes "[Exit Guide]";
+		mes "[Guia de Saída]";
 		mes "Tudo bem, então.";
 		mes "Apenas me avise";
 		mes "quando estiver";
@@ -1658,13 +1658,13 @@ p_track02,76,38,1	script	Exit Guide#double	798,{
 		close;
 	}
 	if (!countitem(7514)) {
-		mes "[Exit Guide]";
+		mes "[Guia de Saída]";
 		mes "Obrigado pela sua";
 		mes "preferência, e espero que";
 		mes "você nos visite";
 		mes "novamente em breve~";
 	} else {
-		mes "[Exit Guide]";
+		mes "[Guia de Saída]";
 		mes "De acordo com nossas";
 		mes "políticas, devo recolher seu";
 		mes "Bilhete de Corrida antes de sair.";
@@ -1694,7 +1694,7 @@ OnEnable:
 	setarray .@n[1], 1725,1726,1727,1728,1730,1729;
 	getmapxy(.@m$,.@x,.@y,BL_NPC);
 	.@i = MN;
-	monster "p_track02",58,.@y,"Monster "+.@i,.@n[.@i],1,strnpcinfo(0)+"::OnMyMobDead";
+	monster "p_track02",58,.@y,"Monstro "+.@i,.@n[.@i],1,strnpcinfo(0)+"::OnMyMobDead";
 	end;
 
 OnTouchNPC:
@@ -1702,13 +1702,13 @@ OnTouchNPC:
 	if (!$@mon_race_2_1) {
 		emotion ET_THROB;
 		specialeffect EF_MVP;
-		mapannounce "p_track02","Monstro"+.@i+" has reached the Finish Line!",bc_map,"0x66FFCC";
+		mapannounce "p_track02","Monstro "+.@i+" cruzou a Linha de Chegada!",bc_map,"0x66FFCC";
 		$@mon_race_2_1 = .@i;
 		donpcevent strnpcinfo(0)+"::OnDisable";
 	} else {
 		emotion ET_THROB;
 		specialeffect EF_MVP;
-		mapannounce "p_track02","A corrida terminou! Monstro"+.@i+" has reached the Finish Line!",bc_map,"0x66FFCC";
+		mapannounce "p_track02","A corrida terminou! Monstro "+.@i+" cruzou a Linha de Chegada!",bc_map,"0x66FFCC";
 		$@mon_race_2_2 = .@i;
 		donpcevent "#poring1::OnDisable";
 		donpcevent "#lunatic1::OnDisable";
@@ -1924,7 +1924,7 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 		mes "[Ei'felle]";
 		mes "Existe uma pequena vila";
 		mes "nos arredores da República de";
-		mes "Schwarzwald que dá essas";
+		mes "Schwaltzvalt que dá essas";
 		mes "medalhas especiais feitas deste";
 		mes "metal que precisamos";
 		mes "desesperadamente...";
@@ -1934,7 +1934,7 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 		mes "membros da guilda para conseguir";
 		mes "algumas dessas medalhas, mas";
 		mes "ele ainda não nos deu notícias.";
-		mes "Estou ficando bem ansiosa...";
+		mes "Estou ficando bem ansioso...";
 		next;
 		mes "[Ei'felle]";
 		mes "Quero dizer, precisamos de";
@@ -1982,8 +1982,8 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 		next;
 		if (countitem("Marvelous_Medal")) {
 			mes "[Ei'felle]";
-			mes "Os outros membros da guilda";
-			mes "Ferreiro estão fazendo";
+			mes "Os outros membros da Guilda";
+			mes "dos Ferreiros estão fazendo";
 			mes "o possível para coletar Medalhas";
 			mes "de Prêmio em Hugel, mas eles";
 			mes "continuam falhando em ganhá-las!";
@@ -2017,7 +2017,7 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 			mes "Ah, bem-vindo(a) de volta! Finalmente";
 			mes "fiz uma descoberta importante na";
 			mes "minha pesquisa de metal! Olhe,";
-			mes "desenvolvi esta Jaqueta Cintilante!";
+			mes "desenvolvi esta Jaqueta Brilhante!";
 			mes "É leve e muito durável,";
 			mes "veja só!";
 			next;
@@ -2025,7 +2025,7 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 			mes "Eu não teria conseguido concluir";
 			mes "isso sem a sua ajuda. Agora,";
 			mes "gostaria de receber esta Jaqueta";
-			mes "Cintilante como forma de";
+			mes "Brilhante como forma de";
 			mes "retribuir você?";
 			next;
 			if (select("Aceitar:Esperar por mais desenvolvimentos") == 1) {
@@ -2075,7 +2075,7 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 					mes "[Ei'felle]";
 					mes "Outra coisa...?";
 					mes "Ah, você deve se referir";
-					mes "à Jaqueta Cintilante que";
+					mes "à Jaqueta Brilhante que";
 					mes "desenvolvi anteriormente. Afinal,";
 					mes "não tenho outros itens a";
 					mes "oferecer no momento...";
@@ -2096,8 +2096,8 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 		}
 		if (countitem("Marvelous_Medal")) {
 			mes "[Ei'felle]";
-			mes "Os outros membros da guilda";
-			mes "Ferreiro estão fazendo";
+			mes "Os outros membros da Guilda";
+			mes "dos Ferreiros estão fazendo";
 			mes "o possível para coletar Medalhas";
 			mes "de Prêmio em Hugel, mas eles";
 			mes "continuam falhando em ganhá-las!";
@@ -2133,12 +2133,12 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 			mes "[Ei'felle]";
 			mes "Outra coisa?";
 			mes "Ah, tudo bem então, gostaria";
-			mes "de ter uma Jaqueta Cintilante";
+			mes "de ter uma Jaqueta Brilhante";
 			mes "ou um conjunto de Armadura";
 			mes "elemental com slot? Por favor,";
 			mes "escolha o que preferir~";
 			next;
-			switch (select("Jaqueta Cintilante:Armadura de Propriedade Fogo:Armadura de Propriedade Terra:Armadura de Propriedade Vento:Armadura de Propriedade Água:Cancelar")) {
+			switch (select("Jaqueta Brilhante:Armadura de Propriedade Fogo:Armadura de Propriedade Terra:Armadura de Propriedade Vento:Armadura de Propriedade Água:Cancelar")) {
 				case 1: callsub S_BonusReward,500,2319; end;
 				case 2: callsub S_BonusReward,1000,2345; end;
 				case 3: callsub S_BonusReward,1000,2351; end;
@@ -2147,64 +2147,64 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 				case 6: end;
 			}
 		}
-		setarray .@type$, "Dagger","One Handed Sword","Two Handed Sword","Axe","Mace","Bow","Staff","Book","Spear","Katar","Knuckle","Whip","Musical Instrument";
+		setarray .@type$, "Adaga","Espada de Uma Mão","Espada de Duas Mãos","Machado","Maça","Arco","Cajado","Livro","Lança","Katar","Soqueira","Chicote","Instrumento Musical";
 		.@m = select( implode(.@type$,":") ) - 1;
 		mes "[Ei'felle]";
-		mes "Então você gostaria de ter uma";
+		mes "Então você gostaria de uma arma da categoria";
 		mes .@type$[.@m]+"? Por favor, escolha";
 		mes "qual Arma de Nível 4";
 		mes "você quer que eu crie.";
 		next;
 		switch(.@m) {
 			case 0:
-				.@weapon$ = "Ginnungagap:Grimtooth:Dragon Killer:Mail Breaker:Bazerald:Sword Breaker:Ice Pick:Sucsamad:Kitchen Knife:Azoth:Exorciser:Assassin Dagger:Moonlight Dagger:Weeder Knife:Cursed Dagger:Dagger of Counter:Combat Knife:Fortune Sword";
+				.@weapon$ = "Ginnungagap:Adaga Sinistra:Matadora de Dragão:Destruidor de Malha:Bazerald:Destruidor de Espada:Rondel:Sucsamad:Faca da Mamãe:Azoth:Adaga Exorcista:Adaga do Algoz:Walgwanggum:Faca de Capina:Adaga Profana:Adaga Certeira:Faca de Combate:Adaga da Boa Ventura";
 				setarray .@weapon_id, 13002,1237,13001,1225,1231,1224,1230,1236,1229,1235,1233,1232,1234,1227,1241,1242,1228,1223;
 				break;
 			case 1:
-				.@weapon$ = "Nagan:Immaterial Sword:Mysteltainn:Byeollungum:Star Dust Blade:Caesar's Sword:Ice Falchion:Excalibur:Edge:Cutlus:Solar Sword:Tirfing:Fireblend";
+				.@weapon$ = "Nagan:Espada Imaterial:Mysteltain:Byeollungum:Lâmina de Poeira Estelar:Espada de Tesoura:Alfanje de Gelo:Excalibur:Lâmina Turca:Cutelo:Espada Solar:Talefing:Língua de Fogo";
 				setarray .@weapon_id, 1130,1141,1138,1140,1148,1134,1131,1137,1132,1135,1136,1139,1133;
 				break;
 			case 2:	
-				.@weapon$ = "Dragon Slayer:Masamune:Muramasa:Schweizersabel:Executioner:Zweihander:Katzbalger";
+				.@weapon$ = "Caçadora de Dragões:Masamune:Muramasa:Schweizersabel:Executora:Zweihander:Katzbalger";
 				setarray .@weapon_id, 1166,1165,1164,1167,1169,1168,1170;
 				break;
 			case 3:
-				.@weapon$ = "Great Axe:Guillotine:Light Epsilon:Bloody Axe:Sabbath:Slaughter:Cleaver:Tomahawk";
+				.@weapon$ = "Machado Impetuoso:Guilhotina:Cruz Impiedosa:Machado Sangrento:Sabbath:Carniceiro:Talhador:Tacape";
 				setarray .@weapon_id, 1364,1369,1366,1363,1365,1367,1305,1368;
 				break;
 			case 4:
-				.@weapon$ = "Golden Mace:Grand Cross:Long Mace:Spike:Slash:Quadrille";
+				.@weapon$ = "Maça de Ouro:Grande Cruz:Maça Longa:Clava com Espetos:Maça de Talho:Quatrilho";
 				setarray .@weapon_id, 1524,1528,1525,1523,1526,1527;
 				break;
 			case 5:
-				.@weapon$ = "Roguemaster's Bow:Dragon Wing:Rudra's Bow:Ballista";
+				.@weapon$ = "Arco Voraz:Asa de Dragão:Arco de Rudra:Balista";
 				setarray .@weapon_id, 1719,1724,1720,1722;
 				break;
 			case 6:
-				.@weapon$ = "Wing Staff:Wizardry Staff";
+				.@weapon$ = "Cajado do Vento:Cajado Esfíngico";
 				setarray .@weapon_id, 1616,1473;
 			case 7:
-				.@weapon$ = "Legacy of Dragon:Book of the Apocalypse:Girl's Diary:Hardcover Book";
+				.@weapon$ = "Herança do Dragão:Livro do Apocalipse:Diário de Menina:Livro Capa Dura";
 				setarray .@weapon_id, 1559,1557,1558,1561;
 				break;
 			case 8:
-				.@weapon$ = "Gae Bolg:Gelerdria:Gungnir:Skewer:Longinus's Spear:Brionac:Bill Guisarme:Zephyrus:Crescent Scythe:Tjungkuletti:Hellfire";
+				.@weapon$ = "Gae Bolg:Gelerdria:Gungnir:Broca:Lança de Longuinho:Brionac:Guisarme-Bico:Zéfiro:Foice:Tjungkuletti:Fogo Infernal";
 				setarray .@weapon_id, 1474,1414,1413,1415,1469,1470,1467,1468,1466,1416,1471;
 				break;
 			case 9:
-				.@weapon$ = "Infiltrator:Bloody Roar:Unholy Touch";
+				.@weapon$ = "Infiltrador:Rugido Sangrento:Toque Profano";
 				setarray .@weapon_id, 1261,1265,1263;
 				break;
 			case 10:
-				.@weapon$ = "Hatii Claw:Berserk:Kaiser Knuckle";
+				.@weapon$ = "Garra de Hatii:Fúria Insana:Punho do Kaiser";
 				setarray .@weapon_id, 1815,1814,1813;
 				break;
 			case 11:
-				.@weapon$ = "Lariat:Rapture Rose:Blade Whip:Chemeti:Queen's Whip";
+				.@weapon$ = "Serpente:Rosa Fustigante:Chicote Lâmina:Chemeti:Chicote da Rainha";
 				setarray .@weapon_id, 1962,1963,1969,1964,1970;
 				break;
 			case 12:
-				.@weapon$ = "Oriental Lute:Electric Guitar";
+				.@weapon$ = "Alaúde Oriental:Guitarra Elétrica";
 				setarray .@weapon_id, 1918,1913;
 				break;		
 		}
@@ -2241,8 +2241,8 @@ S_Reward:
 			mes "hein? Bem, não sei se você quer";
 			mes "ficar mais forte, mais esperto";
 			mes "ou mais rápido, mas posso te";
-			mes "orientar em visualização se quiser. Agora, relaxe comigo~";
-			mes "desenvolvimento físico.";
+			mes "orientar em visualização para";
+			mes "desenvolvimento físico. Agora, relaxe comigo~";
 			next;
 			mes "[Ei'felle]";
 			mes "Foque... e acredite.";
@@ -2301,7 +2301,7 @@ S_Reward:
 			mes "Certo, podemos fazer isso. Basta";
 			mes "meditar comigo e faremos";
 			mes "alguns exercícios de imagética.";
-			mes "Sou muito boa nisso, sabe.";
+			mes "Sou muito bom nisso, sabe.";
 			next;
 			mes "[Ei'felle]";
 			mes "V-visualize-se...";
@@ -2437,8 +2437,8 @@ S_Reward:
 			switch(select("Leve todas elas.:Que tal esta quantidade?:Não, mudei de ideia.")) {
 			case 1:
 				mes "[Ei'felle]";
-				mes "O-obrigada!";
-				mes "Muito obrigada!";
+				mes "O-obrigado!";
+				mes "Muito obrigado!";
 				mes "Sua ajuda vai adiantar muito";
 				mes "a minha pesquisa,";
 				mes "e prometo recompensar você";
@@ -2462,7 +2462,7 @@ S_Reward:
 						mes "Ah, então você decidiu";
 						mes "cancelar? Bem, a escolha";
 						mes "é sua, mas ainda estou muito";
-						mes "desapontada. Por favor, volte";
+						mes "desapontado. Por favor, volte";
 						mes "se mudar de ideia...";
 						close;
 					} else if (.@input < 1 || .@input > 100) {
@@ -2486,8 +2486,8 @@ S_Reward:
 					close;
 				} else {
 					mes "[Ei'felle]";
-					mes "O-obrigada!";
-					mes "Muito obrigada!";
+					mes "O-obrigado!";
+					mes "Muito obrigado!";
 					mes "Sua ajuda vai adiantar muito";
 					mes "a minha pesquisa,";
 					mes "e prometo recompensar você";
@@ -2508,7 +2508,7 @@ S_Reward:
 		case 4:
 			mes "[Ei'felle]";
 			mes "Bem, consegui criar uma";
-			mes "Jaqueta Reluzente (Glittering Jacket)";
+			mes "Jaqueta Brilhante";
 			mes "usando as medalhas que você";
 			mes "me trouxe. Mas eu sei que";
 			mes "posso fazer algo melhor";
@@ -2527,7 +2527,7 @@ S_BonusReward:
 	.@arg1 = getarg(1);
 	if (.@arg1 == 2319) {
 		mes "Você realmente deseja";
-		mes "isto"+getitemname(.@arg1)+"?";
+		mes "esta "+getitemname(.@arg1)+"?";
 		mes "Talvez você queira abrir mão";
 		mes "desta recompensa em favor de";
 		mes "conseguir algo melhor depois...";
@@ -2535,9 +2535,9 @@ S_BonusReward:
 		mes "Tem certeza de que deseja";
 		mes "aceitar este conjunto de Armadura";
 		if (.@arg1 == 2345) mes "com slot de propriedade Fogo? Se aceitar,";
-		else if (.@arg1 == 2351) mes "de propriedade Terra? Se aceitar,";
-		else if (.@arg1 == 2349) mes "de propriedade Vento? Se aceitar,";
-		else if (.@arg1 == 2347) mes "de propriedade Água? Se aceitar,";
+		else if (.@arg1 == 2351) mes "com slot de propriedade Terra? Se aceitar,";
+		else if (.@arg1 == 2349) mes "com slot de propriedade Vento? Se aceitar,";
+		else if (.@arg1 == 2347) mes "com slot de propriedade Água? Se aceitar,";
 		mes "precisarei de mais medalhas suas";
 		mes "para fazer mais avanços";
 		mes "na minha pesquisa de fabricação.";
@@ -2574,19 +2574,19 @@ S_BonusReward:
 	mes "[Ei'felle]";
 	if (.@arg1 == 2319) {
 		mes "Aqui está, espero que";
-		mes "isto"+getitemname(.@arg1)+"possa";
-		mes "servir bem a você. Obrigado(a)";
+		mes "esta "+getitemname(.@arg1)+" possa";
+		mes "servir bem a você. Obrigado";
 		mes "pela sua ajuda, e espero que";
 		mes "você continue a doar suas";
 		mes "medalhas para minha pesquisa de metal~";
 	} else if (.@arg1 == 2345 || .@arg1 == 2347 || .@arg1 == 2349 || .@arg1 == 2351) {
 		mes "Ótima escolha! Tenho certeza";
-		if (.@arg1 == 2345) mes "de que este conjunto de Armadura";
-		else if (.@arg1 == 2351) mes "com slot de propriedade Fogo";
-		else if (.@arg1 == 2349) mes "com slot de propriedade Terra";
-		else if (.@arg1 == 2347) mes "com slot de propriedade Vento";
-		mes "com slot de propriedade Água";
-		mes "servirá bem a você. Obrigado(a) pela ajuda,";
+		mes "de que este conjunto de Armadura";
+		if (.@arg1 == 2345) mes "com slot de propriedade Fogo";
+		else if (.@arg1 == 2351) mes "com slot de propriedade Terra";
+		else if (.@arg1 == 2349) mes "com slot de propriedade Vento";
+		else if (.@arg1 == 2347) mes "com slot de propriedade Água";
+		mes "servirá bem a você. Obrigado pela ajuda,";
 		mes "e se conseguir mais medalhas,";
 		mes "por favor, doe-as para mim~";
 	} else {
@@ -2618,7 +2618,7 @@ hugel,71,83,4	script	Wayne	900,{
 	mes "as Medalhas de Prêmio que você pode ganhar";
 	mes "na Arena de Corridas de Monstros? Você";
 	mes "pode doá-las em Einbroch";
-	mes "para a Guilda dos Ferreiro...";
+	mes "para a Guilda dos Ferreiros...";
 	next;
 	mes "[Wayne]";
 	mes "...Ou você pode trocá-las";
@@ -2664,39 +2664,39 @@ hugel,71,83,4	script	Wayne	900,{
 		setarray .@pm, 1,3,7,8,16,25,42,59;
 		.@total_pm = getarraysize(.@pm);
 		for ( .@i = 0; .@i < .@total_pm; .@i++ )
-			.@menu$ = .@menu$ + .@pm[.@i] + "Medalha de prêmio:";
+			.@menu$ = .@menu$ + .@pm[.@i] + ((.@pm[.@i] == 1)?" Medalha de Prêmio:":" Medalhas de Prêmio:");
 		.@m = select(.@menu$) - 1;
 		switch (.@m) {
 			case 0: 
-				.@items$ = "2 Hinale Leaflets:2 Aloe Leaflets:1 Mastela Fruit:5 Witch Starsands:4 Condensed Red Potions";
+				.@items$ = "2 Folhas de Hinalle:2 Folhas de Aloe:1 Mastela:5 Areias Estelares de Bruxa:4 Poções Vermelhas Compactas";
 				setarray .@item_array, 520,2,521,2,522,1,1061,5,545,4;
 				break;
 			case 1:
-				.@items$ = "1 Royal Jelly:6 Holy Waters";
+				.@items$ = "1 Geleia Real:6 Águas Bentas";
 				setarray .@item_array, 526,1,523,6;
 				break;
 			case 2:
-				.@items$ = "1 Cookie Bag:1 First Aid Kit";
+				.@items$ = "1 Sacola de Biscoitos:1 Kit de Primeiros Socorros";
 				setarray .@item_array, 12130,1,12110,1;
 				break;
 			case 3:
-				.@items$ = "1 Gift Box";
+				.@items$ = "1 Caixa de Presente";
 				setarray .@item_array, 644,1;
 				break;
 			case 4:
-				.@items$ = "1 Old Blue Box";
+				.@items$ = "1 Velha Caixa Azul";
 				setarray .@item_array, 603,1;
 				break;
 			case 5:
-				.@items$ = "1 Taming Gift Set";
+				.@items$ = "1 Kit de Domesticação";
 				setarray .@item_array, 12105,1;
 				break;
 			case 6:
-				.@items$ = "1 Old Purple Box";
+				.@items$ = "1 Velha Caixa Roxa";
 				setarray .@item_array, 617,1;
 				break;
 			case 7:
-				.@items$ = "1 Poring Box";
+				.@items$ = "1 Caixa Poring";
 				setarray .@item_array, 12109,1;
 				break;
 		}
@@ -2704,7 +2704,7 @@ hugel,71,83,4	script	Wayne	900,{
 		mes "Agora, por favor, escolha";
 		mes "qual dos seguintes conjuntos";
 		mes "de itens você gostaria de receber";
-		mes "em troca de"+.@pm[.@m]+"Medalha de Prêmio."+((getarraysize(.@item_array)<3)?"Bem, só temos 1 conjunto, mas...":"");
+		mes "em troca de "+.@pm[.@m]+" Medalha(s) de Prêmio. "+((getarraysize(.@item_array)<3)?"Bem, só temos 1 conjunto, mas...":"");
 		next;
 		.@m2 = ( select(.@items$) -1 ) *2;
 		if (countitem("Marvelous_Medal") < .@pm[.@m]) {
@@ -2735,7 +2735,7 @@ airplane,246,47,1	script	Eocatt#decoy01	878,{
 	mes "[Eocatt]";
 	mes "Existe uma vila antiga e";
 	mes "humilde nos arredores da";
-	mes "República de Schwarzwald.";
+	mes "República de Schwaltzvalt.";
 	mes "Era apenas um pequeno ponto no";
 	mes "mapa até abrirem sua";
 	mes "Arena de Corridas de Monstros!";
@@ -2782,7 +2782,7 @@ hugel,85,93,5	script	Mudie#dummy01	866,{
 }
 
 p_track02,32,45,5	script	Eccentric Scholar#double	755,{
-	mes "[Eccentric Scholar]";
+	mes "[Estudioso Excêntrico]";
 	mes "Vejamos agora...";
 	mes "Velocidade média e sorte do";
 	mes "Monstro 1, afetadas por";
@@ -2790,7 +2790,7 @@ p_track02,32,45,5	script	Eccentric Scholar#double	755,{
 	mes "Qual a probabilidade";
 	mes "aproximada de ganhar...?";
 	next;
-	mes "[Eccentric Scholar]";
+	mes "[Estudioso Excêntrico]";
 	mes "Calculando no meu";
 	mes "algoritmo... Vai um, dois...";
 	mes "Espere, quantos algarismos";
@@ -2802,7 +2802,7 @@ p_track02,32,45,5	script	Eccentric Scholar#double	755,{
 	mes "Com licença, mas";
 	mes "o que você está fazendo?";
 	next;
-	mes "[Eccentric Scholar]";
+	mes "[Estudioso Excêntrico]";
 	mes "S-silêncio!";
 	mes "Devo completar";
 	mes "meus cálculos!";
@@ -2814,7 +2814,7 @@ p_track02,32,45,5	script	Eccentric Scholar#double	755,{
 
 p_track02,69,31,1	script	Blacksmith Guildsman#dou	726,{
 	if (!$@mon_time_2_2) {
-		mes "[Blacksmith Guildsman]";
+		mes "[Membro da Guilda dos Ferreiros]";
 		mes "Quantas vezes devo";
 		mes "apostar nessas corridas?!";
 		mes "Não ganhei nem uma vez!";
@@ -2822,7 +2822,7 @@ p_track02,69,31,1	script	Blacksmith Guildsman#dou	726,{
 		mes "sorte na história das apostas!";
 		emotion ET_CRY;
 		next;
-		mes "[Blacksmith Guildsman]";
+		mes "[Membro da Guilda dos Ferreiros]";
 		mes "Fui designado pela minha";
 		mes "guilda para trazer algumas";
 		mes "Medalhas de Prêmio para Einbroch...";
@@ -2832,7 +2832,7 @@ p_track02,69,31,1	script	Blacksmith Guildsman#dou	726,{
 		emotion ET_PROFUSELY_SWEAT;
 		close;
 	} 
-	mes "[Blacksmith Guildsman]";
+	mes "[Membro da Guilda dos Ferreiros]";
 	mes "Corra! Vai, vai, vai!";
 	mes "Eu preciso ganhar algumas";
 	mes "medalhas! Caso contrário,";
@@ -2843,7 +2843,7 @@ p_track02,69,31,1	script	Blacksmith Guildsman#dou	726,{
 }
 
 p_track02,53,45,3	script	Valiant Knight#double	733,{
-	mes "[Valiant Knight]";
+	mes "[Cavaleiro Valente]";
 	mes "Ei, você tem feito";
 	mes "apostas nas corridas?";
 	mes "Se você tem alguma dica quente,";
@@ -2851,14 +2851,14 @@ p_track02,53,45,3	script	Valiant Knight#double	733,{
 	mes "Eu ganhei algumas apostas... Mas";
 	mes "eu realmente quero ganhar mais!";
 	next;
-	mes "[Valiant Knight]";
+	mes "[Cavaleiro Valente]";
 	mes "Há! Há! É como eu digo";
 	mes "para aqueles Ferreiros! Se eles";
 	mes "não querem perder o tempo todo,";
 	mes "deveriam apostar no mesmo monstro. Eu? Eu sempre";
 	mes "aposto no Deviruchi preto~";
 	next;
-	mes "[Valiant Knight]";
+	mes "[Cavaleiro Valente]";
 	mes "Você também...!";
 	mes "Sempre aposte";
 	mes "no Deviruchi!";
@@ -2867,7 +2867,7 @@ p_track02,53,45,3	script	Valiant Knight#double	733,{
 }
 
 p_track01,27,47,5	script	Drunkard#single	853,{
-	mes "[Familiar Drunkard]";
+	mes "[Bêbado Conhecido]";
 	mes "Grrr...! ^333333*Soluço*^000000";
 	mes "Eu só tenho que ganhar esta";
 	mes "próxima partida! Eu tenho que conseguir!";
@@ -2877,7 +2877,7 @@ p_track01,27,47,5	script	Drunkard#single	853,{
 	mes "["+ strcharinfo(0) +"]";
 	mes "Eu, er...";
 	next;
-	mes "[Familiar Drunkard]";
+	mes "[Bêbado Conhecido]";
 	mes "Vamos lá, eu preciso do seu";
 	mes "número da sorte porque o meu";
 	mes "acabou! Me diga!";
@@ -2886,21 +2886,21 @@ p_track01,27,47,5	script	Drunkard#single	853,{
 }
 
 p_track01,69,31,1	script	Blacksmith Guildsman#sin	107,{
-	mes "[Blacksmith Guildsman]";
+	mes "[Membro da Guilda dos Ferreiros]";
 	mes "Como isso pode ser tão difícil?";
 	mes "Por que eu não consigo ganhar";
 	mes "pelo menos uma dessas corridas? Argh!";
 	mes "Não posso voltar até conseguir";
 	mes "pelo menos uma Medalha de Prêmio!";
 	next;
-	mes "[Blacksmith Guildsman]";
+	mes "[Membro da Guilda dos Ferreiros]";
 	mes "Sim, fui designado pela";
 	mes "Fábrica de Einbroch para";
 	mes "conseguir algumas Medalhas de Prêmio,";
 	mes "já que são feitas desse metal raro. Mas parece que escolheram";
 	mes "o cara errado para esse trabalho...";
 	next;
-	mes "[Blacksmith Guildsman]";
+	mes "[Membro da Guilda dos Ferreiros]";
 	mes "Quero dizer, estou aqui";
 	mes "há uma eternidade e não ganhei";
 	mes "nada ainda! Ei, faça um favor";
@@ -2911,7 +2911,7 @@ p_track01,69,31,1	script	Blacksmith Guildsman#sin	107,{
 }
 
 p_track01,45,42,3	script	Absent Minded Man#single	881,{
-	mes "[Absent Minded Man]";
+	mes "[Homem Distraído]";
 	mes "Diga, você veio aqui para apostar";
 	mes "nas corridas de monstros? Eu vim";
 	mes "de muito longe, só porque um";
@@ -2919,7 +2919,7 @@ p_track01,45,42,3	script	Absent Minded Man#single	881,{
 	mes "ganhar medalhas. É o único";
 	mes "motivo de eu estar em Hugel...";
 	next;
-	mes "[Absent Minded Man]";
+	mes "[Homem Distraído]";
 	mes "Mas eu já fiz mais de";
 	mes "100 apostas e não ganhei";
 	mes "nenhuma delas! Digo, se eu apostar";
@@ -2931,26 +2931,26 @@ p_track01,45,42,3	script	Absent Minded Man#single	881,{
 
 hugel,5,5,3	script	Monster Race Manager	868,{
 	callfunc "F_GM_NPC";
-	mes "[Monster Race Manager]";
+	mes "[Gerente da Corrida de Monstros]";
 	mes "Eu posso ativar e";
 	mes "desativar os NPCs de Entrada";
 	mes "da Arena para as Corridas de";
 	mes "Monstros Simples e Duplas.";
 	next;
 	.@select = select("Entrada da Corrida Simples - ATIVADA:Entrada da Corrida Dupla - ATIVADA:Entrada da Corrida Simples - DESATIVADA:Entrada da Corrida Dupla - DESATIVADA");
-	mes "[Monster Race Manager]";
+	mes "[Gerente da Corrida de Monstros]";
 	mes "Por favor, insira";
 	mes "a senha.";
 	next;
 	.@i = callfunc("F_GM_NPC",1854,0,0,2000);
 	if (.@i == -2) {
-		mes "[Monster Race Manager]";
+		mes "[Gerente da Corrida de Monstros]";
 		mes "Erro.";
 	} else if (.@i == -1) {
-		mes "[Monster Race Manager]";
+		mes "[Gerente da Corrida de Monstros]";
 		mes "Senha incorreta.";
 	} else if (.@i == 1) {
-		mes "[Monster Race Manager]";
+		mes "[Gerente da Corrida de Monstros]";
 		switch(.@select) {
 		case 1:
 			mes "O NPC de Entrada da";

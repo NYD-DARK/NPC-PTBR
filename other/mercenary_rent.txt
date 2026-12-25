@@ -23,42 +23,43 @@
 
 -	script	Mercenary Manager#main	-1,{
 	setarray .@name$, 	"Spear", 			"Sword", 			"Bow";
+	setarray .@pt_merc$, 	"de Lança", 		"de Espada", 		"de Arco";
 	setarray .@faith$, 	"SPEAR_MERC_GUILD",	"SWORD_MERC_GUILD",	"ARCH_MERC_GUILD";
 	setarray .@item, 	12182,				12172,				12162;
 	.@npc$ = strnpcinfo(2);
 	for (.@size = getarraysize(.@name$); .@type < .@size; .@type++)
 		if( compare( .@npc$,.@name$[.@type] ) ) break;
 	.@faith_merc = mercenary_get_faith(getd(.@faith$[.@type]));
-	mes "[Mercenary Manager]";
+	mes "[Gerente de Assistentes]";
 	mes "Bem-vindo à";
-	mes .@name$[.@type] + "Guilda de Mercenários.";
+	mes "Guilda de Mercenários " + .@pt_merc$[.@type] + ".";
 	mes "O que posso fazer por você?";
 	next;
 	switch(select("Contratar Mercenário:Informações do Mercenário:Nada:Mercenários de 10º Grau")) {
 		case 1:
-			mes "[Mercenary Manager]";
+			mes "[Gerente de Assistentes]";
 			mes "Você deseja contratar um";
-			mes .@name$[.@type] + "Mercenário?";
+			mes "Mercenário " + .@pt_merc$[.@type] + "?";
 			mes "Qual Grau você";
 			mes "tem interesse em contratar?";
 			next;
 			for (.@i = 1; .@i <= 9; .@i++)
-				.@menu$ = .@menu$ + callfunc("F_GetNumSuffix",.@i) + "Grau" + .@name$[.@type] + "Mercenário:";
+				.@menu$ = .@menu$ + "Mercenário " + .@pt_merc$[.@type] + " - " + .@i + "º Grau:";
 			.@Grade = select(.@menu$);
 			.@BaseLevel = 5 + (.@Grade * 10);
 			.@BaseLevel = (.@val > 90)? 90 : .@BaseLevel;
 			.@ZenyCost = 7 * .@Grade;
 			setarray .@FaithCost[7], 50,100,300;
 			.@FaithCost = .@FaithCost[.@Grade];
-			mes "[Mercenary Manager]";
-			mes "Então você deseja contratar um(a)" + callfunc("F_GetNumSuffix",.@Grade);
-			mes "Mercenário(a) de Grau" + .@name$[.@type] + "?";
+			mes "[Gerente de Assistentes]";
+			mes "Então você deseja contratar um";
+			mes "Mercenário " + .@pt_merc$[.@type] + " de " + .@Grade + "º Grau?";
 			mes "Você precisa ter alcançado o";
-			mes "Nível Base" + .@BaseLevel + "ou superior, e";
-			mes "deve pagar a taxa de" + .@ZenyCost + ",000 zenys.";
+			mes "Nível Base " + .@BaseLevel + " ou superior, e";
+			mes "deve pagar a taxa de " + .@ZenyCost + ".000 zenys.";
 			next;
 			if(select("Sim:Não") == 2) {
-				mes "[Mercenary Manager]";
+				mes "[Gerente de Assistentes]";
 				mes "Oh, sério? Bem, agora";
 				mes "pode não ser um bom momento";
 				mes "para você considerar contratar";
@@ -67,31 +68,31 @@
 				mes "necessidades mudarem. Obrigado~";
 			}
 			else if(.@FaithCost && .@faith_merc < .@FaithCost) {
-				mes "[Mercenary Manager]";
+				mes "[Gerente de Assistentes]";
 				mes "Oh... Seu nível de Lealdade";
-				mes "com a" + .@name$[.@type] + "Guilda de Mercenários";
+				mes "com a Guilda de Mercenários " + .@pt_merc$[.@type];
 				mes "não é alto o suficiente para";
 				mes "contratar este Mercenário. Por favor,";
 				mes "volte após ganhar";
-				mes "" + .@FaithCost + "ou mais de Lealdade conosco.";
+				mes "" + .@FaithCost + " ou mais de Lealdade conosco.";
 			}
 			else if (BaseLevel < .@BaseLevel) {
-				mes "[Mercenary Manager]";
+				mes "[Gerente de Assistentes]";
 				mes "Sinto muito, mas seu";
 				mes "Nível Base não é alto o suficiente";
 				mes "para contratar este Mercenário.";
 				mes "Por favor, volte até mim";
-				mes "assim que alcançar o Nível Base" + .@BaseLevel + ".";
+				mes "assim que alcançar o Nível Base " + .@BaseLevel + ".";
 			}
 			else if (Zeny < .@ZenyCost * 1000) {
-				mes "[Mercenary Manager]";
+				mes "[Gerente de Assistentes]";
 				mes "Sinto muito, mas você";
 				mes "não tem zenys suficientes";
 				mes "para contratar este Mercenário.";
-				mes "A taxa de contratação é de" + .@ZenyCost + ",000 zenys.";
+				mes "A taxa de contratação é de " + .@ZenyCost + ".000 zenys.";
 			}
 			else {
-				mes "[Mercenary Manager]";
+				mes "[Gerente de Assistentes]";
 				mes "Ótimo! Nossos Mercenários";
 				mes "são sinceros e dedicados";
 				mes "a proteger seus clientes.";
@@ -103,14 +104,14 @@
 			}
 			close;
 		case 2:
-			mes "[Mercenary Manager]";
+			mes "[Gerente de Assistentes]";
 			mes "Mercenários são soldados";
 			mes "que lutarão ao seu lado";
 			mes "no campo de batalha, mas há";
 			mes "alguns termos e condições";
 			mes "que você deve cumprir para contratá-los.";
 			next;
-			mes "[Mercenary Manager]";
+			mes "[Gerente de Assistentes]";
 			mes "Você deve cumprir um requisito";
 			mes "de nível e pagar uma taxa em";
 			mes "zenys para contratar um Mercenário.";
@@ -118,13 +119,13 @@
 			mes "também exigirão que você";
 			mes "construa uma pontuação de Lealdade conosco.";
 			next;
-			mes "[Mercenary Manager]";
+			mes "[Gerente de Assistentes]";
 			mes "Contratos de Mercenários não podem ser";
 			mes "transferidos para outras pessoas,";
 			mes "e só permitimos uma diferença de 5 Níveis Base entre o Mercenário";
 			mes "e o cliente, para que você não contrate um muito mais forte que você.";
 			next;
-			mes "[Mercenary Manager]";
+			mes "[Gerente de Assistentes]";
 			mes "Bem, você poderá entender os";
 			mes "detalhes quando realmente formar";
 			mes "um contrato com um de nossos";
@@ -132,7 +133,7 @@
 			mes "o Pergaminho de Invocação que";
 			mes "chamará um Mercenário para o seu lado.";
 			next;
-			mes "[Mercenary Manager]";
+			mes "[Gerente de Assistentes]";
 			mes "Você não pode dar este pergaminho";
 			mes "para mais ninguém, e o";
 			mes "Mercenário só permanecerá";
@@ -141,14 +142,14 @@
 			mes "do limite de tempo, ok?";
 			close;
 		case 3:
-			mes "[Mercenary Manager]";
+			mes "[Gerente de Assistentes]";
 			mes "Não? Você não precisava de";
 			mes "ajuda? Bem, sinta-se à vontade para";
 			mes "me perguntar caso tenha qualquer";
 			mes "dúvida sobre Mercenários.";
 			close;
 		case 4:
-			mes "[Mercenary Manager]";
+			mes "[Gerente de Assistentes]";
 			mes "Mercenários de 10º Grau são";
 			mes "os melhores que temos a oferecer,";
 			mes "e usamos critérios diferentes";
@@ -156,7 +157,7 @@
 			mes "Não há taxa em zenys, mas você";
 			mes "deve ter 500 de Lealdade.";
 			next;
-			mes "[Mercenary Manager]";
+			mes "[Gerente de Assistentes]";
 			mes "Assim que você fizer um contrato";
 			mes "com um Mercenário de 10º Grau,";
 			mes "sua pontuação de Lealdade será";
@@ -164,7 +165,7 @@
 			mes "palavras, você paga 400 de Lealdade";
 			mes "para contratar um Mercenário de 10º Grau.";
 			next;
-			mes "[Mercenary Manager]";
+			mes "[Gerente de Assistentes]";
 			mes "Você também deve estar no";
 			mes "Nível Base 90 ou superior para";
 			mes "contratar um Mercenário de 10º Grau.";
@@ -172,7 +173,7 @@
 			mes "formar este contrato?";
 			next;
 			if (select("Sim:Não") == 2) {
-				mes "[Mercenary Manager]";
+				mes "[Gerente de Assistentes]";
 				mes "Eu entendo... É preciso";
 				mes "muito trabalho e sacrifício para";
 				mes "chegar ao ponto onde você";
@@ -181,7 +182,7 @@
 				mes "contratar um Mercenário de grau inferior?";
 			}
 			else if (.@faith_merc < 500) {
-				mes "[Mercenary Manager]";
+				mes "[Gerente de Assistentes]";
 				mes "Sinto muito, mas sua";
 				mes "pontuação de Lealdade é muito";
 				mes "baixa para contratar um";
@@ -190,14 +191,14 @@
 				mes "formar um contrato com um.";
 			}
 			else if (BaseLevel < 90) {
-				mes "[Mercenary Manager]";
+				mes "[Gerente de Assistentes]";
 				mes "Sinto muito, mas você deve";
 				mes "estar no Nível Base 90 ou";
 				mes "superior para formar um contrato";
 				mes "com um Mercenário de 10º Grau.";
 			}
 			else {
-				mes "[Mercenary Manager]";
+				mes "[Gerente de Assistentes]";
 				mes "Parabéns! Parece que você";
 				mes "está planejando enfrentar";
 				mes "trabalhos muito perigosos";
@@ -216,7 +217,7 @@ pay_arche,99,167,4	duplicate(Mercenary Manager#main)	Mercenary Manager#Bow	4_M_J
 // Mercenary Merchant NPCs
 //============================================================
 -	script	Mercenary Merchant#dummy::MercMerchant	-1,{
-	mes "[Mercenary Goods Merchant]";
+	mes "[Mercador de Suprimentos]";
 	mes "Olá, eu vendo suprimentos";
 	mes "que Mercenários podem";
 	mes "usar. Há algo em";
@@ -230,15 +231,15 @@ pay_arche,99,167,4	duplicate(Mercenary Manager#main)	Mercenary Manager#Bow	4_M_J
 	.@m = select(.@menu$)-1;
 	.@str$ = .@cost[.@m] + "";
 	.@len = getstrlen(.@str$);
-	.@str_cost$ = (.@len <= 3)? .@str$ : insertchar(.@str$,",",.@len-3);
-	mes "[Mercenary Goods Merchant]";
+	.@str_cost$ = (.@len <= 3)? .@str$ : insertchar(.@str$,".",.@len-3);
+	mes "[Mercador de Suprimentos]";
 	mes getitemname(.@item[.@m]);
-	mes "cada um custa" + .@str_cost$ + "zenys.";
+	mes "cada um custa " + .@str_cost$ + " zenys.";
 	mes "Quantos você gostaria?";
 	next;
 	input .@input;
 	if (!.@input) {
-		mes "[Mercenary Goods Merchant]";
+		mes "[Mercador de Suprimentos]";
 		mes "Mudou de ideia?";
 		mes "Tudo bem, sinta-se à vontade para voltar";
 		mes "a falar comigo sempre que desejar";
@@ -246,7 +247,7 @@ pay_arche,99,167,4	duplicate(Mercenary Manager#main)	Mercenary Manager#Bow	4_M_J
 		close;
 	}
 	else if (.@input < 0 || .@input > 10000) {
-		mes "[Mercenary Goods Merchant]";
+		mes "[Mercador de Suprimentos]";
 		mes "Sinto muito, mas você";
 		mes "só pode comprar até";
 		mes "10.000 dessas poções";
@@ -255,7 +256,7 @@ pay_arche,99,167,4	duplicate(Mercenary Manager#main)	Mercenary Manager#Bow	4_M_J
 		close;
 	}
 	else if (set(.@total_po, .@input * .@cost[.@m]) > Zeny) {
-		mes "[Mercenary Goods Merchant]";
+		mes "[Mercador de Suprimentos]";
 		mes "Sinto muito, mas você não";
 		mes "tem zenys suficientes para";
 		mes "tantas poções. Bem, estarei";
@@ -265,7 +266,7 @@ pay_arche,99,167,4	duplicate(Mercenary Manager#main)	Mercenary Manager#Bow	4_M_J
 		close;
 	}
 	else if (!checkweight(.@item[.@m], .@input)) {
-		mes "[Mercenary Goods Merchant]";
+		mes "[Mercador de Suprimentos]";
 		mes "Se eu lhe desse tantas";
 		mes "poções, você não seria";
 		mes "capaz de carregá-las com você.";
@@ -274,9 +275,9 @@ pay_arche,99,167,4	duplicate(Mercenary Manager#main)	Mercenary Manager#Bow	4_M_J
 		mes "em seu Inventário.";
 		close;
 	}
-	mes "[Mercenary Goods Merchant]";
+	mes "[Mercador de Suprimentos]";
 	if (.@input == 1) 
-		mes "Aqui estão seus" + getitemname(.@item[.@m]) + ".";
+		mes "Aqui está seu " + getitemname(.@item[.@m]) + ".";
 	else {
 		mes "Aqui está, isso é exatamente";
 		mes callfunc("F_InsertPlural",.@input,getitemname(.@item[.@m])) + ".";
@@ -300,11 +301,11 @@ pay_arche,102,167,5	duplicate(MercMerchant)	Mercenary Merchant#Bow	4_F_CAPEGIRL
 	for (.@size = getarraysize(.@name$); .@type < .@size; .@type++)
 		if (.@npc$ == .@name$[.@type]) break;
 
-	mes "[Checker]";
+	mes "[Verificador]";
 	mes "Por favor, insira uma senha.";
 	next;
 	.@i = callfunc("F_GM_NPC",1854,0,0,10000);
-	mes "[Checker]";
+	mes "[Verificador]";
 	if (.@i == -2)
 		mes "Erro.";
 	else if (.@i == 0)
